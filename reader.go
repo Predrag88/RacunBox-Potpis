@@ -77,9 +77,9 @@ func (s *CardService) watch(ctx context.Context) {
 	for ctx.Err() == nil {
 		pcsc, err := scard.EstablishContext()
 		if err != nil {
-			// Windows gasi servis za kartice dok nijedan čitač nije priključen.
+			// Windows i macOS gase servis za kartice dok nijedan čitač nije priključen.
 			kind := KindNoService
-			if runtime.GOOS == "windows" {
+			if runtime.GOOS != "linux" {
 				kind = KindNoReader
 			}
 			s.setState(State{Kind: kind}, nil)

@@ -76,7 +76,7 @@ $('menu-toggle').onclick = () => document.body.classList.toggle('menu-open');
 
 // --- Kartica
 const MESSAGES = {
-  'no-service': ['Servis za kartice ne radi', 'Pokrenite ga u terminalu komandom:\nsudo systemctl enable --now pcscd.socket'],
+  'no-service': ['Servis za kartice ne radi', 'mac' in root.dataset ? 'Ponovo pokrenite računar, pa pokušajte ponovo.' : 'Pokrenite ga u terminalu komandom:\nsudo systemctl enable --now pcscd.socket'],
   'no-reader': ['Priključite čitač kartica', 'Aplikacija će ga sama prepoznati.'],
   'no-card': ['Ubacite karticu', 'Ličnu kartu, saobraćajnu dozvolu ili zdravstvenu knjižicu. Čip ulazi prvi u čitač.'],
   'reading': ['Čitam karticu…', 'Ne vadite karticu, ovo traje nekoliko sekundi.'],
@@ -227,8 +227,8 @@ function renderBrowsers(status) {
   }));
   $('browsers-toggle').hidden = !status.supported || !status.browsers.length;
   $('browsers-toggle').textContent = browsersOn ? 'Ukloni podešavanje' : 'Podesi browsere';
-  $('portal-message').textContent = !status.supported ? 'Automatsko podešavanje za sada radi samo na Linuxu.'
-    : !status.browsers.length ? 'Nijedan browser nije pronađen. Otvorite ga jednom, pa se vratite ovde.' : '';
+  $('portal-message').textContent = !status.supported ? 'Automatsko podešavanje na ovom sistemu još ne radi.'
+    : !status.browsers.length ? ('mac' in root.dataset ? 'Instalirajte Firefox i otvorite ga jednom, pa se vratite ovde.' : 'Nijedan browser nije pronađen. Otvorite ga jednom, pa se vratite ovde.') : '';
 }
 
 async function loadBrowsers() {

@@ -1,11 +1,13 @@
-//go:build linux && cgo
+//go:build (linux || darwin) && cgo
 
 package main
 
 /*
-#cgo pkg-config: gtk4 webkitgtk-6.0
+#cgo linux pkg-config: gtk4 webkitgtk-6.0
+#cgo darwin CFLAGS: -fobjc-arc
+#cgo darwin LDFLAGS: -framework Cocoa -framework WebKit -framework QuartzCore
 #include <stdlib.h>
-#include "fakture_linux.h"
+#include "fakture.h"
 */
 import "C"
 

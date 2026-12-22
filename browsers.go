@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 )
@@ -39,14 +40,20 @@ func newBrowserSetup() (*browserSetup, error) {
 		return nil, err
 	}
 	data := os.Getenv("XDG_DATA_HOME")
-	if !filepath.IsAbs(data) {
+	if runtime.GOOS == "darwin" {
+		data = filepath.Join(home, "Library", "Application Support")
+	} else if !filepath.IsAbs(data) {
 		data = filepath.Join(home, ".local", "share")
 	}
 	return &browserSetup{home: home, dataHome: data, module: pkcs11Module}, nil
 }
 
 func (b *browserSetup) modulePath() string {
-	return filepath.Join(b.dataHome, "racunbox-karta", "libsrb-id-pkcs11.so")
+	ext := ".so"
+	if runtime.GOOS == "darwin" {
+		ext = ".dylib"
+	}
+	return filepath.Join(b.dataHome, "racunbox-karta", "libsrb-id-pkcs11"+ext)
 }
 
 func (b *browserSetup) status() (BrowserStatus, error) {
@@ -59,6 +66,7 @@ func (b *browserSetup) status() (BrowserStatus, error) {
 		{"Chrome i srodni browseri", filepath.Join(b.dataHome, "pki", "nssdb")},
 		{"Firefox", filepath.Join(b.home, ".mozilla", "firefox", "*")},
 		{"Firefox", filepath.Join(b.home, ".config", "mozilla", "firefox", "*")},
+		{"Firefox", filepath.Join(b.home, "Library", "Application Support", "Firefox", "Profiles", "*")}, // macOS
 	} {
 		files, err := filepath.Glob(filepath.Join(c.pattern, "pkcs11.txt"))
 		if err != nil {
@@ -105,7 +113,7 @@ func (b *browserSetup) set(enable bool) error {
 		}
 		updated := withoutModule(string(old))
 		if enable {
-			updated += fmt.Sprintf("library=%s\nname=%s\nNSS=trustOrder=100\n\n", b.modulePath(), moduleName)
+			updated += b.moduleBlock()
 		}
 		if updated == string(old) {
 			continue
@@ -143,6 +151,11 @@ func importMUPCerts(dir string) {
 			log.Printf("dodavanje sertifikata %s: %v: %s", name, err, out)
 		}
 	}
+}
+
+// moduleBlock je upis našeg modula u pkcs11.txt.
+func (b *browserSetup) moduleBlock() string {
+	return fmt.Sprintf("library=%s\nname=%s\nNSS=trustOrder=100\n\n", b.modulePath(), moduleName)
 }
 
 func hasModule(text, path string) bool {

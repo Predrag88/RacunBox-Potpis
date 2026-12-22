@@ -1,0 +1,99 @@
+# Gradi i proverava aplikaciju za macOS. Rezultat je .dmg u „Artifacts“, a
+# slike ekrana i zapisi idu u granu mac-rezultati.
+name: macOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [mac]
+permissions:
+  contents: read
+concurrency:
+  group: mac-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15, macos-15-intel, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - name: Alati
+        run: |
+          brew install --quiet softhsm opensc poppler libxmlsec1 openssl@3
+          brew install --quiet --cask firefox
+      - name: Testovi
+        run: |
+          set -o pipefail; mkdir -p rezultat; sw_vers | tee rezultat/testovi.txt
+          go vet . 2>&1 | tee -a rezultat/testovi.txt
+          go test -v -run 'Module|Firefox|Profile|Browser' . 2>&1 | tee -a rezultat/testovi.txt
+          go test ./... 2>&1 | tee -a rezultat/testovi.txt
+      - name: Potpis i ePorezi na softverskoj kartici
+        if: always()
+        run: |
+          set -o pipefail
+          export PATH="$(brew --prefix openssl@3)/bin:$PATH" SOFTHSM_MODULE="$(brew --prefix softhsm)/lib/softhsm/libsofthsm2.so"
+          test/token.sh 2>&1 | tee rezultat/token.txt
+      - name: Firefox
+        if: always()
+        run: |
+          set -o pipefail
+          export FIREFOX_HOME="$RUNNER_TEMP/dom" FIREFOX_PROFILE="$RUNNER_TEMP/profil"; mkdir -p "$FIREFOX_HOME" "$FIREFOX_PROFILE"
+          go test -count=1 -run TestWriteFirefoxProfile .
+          python3 test/firefox.py /Applications/Firefox.app/Contents/MacOS/firefox "$FIREFOX_PROFILE" 2>&1 | tee rezultat/firefox.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "test-${{ matrix.os }}", path: rezultat }
+
+  aplikacija:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - name: Gradnja
+        run: |
+          set -o pipefail; mkdir -p rezultat
+          ./build-mac.sh 2>&1 | tee rezultat/gradnja.txt
+          app="bin/RačunBox Potpis.app"
+          { ls -l dist; shasum -a 256 dist/*; lipo -archs "$app/Contents/MacOS/racunbox-potpis"
+            otool -L "$app/Contents/MacOS/racunbox-potpis"; codesign -dv "$app"; } 2>&1 | tee -a rezultat/gradnja.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: RacunBox-Potpis-mac, path: dist/*.dmg }
+      - name: Pokretanje
+        run: |
+          app="$PWD/bin/RačunBox Potpis.app"
+          brew install --quiet cliclick || true
+          hdiutil attach dist/*.dmg -nobrowse | tail -1; ls -la /Volumes/*/ | tee rezultat/dmg.txt
+          "$app/Contents/MacOS/racunbox-potpis" > rezultat/bez-citaca.txt 2>&1 & pid=$!
+          sleep 8; screencapture -x rezultat/1-bez-citaca.png; kill $pid; sleep 1
+          "$app/Contents/MacOS/racunbox-potpis" --demo > rezultat/demo.txt 2>&1 & pid=$!
+          sleep 8; screencapture -x rezultat/2-demo.png
+          kill -0 $pid && echo "radi" >> rezultat/demo.txt
+          kill $pid
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: slike, path: rezultat }
+
+  rezultati:
+    needs: [test, aplikacija]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: r }
+      - name: Slike i zapisi u granu mac-rezultati
+        run: |
+          rm -rf r/RacunBox-Potpis-mac
+          git checkout --orphan rezultati-privremeno; git rm -rfq --cached .; git add -f r
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Rezultati ${{ github.sha }}"
+          git push -f origin HEAD:mac-rezultati

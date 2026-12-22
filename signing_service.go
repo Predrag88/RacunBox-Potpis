@@ -279,5 +279,8 @@ func (s *TokenService) stopSmartBox() {
 
 // OpenEporezi otvara stranicu za prijavu.
 func (s *TokenService) OpenEporezi() error {
-	return s.cards.app.Browser.OpenURL("https://eporezi.purs.gov.rs/user/login.html")
+	if openForEporezi(eporeziURL) {
+		return nil
+	}
+	return s.cards.app.Browser.OpenURL(eporeziURL)
 }

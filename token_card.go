@@ -1,4 +1,4 @@
-//go:build linux && cgo
+//go:build (linux || darwin) && cgo
 
 package main
 
@@ -12,6 +12,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 
@@ -46,6 +47,9 @@ func startSmartBox(module string) (io.Closer, error) {
 	case err == nil:
 		return server, nil
 	case strings.Contains(err.Error(), "no valid pkcs11"): // modul se ne učitava kad pcscd ne radi
+		if runtime.GOOS == "darwin" {
+			return nil, fmt.Errorf("Modul za karticu nije učitan. Ponovo pokrenite računar, pa pokušajte ponovo. (%w)", err)
+		}
 		return nil, errors.New("Servis za kartice ne radi. Pokrenite ga u terminalu: sudo systemctl enable --now pcscd.socket")
 	default:
 		return nil, fmt.Errorf("Zatvorite SmartBox ako je pokrenut, pa pokušajte ponovo. (%w)", err)

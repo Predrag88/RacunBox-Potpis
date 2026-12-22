@@ -1,4 +1,4 @@
-//go:build !(linux && cgo)
+//go:build !((linux || darwin) && cgo)
 
 package main
 
@@ -9,12 +9,12 @@ import (
 	"io"
 )
 
-var errLinuxOnly = errors.New("ova mogućnost za sada radi samo na Linuxu")
+var errNotHere = errors.New("ova mogućnost na ovom sistemu još ne radi")
 
-func installModule() (string, error)          { return "", errLinuxOnly }
-func startSmartBox(string) (io.Closer, error) { return nil, errLinuxOnly }
+func installModule() (string, error)          { return "", errNotHere }
+func startSmartBox(string) (io.Closer, error) { return nil, errNotHere }
 func closeTokens()                            {}
 
 func withCardSigner(string, string, func(crypto.Signer, *x509.Certificate) error) error {
-	return errLinuxOnly
+	return errNotHere
 }

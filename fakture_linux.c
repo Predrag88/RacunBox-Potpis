@@ -3,7 +3,7 @@
 // racunbox.rs u prozoru aplikacije. Sajt ima svoj WebKit kontekst, svoj proces,
 // kolačiće i podešavanja, pa ne može da pozove funkcije aplikacije niti da vidi
 // karticu i PIN: ovde ne postoje ni "wails" adrese ni veza ka Go kodu.
-#include "fakture_linux.h"
+#include "fakture.h"
 #include "loader_linux.h"
 #include <string.h>
 #include <webkit/webkit.h>

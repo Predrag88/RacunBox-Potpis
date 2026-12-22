@@ -1,8 +1,12 @@
 package main
 
-import "errors"
+import (
+	"errors"
+	"runtime"
+)
 
 const (
+	eporeziURL     = "https://eporezi.purs.gov.rs/user/login.html"
 	eupravaURL     = "https://euprava.gov.rs"
 	eidRegisterURL = "https://registracijas.eid.gov.rs/sr-Cyrl-RS/kreiranje-naloga-sa-sertifikatom"
 )
@@ -37,7 +41,7 @@ func (s *TokenService) OpenEuprava(register bool) (PortalResult, error) {
 	if err != nil {
 		return res, err
 	}
-	if res.Configured, err = setup.ensure(); err != nil {
+	if res.Configured, err = preparePortal(setup); err != nil {
 		return res, err
 	}
 	if s.Eporezi() {
@@ -51,6 +55,9 @@ func (s *TokenService) OpenEuprava(register bool) (PortalResult, error) {
 	}
 	if res.Clean = openClean(url); res.Clean {
 		return res, nil
+	}
+	if runtime.GOOS == "darwin" { // drugi browseri na Mac-u ne vide karticu
+		return res, errors.New("Firefox nije mogao da se pokrene. Otvorite ga jednom sami, pa pokušajte ponovo.")
 	}
 	return res, s.cards.app.Browser.OpenURL(url)
 }

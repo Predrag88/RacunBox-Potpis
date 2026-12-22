@@ -5,7 +5,7 @@
 @font-face { font-family: "DM Mono"; src: url(fonts/dm-mono-latin-ext-500-normal.woff2) format("woff2"); font-weight: 500; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 
 * { box-sizing: border-box; }
-[hidden] { display: none !important; }
+[hidden], html:not([data-mac]) .mac, html[data-mac] .not-mac { display: none !important; }
 html { color-scheme: light; }
 html[data-theme="dark"] { color-scheme: dark; }
 body { margin: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--text); font: 400 13px/1.5 var(--font); letter-spacing: -.003em; }
