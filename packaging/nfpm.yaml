@@ -26,6 +26,9 @@ contents:
   - src: assets/icon.svg
     dst: /usr/share/icons/hicolor/scalable/apps/rs.racunbox.karta.svg
     file_info: {mode: 0644}
+  - src: LICENSE
+    dst: /usr/share/doc/racunbox-potpis/LICENSE
+    file_info: {mode: 0644}
   - src: licenses/*
     dst: /usr/share/doc/racunbox-potpis/licenses/
     file_info: {mode: 0644}

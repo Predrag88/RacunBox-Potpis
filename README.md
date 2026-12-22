@@ -114,7 +114,12 @@ bin/racunbox-potpis --demo   # izmišljeni podaci, bez čitača
 
 Kako je napravljen iznutra piše u [RAZVOJ.md](RAZVOJ.md).
 
-## Licence tuđih delova
+## Licenca
+
+Program je pod [MIT licencom](LICENSE): sme slobodno da se koristi, menja i deli, uz navođenje
+licence. Imena i logotipi RačunBox i Sajti nisu obuhvaćeni licencom.
+
+### Tuđi delovi
 
 Čitanje kartice i zamena za SmartBox: [Baš Čelik](https://github.com/ubavic/bas-celik), Nikola
 Ubavić, MIT. Interfejs: [Wails](https://wails.io), MIT. Font Liberation Sans: OFL.
