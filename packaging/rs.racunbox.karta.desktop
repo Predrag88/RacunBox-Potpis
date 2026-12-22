@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=RačunBox Potpis
+Comment=Lična karta, ePorezi, eUprava i potpis PDF-a
+Exec=racunbox-potpis
+Icon=rs.racunbox.karta
+Terminal=false
+Categories=Utility;Office;
+Keywords=čitač;Čelik;SmartBox;sertifikat;faktura;račun;lična karta;eUprava;ePorezi;potpis;PDF;saobraćajna;zdravstvena;

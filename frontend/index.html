@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="sr-Latn" data-theme="light" data-start>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RačunBox Potpis</title>
+  <script>if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';</script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div id="splash" aria-hidden="true"><svg class="logo" viewBox="0 0 1342.54 264.224" aria-hidden="true"><path d="M1141.218 181.252 C1141.256 162.004 1165.216 157.831 1172.088 174.069 C1172.504 175.052 1172.409 176.432 1172.577 177.488 C1172.778 178.762 1173.231 179.696 1173.229 181.042 C1173.227 182.961 1172.273 185.012 1171.56 186.757 C1165.333 202.004 1141.184 198.3 1141.218 181.252 Z" class="lg-ink a-letter" style="--i:8"/><path d="M4.713 98.372 C8.053 98.309 29.137 109.821 33.785 112.066 C52.145 120.935 70.095 130.668 88.331 139.792 C94.885 143.072 101.373 146.477 107.914 149.779 C110.899 151.286 114.602 152.521 117.13 154.735 C122.465 159.409 121.395 166.908 121.472 173.265 C121.655 188.515 121.333 203.768 121.466 219.018 C121.562 230.102 121.347 241.189 121.483 252.271 C121.514 254.807 122.204 262.251 120.25 263.874 C118.176 265.594 109.994 260.484 107.673 259.256 C95.607 252.874 83.343 246.825 71.148 240.692 C55.759 232.952 40.48 224.985 25.119 217.191 C17.976 213.567 8.737 210.817 4.013 203.98 C-1.659 195.769 0.355 184.447 0.317 175.008 C0.23 153.424 0.207 131.835 0.246 110.252 C0.252 106.636 -0.873 98.477 4.713 98.372 Z" class="lg-ink a-left"/><path d="M1097.718 96.597 C1099.813 95.445 1126.417 96.036 1130.251 96.439 C1121.772 107.833 1113.774 119.67 1105.027 130.851 C1103.783 132.442 1096.088 142.854 1096.172 143.975 C1096.284 145.465 1104.463 155.746 1105.91 157.779 C1111.898 166.191 1118.001 174.522 1123.972 182.945 C1126.853 187.01 1129.997 190.755 1132.336 195.18 L1100.677 195.211 L1079.382 165.391 C1074.557 172.636 1068.952 180.604 1063.633 187.49 C1062.245 189.286 1059.879 194.128 1057.98 194.995 C1055.605 196.078 1030.795 195.133 1026.301 195.128 L1063.395 144.139 L1028.74 96.382 C1032.849 96.261 1059.604 95.53 1061.526 96.581 C1063.513 97.667 1077.216 118.596 1079.524 122.032 C1081.373 119.018 1096.141 97.464 1097.718 96.597 Z" class="lg-ink a-letter" style="--i:7"/><path d="M584.066 96.512 C593.023 95.216 602.685 96.134 611.727 96.205 C612.005 110.838 612.01 125.49 611.889 140.126 C611.831 147.022 610.616 156.009 613.902 162.334 C620.994 175.988 643.042 176.343 649.862 162.081 C653.013 155.491 651.795 147.19 651.806 140.113 C651.829 125.508 651.724 110.899 651.954 96.295 C656.846 96.163 661.75 96.236 666.644 96.179 C670.935 96.129 675.289 95.788 679.523 96.577 C679.447 110.107 679.466 123.646 679.522 137.176 C679.56 146.305 680.334 155.873 678.348 164.854 C677.385 169.211 675.448 173.445 673.155 177.252 C659.865 199.323 624.022 203.383 603.241 190.38 C596.57 186.206 591.587 180.53 588.212 173.437 C582.547 161.534 584.187 147.564 584.152 134.765 C584.117 122.015 584.138 109.264 584.066 96.512 Z" class="lg-ink a-letter" style="--i:3"/><path d="M1242.633 94.83 C1245.16 94.817 1250.31 94.546 1251.926 96.957 C1252.877 98.377 1252.229 116.739 1252.229 119.766 C1246.337 118.97 1240.557 117.849 1234.719 119.381 C1228.959 120.892 1224.296 124.327 1221.047 129.357 C1220.554 130.12 1219.769 130.843 1219.444 131.696 C1216.679 138.971 1217.571 147.097 1217.464 154.86 C1217.281 168.059 1217.252 181.305 1217.501 194.502 L1190.996 194.465 L1191.011 96.901 L1217.231 96.967 C1217.318 100.303 1217.504 103.507 1217.136 106.833 L1219.712 106.753 C1223.465 98.377 1234.145 94.877 1242.633 94.83 Z" class="lg-muted a-letter" style="--i:9"/><path d="M244.883 98.595 C246.423 97.513 250.501 96.56 251.312 95.252 C252.599 95.286 253.497 95.714 254.154 96.917 C254.87 98.231 254.444 100.153 254.57 101.589 C254.634 102.333 255.122 102.912 255.202 103.646 C255.728 108.441 255.229 113.567 255.229 118.394 L255.229 151.407 C255.229 153.477 255.354 155.591 255.214 157.656 C255.14 158.75 254.545 159.585 254.642 160.738 C254.705 161.478 255.16 162.086 255.213 162.83 C255.568 167.778 255.759 177.006 255.199 181.825 C255.123 182.477 254.712 183.011 254.635 183.662 C254.346 186.128 254.657 188.645 254.18 191.113 C253.914 192.485 252.783 194.423 252.022 195.606 C249.037 200.241 244.965 202.007 240.347 204.581 C235.706 207.168 231.201 210.031 226.525 212.597 C219.336 216.541 212.51 221.185 205.332 225.156 C199.607 228.322 194.019 231.624 188.439 235.043 C186.827 236.03 184.962 236.638 183.349 237.628 C180.01 239.675 176.663 241.631 173.285 243.595 C172.534 244.031 171.942 244.758 171.166 245.146 C168.296 246.58 145.705 259.242 145.13 260.252 L143.401 260.224 C142.493 256.77 142.91 252.83 142.929 249.282 C142.956 244.196 142.888 239.111 142.908 234.026 C142.976 216.687 142.97 199.344 142.928 182.005 C142.915 176.499 141.996 165.158 143.311 160.298 C143.792 158.522 145.239 156.745 146.528 155.472 C148.749 153.277 151.528 152.452 154.122 150.905 C157.16 149.092 160.139 146.956 163.281 145.332 C165.525 144.173 167.898 143.143 170.06 141.854 C184.947 132.972 199.968 124.442 215.038 115.906 C217.471 114.529 219.691 112.722 222.133 111.354 C226.861 108.705 231.533 105.896 236.287 103.334 C239.157 101.788 242.206 100.477 244.883 98.595 Z" class="lg-accent a-right"/><path d="M1293.737 94.263 C1298.345 94.003 1303.383 93.89 1307.982 94.27 C1310.151 94.45 1312.256 95.195 1314.519 95.254 C1315.407 95.278 1315.959 95.778 1316.777 96.007 C1318.651 96.533 1320.557 96.685 1322.392 97.369 C1325.595 98.564 1338.9 104.341 1338.186 108.294 C1337.893 109.922 1334.823 113.513 1333.765 114.99 C1332.35 116.964 1328.381 124.977 1326.093 125.229 C1325.511 125.292 1324.719 125.342 1324.179 125.08 C1322.432 124.233 1320.998 121.892 1319.534 120.607 C1318.275 119.503 1316.759 118.744 1315.395 117.76 C1314.429 117.063 1310.471 115.515 1309.327 115.337 C1308.348 115.185 1307.321 115.391 1306.354 115.194 C1305.717 115.064 1305.228 114.627 1304.567 114.537 C1298.536 113.719 1289.861 114.359 1286.612 120.359 C1286.11 121.285 1286.224 122.508 1286.231 123.527 C1286.282 131.421 1297.811 132.043 1303.217 133.317 C1303.842 133.464 1304.291 133.949 1304.94 134.076 C1321.489 137.303 1341.676 142.325 1342.462 163.031 C1342.619 167.17 1342.689 171.581 1341.114 175.419 C1335.701 188.606 1324.25 193.449 1311.393 196.196 C1309.036 196.699 1306.341 196.391 1303.934 196.579 C1303.107 196.644 1302.467 197.188 1301.64 197.239 C1298.809 197.413 1297.08 196.861 1294.562 196.667 C1288.787 196.223 1283.268 195.77 1277.991 193.501 C1277.389 193.242 1276.702 193.349 1276.11 193.08 C1272.268 191.333 1261.278 186.26 1259.319 182.676 C1258.136 180.51 1263.454 175.508 1263.915 172.706 C1264.149 171.292 1263.22 169.88 1262.989 168.476 L1262.229 168.196 L1262.22 166.696 L1263.161 166.894 C1264.507 165.676 1273.218 162.555 1274.907 163.171 C1276.826 163.87 1278.971 168.377 1281.326 169.844 C1284.666 171.926 1287.948 173.882 1291.746 174.927 C1293.135 175.31 1294.543 175.141 1295.953 175.273 C1296.681 175.341 1297.261 175.805 1298.002 175.86 C1304.02 176.306 1312.99 175.454 1315.981 169.127 C1316.388 168.264 1316.229 167.114 1316.229 166.188 C1316.229 160.57 1310.843 158.384 1306.232 157.176 C1304.344 156.681 1302.513 155.669 1300.538 155.412 C1296.513 154.888 1292.552 153.629 1288.638 152.591 C1286.514 152.028 1284.38 151.719 1282.246 151.203 C1274.339 149.29 1266.31 143.618 1262.414 136.331 C1261.491 134.604 1261.359 132.663 1260.896 130.793 C1260.048 127.362 1259.518 122.756 1260.285 119.14 C1260.399 118.604 1260.823 118.212 1260.97 117.682 C1261.188 116.897 1261.079 116.018 1261.348 115.257 C1265.348 103.959 1276.016 98.786 1286.697 95.861 C1288.505 95.366 1291.944 94.364 1293.737 94.263 Z" class="lg-muted a-letter" style="--i:10"/><path d="M926.644 123.671 C950.016 74.723 1030.378 87.869 1030.479 144.297 C1030.495 153.095 1029.058 161.499 1025.04 169.428 C1001.164 216.542 922.156 202.046 922.086 146.252 C922.076 138.529 923.284 130.707 926.644 123.671 Z M964.029 121.567 C959.282 124.207 955.572 128.058 953.235 132.991 C951.393 136.881 950.243 140.918 950.225 145.252 C950.105 173.784 987.542 183.308 999.36 158.044 C1001.111 154.3 1002.229 150.13 1002.244 145.986 C1002.317 125.977 982.522 111.281 964.029 121.567 Z" class="lg-ink a-letter" style="--i:6"/><path d="M733.657 96.941 C751.563 89.068 778.408 93.838 786.741 113.411 C792.696 127.396 790.865 143.517 790.799 158.366 C790.745 170.627 790.869 182.885 790.693 195.145 L762.962 195.186 C763.011 179.86 762.945 164.534 763.018 149.208 C763.057 141.103 763.971 132.26 758.97 125.309 C750.046 112.904 729.062 117.108 722.869 129.835 C719.536 136.685 720.592 145.114 720.576 152.503 C720.545 166.74 720.494 180.979 720.528 195.216 L692.773 195.323 L692.872 96.289 L720.168 96.297 L720.239 107.215 C724.176 102.987 728.299 99.297 733.657 96.941 Z" class="lg-ink a-letter" style="--i:4"/><path d="M518.575 96.054 C527.127 93.469 536.712 92.631 545.532 94.214 C557.152 96.3 567.49 101.446 575.603 110.098 L557.741 129.629 C553.879 125.625 550.29 121.44 544.823 119.598 C540.863 118.263 536.365 117.837 532.235 118.587 C505.015 123.53 503.579 165.317 530.57 171.949 C535.725 173.216 541.642 172.799 546.434 170.431 C551.286 168.033 554.431 164.498 557.82 160.4 C564.314 165.332 570.785 170.606 576.698 176.222 C571.309 183.407 565.607 189.214 557.382 193.116 C550.727 196.273 543.064 197.537 535.754 197.572 C473.84 197.869 463.663 112.653 518.575 96.054 Z" class="lg-ink a-letter" style="--i:2"/><path d="M384.932 107.883 C406.553 88.508 457.94 85.599 470.698 116.781 C474.59 126.294 473.552 137.397 473.497 147.449 C473.41 163.372 473.771 179.302 473.446 195.224 L447.207 195.179 L447.065 185.579 C443.413 189.312 439.309 192.421 434.442 194.423 C419.317 200.644 396.573 198.402 385.272 185.776 C381.581 181.653 379.591 176.602 378.629 171.215 C375.975 156.355 383.217 142.682 397.373 137.175 C404.083 134.564 411.11 133.157 418.297 132.735 C427.523 132.192 437.3 133.001 446.103 135.849 C445.997 131.353 446.027 127.269 443.595 123.3 C437.617 113.544 420.359 113.328 411.175 118.009 C406.801 120.238 403.886 123.619 400.476 127.029 C394.322 121.67 389.571 114.564 384.932 107.883 Z M404.697 163.252 C404.586 166.496 406 169.732 408.332 171.96 C416.251 179.522 436.122 177.272 442.81 168.918 C446.739 164.009 446.596 158.86 446.833 152.904 C440.858 152.055 434.815 151.24 428.774 151.071 C420.358 150.836 405.09 151.786 404.697 163.252 Z" class="lg-ink a-letter" style="--i:1"/><path d="M354.408 96.736 C360.118 94.025 367.299 93.06 373.392 95.015 C374.368 95.329 375.56 95.54 376.077 96.54 C377.057 98.436 376.401 115.751 376.409 119.204 C373.859 121.13 370.065 119.258 366.997 119.198 C361.682 119.095 356.216 120.207 351.934 123.509 C343.812 129.772 343.682 138.776 343.605 148.153 C343.48 163.486 343.49 178.842 343.556 194.175 C343 194.539 342.417 195.093 341.751 195.221 C339.435 195.667 336.638 195.252 334.275 195.252 C328.075 195.252 321.873 195.152 315.673 195.205 C315.66 174.06 315.68 152.912 315.608 131.766 C315.583 124.097 315.605 116.425 315.65 108.755 C315.675 104.557 315.449 100.405 315.864 96.22 C324.881 96.146 334.428 95.297 343.373 96.498 L343.487 105.696 C345.494 105.122 346.791 102.161 348.371 100.714 C350.13 99.102 352.256 97.758 354.408 96.736 Z" class="lg-ink a-letter" style="--i:0"/><path d="M106.67 82.251 C106.537 77.296 111.487 73.009 116.358 73.415 C119.581 73.683 122.885 75.194 126.004 76.024 C136.798 78.897 147.441 82.347 158.216 85.263 C163.257 86.627 169.871 87.695 169.789 94.333 C169.729 99.171 164.818 103.177 160.116 102.697 C155.194 102.193 150.162 100.036 145.443 98.615 C136.507 95.923 127.469 93.544 118.515 90.909 C113.437 89.415 106.849 88.939 106.67 82.251 Z" class="lg-accent a-line"/><path d="M804.97 63.015 L832.943 62.797 C833.693 68.178 833.289 73.88 833.264 79.315 C833.223 88.5 833.199 97.685 833.319 106.869 C840.901 99.012 850.336 94.726 861.167 93.618 C869.654 92.751 877.995 94.203 885.827 97.487 C892.793 100.407 898.862 105.518 903.618 111.324 C920.339 131.737 917.883 164.395 900.294 183.384 C887.736 196.941 865.032 201.533 848.023 194.439 C841.943 191.904 836.684 187.691 832.421 182.738 L832.396 195.133 L804.814 195.322 Z M832.155 144.253 C831.141 170.045 862.605 182.928 879.711 163.525 C883.419 159.319 885.883 153.481 886.12 147.859 C887.756 109.05 833.554 108.698 832.155 144.253 Z" class="lg-ink a-letter" style="--i:5"/><path d="M123.216 55.252 C123.305 50.605 128.596 46.166 133.158 46.63 C137.83 47.105 142.587 49.31 147.074 50.642 C156.888 53.555 166.753 56.38 176.596 59.196 C181.62 60.633 188.497 61.793 188.302 68.485 C188.161 73.353 183.017 77.475 178.292 76.713 C173.036 75.866 167.754 73.806 162.654 72.298 C153.797 69.681 144.859 67.202 136.057 64.407 C130.846 62.752 123.079 62.378 123.216 55.252 Z" class="lg-accent a-line a-line2"/><path d="M128.534 0.037 C134.239 -0.324 139.62 2.008 144.99 3.654 C151.6 5.68 158.196 7.746 164.801 9.789 C189.305 17.367 214.006 24.323 238.457 32.066 C250.15 35.768 265.913 37.29 269.802 51.249 C270.439 53.536 270.882 56.842 268.429 58.194 C266.263 59.388 259.819 58.333 257.056 58.583 C251.258 59.108 245.301 62.333 241.016 66.168 C235.387 71.206 231.597 77.801 227.578 84.097 C226.307 86.088 225.235 88.416 223.667 90.189 C221.551 92.581 215.794 94.762 212.859 96.366 C206.648 99.763 200.501 103.281 194.32 106.729 C191.881 108.09 189.438 110.163 186.698 110.784 C187.258 108.32 189.212 106.351 190.568 104.263 C193.377 99.939 196.056 95.532 198.901 91.226 C207.935 77.553 215.241 62.696 226.927 51.032 C202.938 43.558 178.784 36.62 154.81 29.118 C149.488 27.452 144.152 25.798 138.79 24.271 C136.542 23.631 134.149 22.591 131.806 22.415 C129.549 22.246 127.061 22.813 124.971 23.651 C114.525 27.839 109.2 39.657 103.456 48.531 C90.829 68.037 79.154 88.337 65.225 106.964 L22.873 86.265 C34.203 79.338 46.343 73.666 58.031 67.371 C61.033 65.755 70.407 61.657 72.254 59.615 C74.352 57.293 75.704 53.738 77.435 51.094 C89.367 32.864 103.507 1.623 128.534 0.037 Z" class="lg-ink a-flap"/></svg></div>
+
+  <header class="topbar">
+    <button id="menu-toggle" class="icon-button" data-icon="menu" aria-label="Meni"></button>
+    <button id="back" class="btn">←&nbsp; Nazad</button>
+    <button id="logo" aria-label="Početni ekran" title="Početni ekran"></button>
+    <span id="reader"></span>
+    <button id="theme" class="icon-button" aria-label="Promeni temu" title="Promeni temu"></button>
+  </header>
+  <script>
+    // Animacija kreće tek kad je prozor nacrtan, a klik ili taster je preskaču.
+    (() => {
+      const splash = document.getElementById('splash');
+      document.getElementById('logo').append(splash.firstElementChild.cloneNode(true));
+      const done = () => splash.remove();
+      const start = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+        splash.classList.add('run');
+        setTimeout(done, 4000);
+      }));
+      if (document.readyState === 'complete') start(); else addEventListener('load', start);
+      splash.addEventListener('animationend', e => { if (e.target === splash) done(); });
+      splash.addEventListener('click', done);
+      addEventListener('keydown', done, { once: true });
+    })();
+  </script>
+
+  <div class="shell">
+    <nav class="sidebar" aria-label="Glavni meni">
+      <button data-page="start" data-icon="home">Početni ekran</button>
+      <button data-page="card" data-icon="credit-card">Kartica</button>
+      <button data-page="sign" data-icon="edit">Potpis PDF-a</button>
+      <button data-page="check" data-icon="check-circle">Provera potpisa</button>
+      <button data-page="euprava" data-icon="building">eUprava</button>
+      <button data-page="eporezi" data-icon="percent">ePorezi <span id="eporezi-badge" class="count" hidden>uključeno</span></button>
+      <button data-page="pin" data-icon="hash">Promena PIN-a</button>
+      <button data-page="help" data-icon="info">Pomoć</button>
+      <aside class="promo">
+        <img class="sajti-logo" src="sajti-logo.svg" alt="sajti.rs">
+        <h2>Napravite sajt za svoj posao</h2>
+        <p>Gotov za 3 minuta, bez programera.</p>
+        <button class="btn" data-sajti="">Otvori Sajti</button>
+      </aside>
+      <aside class="promo">
+        <p class="eyebrow">racunbox.rs</p>
+        <h2>Aplikacija za izdavanje računa i faktura</h2>
+        <p>Za firme i preduzetnike. Prvih 30 dana besplatno, bez platne kartice.</p>
+        <button class="btn" data-fakture="" data-icon="receipt">Otvori RačunBox</button>
+      </aside>
+    </nav>
+
+    <main id="main" data-file-drop-target>
+      <section id="page-start" class="page" hidden>
+        <div class="page-head"><div><h1>Šta želite da uradite?</h1></div></div>
+        <div class="choices">
+          <div class="panel choice">
+            <div class="circle" data-icon="credit-card"></div>
+            <h2>Lična karta i potpis</h2>
+            <p>Čitanje kartice, potpis PDF-a, eUprava i ePorezi. Bez naloga i bez interneta za čitanje. Podaci sa kartice ostaju na ovom računaru.</p>
+            <div class="buttons"><button class="btn primary" id="start-card">Otvori ličnu kartu</button></div>
+          </div>
+          <div class="panel choice">
+            <div class="circle" data-icon="receipt"></div>
+            <h2>Fakture za firmu</h2>
+            <p>Izdavanje računa i faktura na racunbox.rs. <span class="logged-out">Prvih 30 dana je besplatno, bez platne kartice.</span></p>
+            <div class="buttons logged-out"><button class="btn link" data-fakture="pocetna">Mogućnosti i cene</button><button class="btn" data-fakture="registracija">Registruj se</button><button class="btn" data-fakture="prijava">Prijavi se</button></div>
+            <div class="buttons logged-in" hidden><button class="btn" data-fakture="">Otvori moj RačunBox</button></div>
+          </div>
+          <div class="panel choice wide">
+            <img class="sajti-logo" src="sajti-logo.svg" alt="sajti.rs">
+            <div>
+              <h2>Napravite sajt za svoj posao</h2>
+              <p>Odgovorite na par pitanja i sajt je gotov za 3 minuta, bez programera. Za majstore, salone, restorane, apartmane i prodavnice.</p>
+            </div>
+            <div class="buttons"><button class="btn" data-sajti="registracija">Napravi sajt</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-card" class="page">
+        <div id="waiting" class="empty" aria-live="polite">
+          <div class="circle" data-icon="credit-card"></div>
+          <svg id="turn" viewBox="0 0 160 132" role="img" aria-label="Kartica se okreće, pa čipom ulazi u čitač" hidden>
+            <defs><clipPath id="above-slot"><rect width="160" height="105"/></clipPath></defs>
+            <g clip-path="url(#above-slot)"><g class="t-slide"><g class="t-turn">
+              <rect class="t-card" x="54" y="6" width="52" height="80" rx="5"/>
+              <g class="t-back"><path d="M63 20h34M63 28h34M63 36h22"/></g>
+              <g class="t-front"><rect x="70" y="60" width="20" height="17" rx="3"/><path d="M70 68.5h6M84 68.5h6M76 60v17M84 60v17"/></g>
+            </g></g></g>
+            <rect class="t-reader" x="32" y="102" width="96" height="26" rx="7"/>
+            <path class="t-slot" d="M48 105h64"/>
+          </svg>
+          <h1 id="title"></h1>
+          <p id="text"></p>
+          <ol id="card-help" class="steps" hidden>
+            <li><b>Okrenite karticu na drugu stranu.</b> Čip (zlatna pločica) ulazi prvi. Kod nekih čitača gleda nagore, a kod nekih nadole.</li>
+            <li><b>Gurnite je do kraja</b>, dok ne osetite otpor.</li>
+            <li><b>Obrišite kontakte čipa</b> suvom mekom krpom, pa probajte ponovo.</li>
+            <li><b>Probajte drugu karticu sa čipom</b>, na primer zdravstvenu. Ako ni nju ne čita, problem je u čitaču.</li>
+          </ol>
+          <button id="retry" class="btn primary" hidden>Pokušaj ponovo</button>
+        </div>
+
+        <article id="result" hidden>
+          <div class="page-head">
+            <div>
+              <h1><span id="name"></span> <span id="validity" class="badge"></span></h1>
+              <p id="type"></p>
+            </div>
+            <div class="buttons">
+              <button id="copy-all" class="btn" data-icon="copy">Kopiraj sve</button>
+              <button id="print" class="btn" data-icon="print">Štampaj</button>
+              <button id="save-pdf" class="btn primary" data-icon="download">Sačuvaj PDF</button>
+            </div>
+          </div>
+          <div class="columns">
+            <div id="sections"></div>
+            <div id="side">
+              <div class="panel" id="photo-panel">
+                <img id="photo" alt="Fotografija sa kartice">
+                <button id="save-photo" class="btn" data-icon="image">Sačuvaj fotografiju</button>
+              </div>
+              <div class="panel" id="cyrillic-row">
+                <label class="check"><input type="checkbox" id="cyrillic"> Ćirilični natpisi u PDF-u</label>
+              </div>
+              <p class="help" id="copy-hint">Kliknite na podatak da ga kopirate.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="page-sign" class="page narrow" hidden>
+        <div class="page-head"><div><h1>Potpis PDF-a</h1><p>Original ostaje isti, a potpisana kopija se čuva posebno. Može i više dokumenata odjednom.</p></div></div>
+        <div class="notice info">
+          <b>Potreban je sertifikat na ličnoj karti</b>
+          <p>Njime se potpisuje PDF. Nema ga svaka lična karta: upisuje se besplatno na vaš zahtev, u policijskoj stanici. Bez njega radi samo čitanje podataka.</p>
+        </div>
+        <form id="sign-form">
+          <div class="panel">
+            <h2><span class="step">1</span> Dokument</h2>
+            <div class="file"><button type="button" class="btn pick-pdf" data-icon="paperclip">Izaberi PDF</button> <span class="file-name">ili ga prevucite u prozor</span></div>
+            <ul id="files" class="rows files" hidden></ul>
+            <div id="stamp-options" hidden>
+              <label class="check"><input type="checkbox" id="stamp-visible" checked> Vidljiva oznaka sa imenom i datumom</label>
+              <p class="help">Kliknite na stranu gde treba da stoji oznaka, ili je prevucite. Radi i strelicama na tastaturi.</p>
+              <div class="pager">
+                <button type="button" id="page-prev" class="icon-button" aria-label="Prethodna strana">‹</button>
+                <span id="page-number"></span>
+                <button type="button" id="page-next" class="icon-button" aria-label="Sledeća strana">›</button>
+              </div>
+              <div id="preview"><canvas></canvas><button type="button" id="stamp" aria-label="Oznaka potpisa, pomera se strelicama"><i>Elektronski potpisano</i><b>Ime i prezime</b><i>datum i vreme</i></button></div>
+              <p id="preview-message" class="help" role="status"></p>
+            </div>
+          </div>
+          <div class="panel">
+            <h2><span class="step">2</span> Vremenski žig</h2>
+            <label class="check"><input type="checkbox" id="tsa-on"> Dodaj vremenski žig</label>
+            <p class="help">Nezavisan server potvrđuje kada je dokument potpisan. Potreban je internet. Šalje se samo otisak potpisa, a ne dokument.</p>
+            <div id="tsa-options" hidden>
+              <label class="field">Izdavalac
+                <select id="tsa-provider"><option value="">DigiCert, besplatno</option><option value="other">Drugi izdavalac</option></select>
+                <small id="tsa-free">Nije kvalifikovan žig po srpskom zakonu.</small>
+              </label>
+              <div id="tsa-other" hidden>
+                <label class="field">Adresa servera <input id="tsa-url" type="url" placeholder="https://" autocomplete="off" spellcheck="false"></label>
+                <label class="field">Korisničko ime <input id="tsa-user" autocomplete="off" spellcheck="false"></label>
+                <label class="field">Lozinka <input id="tsa-password" type="password" autocomplete="off"><small>Podatke dobijate od izdavaoca. Lozinka se ne čuva, pa se unosi posle svakog pokretanja aplikacije.</small></label>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <h2><span class="step">3</span> PIN lične karte</h2>
+            <label class="field">PIN
+              <input id="sign-pin" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" autocomplete="off" required>
+              <small>Ako niste sigurni u PIN, nemojte da pogađate: posle 3 pogrešna pokušaja kartica se blokira. PIN je u koverti koju ste dobili uz karticu.</small>
+            </label>
+          </div>
+          <p class="notice">Potpis sadrži ceo vaš sertifikat, u kome je i JMBG. Ko dobije ovaj PDF, može da ga pročita.</p>
+          <div class="bar"><p id="sign-message" class="message" role="alert"></p><button id="sign-submit" class="btn primary" disabled>Potpiši</button></div>
+        </form>
+      </section>
+
+      <section id="page-check" class="page narrow" hidden>
+        <div class="page-head"><div><h1>Provera potpisa</h1><p>Ko je potpisao PDF i da li je menjan posle toga. Kartica nije potrebna.</p></div></div>
+        <div class="panel">
+          <h2>Dokument</h2>
+          <div class="file"><button type="button" class="btn primary pick-pdf" data-icon="paperclip">Izaberi PDF</button> <span class="file-name">ili ga prevucite u prozor</span></div>
+        </div>
+        <div id="signatures" aria-live="polite"></div>
+        <p class="help">Provera radi bez interneta, pa ne pokazuje da li je sertifikat u međuvremenu opozvan.</p>
+      </section>
+
+      <section id="page-euprava" class="page narrow" hidden>
+        <div class="page-head"><div><h1>eUprava</h1><p>Prijava sertifikatom sa lične karte.</p></div></div>
+        <div class="notice info">
+          <b>Potreban je sertifikat na ličnoj karti</b>
+          <p>Njime se prijavljujete na eUpravu. Nema ga svaka lična karta: upisuje se besplatno na vaš zahtev, u policijskoj stanici. Bez njega radi samo čitanje podataka.</p>
+        </div>
+        <div class="panel">
+          <h2>Prijava</h2>
+          <ol>
+            <li>Ubacite ličnu kartu u čitač.</li>
+            <li>Ako još nemate eID nalog, prvo kliknite „Registruj nalog“ i potvrdite imejl koji dobijete.</li>
+            <li>Ako ga imate, kliknite „Prijavi se“ i na portalu izaberite prijavu kvalifikovanim sertifikatom.</li>
+            <li>Izaberite sertifikat čiji se naziv završava sa „Auth“ i unesite PIN.</li>
+          </ol>
+          <p class="help">Aplikacija sama podešava browser, isključuje prijavu na ePoreze i otvara poseban prozor. Ako nešto krene naopako, zatvorite taj prozor i kliknite ponovo.</p>
+          <p class="help">Ako niste sigurni u PIN, nemojte da pogađate: posle 3 pogrešna pokušaja kartica se blokira. PIN je u koverti koju ste dobili uz karticu.</p>
+        </div>
+        <div class="bar"><p id="portal-message" class="message" role="status"></p><button id="register-eid" class="btn">Registruj nalog</button><button id="open-euprava" class="btn primary">Prijavi se</button></div>
+        <div class="panel">
+          <h2>Browseri</h2>
+          <p class="help">Podešavaju se sami kad otvorite eUpravu odavde. Ako je otvarate direktno u browseru, podesite ih ovde.</p>
+          <ul id="browsers" class="rows"></ul>
+          <button id="browsers-toggle" class="btn"></button>
+        </div>
+      </section>
+
+      <section id="page-eporezi" class="page narrow" hidden>
+        <div class="page-head"><div><h1>ePorezi <span id="eporezi-status" class="badge"></span></h1><p>Zamena za aplikaciju SmartBox.</p></div></div>
+        <div class="notice info">
+          <b>Potreban je sertifikat na ličnoj karti</b>
+          <p>Ako imate firmu ili ste preduzetnik, ovim sertifikatom se prijavljujete na ePoreze i potpisujete prijave. Nema ga svaka lična karta: upisuje se besplatno na vaš zahtev, u policijskoj stanici. Bez njega radi samo čitanje podataka.</p>
+        </div>
+        <div class="panel">
+          <h2>Prijava</h2>
+          <ol>
+            <li>Ubacite ličnu kartu i kliknite „Uključi prijavu“. Uključuje se posle svakog pokretanja aplikacije.</li>
+            <li>Otvorite ePoreze i izaberite „Kvalifikovani elektronski sertifikat“, pa „SmartBox“. Ne birajte eID nalog.</li>
+            <li>Kao izdavaoca izaberite Ministarstvo unutrašnjih poslova.</li>
+            <li>Ako browser pita za pristup lokalnoj mreži, dozvolite ga.</li>
+          </ol>
+          <p class="help">Ostavite ovu aplikaciju otvorenu dok radite na portalu. Ako niste sigurni u PIN, nemojte da pogađate: posle 3 pogrešna pokušaja kartica se blokira. PIN je u koverti koju ste dobili uz karticu.</p>
+        </div>
+        <div class="bar"><p id="eporezi-message" class="message" role="alert"></p><button id="eporezi-toggle" class="btn">Uključi prijavu</button><button id="open-eporezi-site" class="btn primary">Otvori ePoreze</button></div>
+      </section>
+
+      <section id="page-pin" class="page narrow" hidden>
+        <div class="page-head"><div><h1>Promena PIN-a</h1><p id="pin-state"></p></div></div>
+        <p class="notice">Posle 3 pogrešna pokušaja kartica se blokira. Deblokada se radi u policijskoj stanici. Ako niste sigurni u trenutni PIN, nemojte da pogađate: on je u koverti koju ste dobili uz karticu.</p>
+        <form id="pin-form">
+          <div class="panel">
+            <label class="field">Trenutni PIN <input id="pin-old" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" autocomplete="off" required></label>
+            <label class="field">Novi PIN <input id="pin-new" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" autocomplete="off" required><small>Od 4 do 8 cifara.</small></label>
+            <label class="field">Ponovite novi PIN <input id="pin-repeat" type="password" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" autocomplete="off" required></label>
+          </div>
+          <div class="bar"><p id="pin-message" class="message" role="alert"></p><button id="pin-submit" class="btn primary">Promeni PIN</button></div>
+        </form>
+      </section>
+
+      <section id="page-help" class="page narrow" hidden>
+        <div class="page-head"><div><h1>Pomoć</h1></div></div>
+        <div class="panel questions">
+          <details open><summary>Aplikacija ne vidi čitač</summary><p>Izvucite čitač i priključite ga ponovo, najbolje direktno u računar. Treba da bude čitač kontaktnih kartica (CCID). Ako i dalje ne radi, u terminalu pokrenite:<br><code>sudo systemctl enable --now pcscd.socket</code></p></details>
+          <details><summary>Kartica se ne čita</summary><p>Čip (zlatna pločica) ulazi prvi. Ako tako ne radi, okrenite karticu na drugu stranu, jer kod nekih čitača čip gleda nagore, a kod nekih nadole. Gurnite je do kraja i obrišite kontakte čipa suvom mekom krpom. Zatvorite druge programe koji koriste karticu. Lična karta bez čipa ne može da se čita.</p></details>
+          <details><summary>Browser ne nudi sertifikat za eUpravu</summary><p>Zatvorite taj prozor, ubacite karticu i na strani eUprava ponovo kliknite „Prijavi se“. Aplikacija će otvoriti nov prozor, bez starih izbora. Browser instaliran kao Flatpak ili Snap nije podržan.</p></details>
+          <details><summary>Šta je sertifikat i da li mi treba</summary><p>To je elektronski potpis upisan na čip lične karte. Treba vam za prijavu na eUpravu i ePoreze preko ove aplikacije i za potpisivanje PDF-a, na primer ako imate firmu ili ste preduzetnik. Za samo čitanje podataka nije potreban.</p></details>
+          <details><summary>Kako da dobijem sertifikat</summary><p>Upisuje se besplatno, u bilo kojoj policijskoj stanici koja izdaje sertifikate. Potrebni su važeća lična karta sa čipom, PIN i najmanje 18 godina. Zahtev podnosite lično, a termin možete da zakažete preko eUprave. Sertifikat radi odmah i važi do 5 godina, ali ne duže od lične karte. Obnavlja se najranije 6 meseci pre isteka. Podrška MUP-a: 011/3620-850.</p></details>
+          <details><summary>Koji sertifikat da izaberem</summary><p>Za prijavu onaj čiji se naziv završava sa „Auth“. Sertifikat „Sign“ služi za potpisivanje.</p></details>
+          <details><summary>Šta je vremenski žig</summary><p>Bez žiga, vreme potpisa je ono sa vašeg računara. Žig izdaje nezavisan server i on potvrđuje da je potpis tada već postojao. Za to je potreban internet, a server dobija samo otisak potpisa, ne i dokument. Besplatni žig (DigiCert) nije kvalifikovan po srpskom zakonu. Ako vam neko traži kvalifikovan žig, ugovorite ga sa pružaocem iz Registra pružalaca kvalifikovanih usluga od poverenja, pa ovde unesite adresu, korisničko ime i lozinku koje dobijete.</p></details>
+          <details><summary>Provera kaže da identitet nije potvrđen</summary><p>Potpis može da bude sasvim ispravan. Aplikacija prepoznaje samo sertifikate MUP-a sa novijih ličnih karata, a ne i sertifikate Pošte, Halkoma, Privredne komore i drugih.</p></details>
+          <details><summary>PIN je pogrešan ili blokiran</summary><p>PIN je u koverti koju ste dobili uz karticu. Posle 3 pogrešna pokušaja kartica se blokira. Ako je blokirana, ili ste PIN zaboravili, podnesite lično zahtev za deblokadu u policijskoj stanici. Tada možete da izaberete i nov PIN.</p></details>
+          <details><summary>Potrebna mi je pomoć</summary><p>Pišite na podrska@racunbox.rs. Navedite šta ste kliknuli i koja se poruka pojavila. Nikad ne šaljite PIN ni sliku lične karte.</p></details>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="eporezi-dialog" aria-labelledby="eporezi-dialog-title">
+    <h2 id="eporezi-dialog-title">Prijava na ePoreze nije uključena</h2>
+    <p>Dok je isključena, portal ne vidi vašu karticu i piše da „konekcija sa čitačem kartice nije uspostavljena“. SmartBox ne treba da instalirate, ova aplikacija ga zamenjuje.</p>
+    <p>Na portalu izaberite „SmartBox“, a ne eID nalog. Ostavite ovu aplikaciju otvorenu dok radite.</p>
+    <p id="eporezi-dialog-message" class="error" role="alert"></p>
+    <div class="buttons"><button id="eporezi-dialog-cancel" class="btn">Odustani</button><button id="eporezi-dialog-enable" class="btn primary" autofocus>Uključi i otvori ePoreze</button></div>
+  </dialog>
+
+  <div id="toast" role="status"><span></span><button class="btn" hidden>Otvori</button></div>
+</body>
+</html>

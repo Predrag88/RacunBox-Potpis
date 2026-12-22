@@ -1,0 +1,45 @@
+/* Prepisano iz DIZAJN_APLIKACIJE.txt (2.3). Ne menjati ručno. */
+:root {
+  --bg:#f5f5f5; --sidebar-bg:#f5f5f5; --topbar-bg:#f5f5f5;
+  --surface-solid:#ffffff; --surface-sunken:#f9f9f9; --panel:#f9f9f9;
+  --mist:#efefef; --mist-hover:#e7e7e7; --hairline:#dbdbdb; --ice:#80bfff; --chart-line:#3f9f42;
+  --border:rgba(0,0,0,.06); --border-strong:rgba(0,0,0,.12); --highlight:rgba(255,255,255,.9);
+  --text:#252525; --text-secondary:#7c7c7c; --text-tertiary:#9a9a9a; --text-graphite:#626262;
+  --accent:#1f5fbf; --accent-pressed:#174a96; --accent-soft:rgba(69,147,226,.10); --accent-soft-strong:rgba(69,147,226,.18);
+  --primary-btn:#0d0d0d; --primary-btn-hover:#2b2b2b; --primary-btn-text:#ffffff;
+  --secondary:#7b61d9; --secondary-soft:rgba(123,97,217,.12); --info:#2ec2e0; --info-soft:rgba(46,194,224,.15);
+  --success:#00a68f; --success-soft:rgba(0,206,182,.16); --warn:#b2790a; --warn-soft:rgba(255,179,10,.2);
+  --danger:#e02b3d; --danger-soft:rgba(224,43,61,.13); --neutral-soft:rgba(110,110,118,.12);
+
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",Roboto,system-ui,sans-serif;
+  --font-mono:ui-monospace,"SF Mono","SFMono-Regular",Menlo,Consolas,monospace;
+  --font-label:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;
+
+  --radius-control:6px; --radius-btn:6px; --radius-sm:6px; --radius-md:12px; --radius-lg:12px; --radius-full:980px;
+
+  --shadow-xs:0 0 0 1px rgba(0,0,0,.06);
+  --shadow-card:0 0 0 1px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04),0 1px 3px rgba(0,0,0,.02);
+  --shadow-haze:0 0 0 1px rgba(0,0,0,.06),0 4px 48px rgba(0,0,0,.04);
+  --shadow-pop:0 0 0 1px rgba(0,0,0,.06),0 4px 48px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.04);
+  --shadow-btn:none;
+
+  --sidebar-w:240px; --topbar-h:56px;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+}
+html[data-theme="dark"] {
+  --bg:#141414; --sidebar-bg:#141414; --topbar-bg:#141414;
+  --surface-solid:#1e1e1e; --surface-sunken:#191919; --panel:#1a1a1a;
+  --mist:#262626; --mist-hover:#2f2f2f; --hairline:#333333; --ice:#80bfff; --chart-line:#5cc95f;
+  --border:rgba(255,255,255,.08); --border-strong:rgba(255,255,255,.14); --highlight:rgba(255,255,255,.045);
+  --text:#e8e8e8; --text-secondary:#a6a6a6; --text-tertiary:#808080; --text-graphite:#b0b0b0;
+  --accent:#6ea2ff; --accent-pressed:#9cc0ff; --accent-soft:rgba(110,162,255,.16); --accent-soft-strong:rgba(110,162,255,.26);
+  --primary-btn:#e3e3e3; --primary-btn-hover:#ffffff; --primary-btn-text:#1a1a1a;
+  --secondary:#a48af0; --secondary-soft:rgba(164,138,240,.18); --info:#4fd2ec; --info-soft:rgba(79,210,236,.2);
+  --success:#1fd6bb; --success-soft:rgba(31,214,187,.2); --warn:#ffb30a; --warn-soft:rgba(255,179,10,.24);
+  --danger:#ff5468; --danger-soft:rgba(255,84,104,.22); --neutral-soft:rgba(142,142,147,.16);
+
+  --shadow-xs:0 0 0 1px rgba(255,255,255,.07);
+  --shadow-card:0 0 0 1px rgba(255,255,255,.07),0 1px 2px rgba(0,0,0,.3);
+  --shadow-haze:0 0 0 1px rgba(255,255,255,.07),0 4px 48px rgba(0,0,0,.35);
+  --shadow-pop:0 0 0 1px rgba(255,255,255,.08),0 12px 32px rgba(0,0,0,.6);
+}

@@ -1,0 +1,39 @@
+name: racunbox-potpis
+arch: amd64
+platform: linux
+version: ${VERSION}
+release: 1
+section: utils
+maintainer: RačunBox <podrska@racunbox.rs>
+vendor: RačunBox
+homepage: https://racunbox.rs
+description: |
+  RačunBox Potpis: čitač lične karte i elektronski potpis
+  Čita ličnu kartu, saobraćajnu dozvolu i zdravstvenu knjižicu, i otvara
+  fakture na racunbox.rs.
+  Čuva i štampa podatke, potpisuje PDF, menja PIN i pomaže pri prijavi na
+  eUpravu i ePoreze.
+contents:
+  - src: bin/racunbox-potpis
+    dst: /usr/bin/racunbox-potpis
+    file_info: {mode: 0755}
+  - src: packaging/rs.racunbox.karta.desktop
+    dst: /usr/share/applications/rs.racunbox.karta.desktop
+    file_info: {mode: 0644}
+  - src: assets/icon.png
+    dst: /usr/share/icons/hicolor/512x512/apps/rs.racunbox.karta.png
+    file_info: {mode: 0644}
+  - src: assets/icon.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/rs.racunbox.karta.svg
+    file_info: {mode: 0644}
+  - src: licenses/*
+    dst: /usr/share/doc/racunbox-potpis/licenses/
+    file_info: {mode: 0644}
+overrides:
+  rpm:
+    replaces: ["racunbox-karta < 1.0.0"] # staro ime paketa
+    depends: [gtk4, webkitgtk6.0, pcsc-lite, pcsc-lite-libs, pcsc-lite-ccid, nss-tools, xdg-utils]
+  deb:
+    replaces: ["racunbox-karta (<< 1.0.0)"]
+    conflicts: ["racunbox-karta (<< 1.0.0)"]
+    depends: [libgtk-4-1, libwebkitgtk-6.0-4, libpcsclite1, pcscd, libccid, libnss3-tools, xdg-utils]

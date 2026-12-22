@@ -1,0 +1,94 @@
+# Razvoj
+
+Tehnička beleška za RačunBox Potpis. Opis programa je u [README.md](README.md).
+
+Čitač lične karte, saobraćajne dozvole i zdravstvene knjižice. Prikazuje i kopira
+podatke, čuva ih i štampa, menja PIN lične karte, potpisuje PDF sertifikatom sa
+kartice, podešava browsere za eUpravu i zamenjuje SmartBox za ePoreze.
+
+- `./build.sh` pokreće testove i pravi `bin/racunbox-potpis` (treba samo Podman)
+- `./build.sh paketi` pravi `.rpm` i `.deb` u `dist/` (verzija je u fajlu `VERSION`)
+- `./install.sh` dodaje aplikaciju u meni trenutnog korisnika, `./install.sh --ukloni` je briše
+- `test/token.sh` proverava potpis i ePoreze na softverskoj kartici (SoftHSM)
+- `bin/racunbox-potpis --demo` prikazuje izmišljene podatke, bez čitača
+
+Paketi rade na Fedori 44, Ubuntuu 24.04 i Debianu 13 i sami povlače sve što treba.
+Bez paketa, na računaru moraju da budu instalirani `pcsc-lite`, `pcsc-lite-ccid`, `gtk4` i
+`webkitgtk6.0`, a `pcscd.socket` uključen.
+
+## Dizajn
+
+Prati `DIZAJN_APLIKACIJE.txt` web aplikacije: `frontend/tokens.css` je prepisan
+odatle, ikonice i logo takođe, a fontovi Inter i DM Mono su ugrađeni. Svetla tema je
+podrazumevana (web koristi tamnu); izbor se pamti u `~/.config/racunbox-karta/settings.json`.
+
+## Fakture (racunbox.rs)
+
+Sajt se otvara u istom prozoru, ali u zasebnom WebKit kontekstu (`fakture_linux.c`):
+bez `wails` adresa i veze ka Go kodu, pa nema pristup kartici, PIN-u ni funkcijama
+aplikacije. Prijava se čuva u `~/.config/racunbox-karta/racunbox.rs/`, a posle nje
+se sledeći put otvara nalog. Kolačić `PHPSESSID` dobija rok od 30 dana, osim ako
+korisnik isključi „Zapamti me“; koliko sesija stvarno traje određuje i server. Linkovi ka drugim sajtovima idu u browser.
+Adresa nosi oznaku `izvor=aplikacija`, bez podataka o korisniku. Na Windowsu i
+macOS-u se za sada otvara browser. Dok se sajt učitava, preko njega je
+animacija logotipa (`loader_linux.c`).
+
+## Brzina sajta i OpenSC
+
+Kad je instaliran OpenSC, WebKit preko p11-kit-a pri svakoj novoj vezi pretražuje i
+karticu u čitaču, pa prvo otvaranje sajta traje oko 8 umesto 1,6 sekundi. Zato
+aplikacija pri pokretanju (`p11kit_linux.go`) pravi `~/.config/pkcs11/modules/opensc.module`
+sa `disable-in: WebKitNetworkProcess`, ako taj fajl ne postoji. To važi za sve WebKit
+programe tog korisnika; fajl ostaje i posle uklanjanja aplikacije i sme da se obriše.
+
+## Privatnost
+
+Aplikacija ne šalje podatke na internet, osim otiska potpisa kad korisnik uključi vremenski žig. Dugmad za eUpravu, racunbox.rs i sajti.rs samo
+otvaraju te stranice u browseru, bez podataka sa kartice. PIN koristi samo kad ga korisnik unese za
+promenu PIN-a, potpis ili ePoreze, i nigde ga ne čuva. Potpisan PDF sadrži ceo
+sertifikat, u kome je i JMBG. Podaci su samo u memoriji dok je
+kartica u čitaču. Sačuvane fajlove može da čita samo vlasnik naloga.
+
+## Prijava na eUpravu
+
+„Prijavi se“ i „Registruj nalog“ po potrebi podese browser, isključe zamenu za SmartBox i otvore
+stranu u novom Chrome-u (ili srodnom browseru) sa praznim, privremenim profilom. Chrome do gašenja
+pamti otkazan izbor sertifikata, pa ga u starom prozoru više ne nudi. Profil se briše kad se prozor
+zatvori. Bez takvog browsera otvara se podrazumevani.
+
+„Podesi browsere“ kopira modul srb-id-pkcs11 v0.6.0 u `~/.local/share/racunbox-karta`
+i upisuje ga u `pkcs11.txt` browsera (Chrome: `~/.pki/nssdb`, Firefox: profil).
+Pored fajla ostaje kopija `pkcs11.txt.racunbox-backup`. „Ukloni podešavanje“ briše
+samo taj upis. Radi na Linuxu (amd64); Flatpak browseri nisu podržani.
+
+## Potpis i ePorezi
+
+Potpis je PAdES-B, a sa vremenskim žigom PAdES-B-T (`timestamp.go`). Raniji potpisi u istom PDF-u ostaju važeći.
+Žig je isključen dok ga korisnik ne uključi. Podrazumevani server je DigiCert (besplatan,
+nije kvalifikovan po srpskom zakonu), a može i drugi, sa korisničkim imenom i lozinkom.
+Lozinka se ne čuva i šalje se samo preko https. Ako žig ne stigne, dokument se ne čuva.
+Više dokumenata se potpisuje uz jedan unos PIN-a (`batch.go`), a kopije idu u izabrani folder.
+Postojeći fajl se ne prepisuje. PIN se kartici ponavlja samo ako ona posle uspešnog potpisa
+ponovo zatraži prijavu.
+Potpisuju se tačno oni bajtovi koji su prikazani u pregledu. Mesto oznake se bira
+na strani, a rotirane strane su podržane.
+
+`verify.go` proverava potpise bez interneta: da li je sadržaj menjan, da li potpis
+pokriva ceo dokument, da li je neki potpis uklonjen i da li je sertifikat izdao MUP
+(MUPCA Građani 4). Druge izdavaoce ne prepoznaje, a opoziv ne proverava.
+
+Zamena za SmartBox sluša samo na 127.0.0.1, dok je uključena, i prima samo
+stranice ePoreza.
+
+## Kod
+
+- `reader.go` prati čitače i čita karticu
+- `service.go` sadrži funkcije koje poziva interfejs
+- `view.go` priprema podatke za prikaz
+- `portal.go` otvara eUpravu, a `portal_linux.go` čist prozor browsera za nju
+- `pin.go` menja PIN, `browsers.go` podešava browsere
+- `sign.go` potpisuje PDF, `token_linux.go` koristi karticu kroz PKCS#11
+- `frontend/pdfjs/` je pdf.js 6.5.438 (Apache 2.0), crta pregled PDF-a
+- `internal/` sadrži SmartBox kod iz Baš Čelika
+- `frontend/` je interfejs (HTML, CSS, JS, bez npm-a)
+- `card_test.go` testira čitanje sa simuliranom karticom
