@@ -2,3 +2,4 @@
 /.cache/
 /dist/
 *.syso
+/graphify-out/

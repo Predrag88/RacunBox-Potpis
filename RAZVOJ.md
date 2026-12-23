@@ -92,6 +92,11 @@ ponovo zatraži prijavu.
 Potpisuju se tačno oni bajtovi koji su prikazani u pregledu. Mesto oznake se bira
 na strani, a rotirane strane su podržane.
 
+Vidljiva oznaka (`stampText` i `stampImage` u `sign.go`) ima iste podatke i redosled kao u Adobe
+Reader-u: levo naziv sertifikata, desno `DN` i vreme sa zonom. Crta se kao slika sa providnom
+pozadinom, jer PDF fontovi biblioteke nemaju naša slova. Veličina 210 × 72 tačke je upisana i u
+`sign.go` i u `frontend/app.js` (`STAMP`), pa se menja na oba mesta. JMBG može da se izostavi.
+
 `verify.go` proverava potpise bez interneta: da li je sadržaj menjan, da li potpis
 pokriva ceo dokument, da li je neki potpis uklonjen i da li je sertifikat izdao MUP
 (MUPCA Građani 4). Druge izdavaoce ne prepoznaje, a opoziv ne proverava.
@@ -106,8 +111,44 @@ stranice ePoreza.
 - `view.go` priprema podatke za prikaz
 - `portal.go` otvara eUpravu, a `portal_linux.go` čist prozor browsera za nju
 - `pin.go` menja PIN, `browsers.go` podešava browsere
-- `sign.go` potpisuje PDF, `token_linux.go` koristi karticu kroz PKCS#11
+- `sign.go` potpisuje PDF, `token_card.go` koristi karticu kroz PKCS#11
 - `frontend/pdfjs/` je pdf.js 6.5.438 (Apache 2.0), crta pregled PDF-a
 - `internal/` sadrži SmartBox kod iz Baš Čelika
 - `frontend/` je interfejs (HTML, CSS, JS, bez npm-a)
 - `card_test.go` testira čitanje sa simuliranom karticom
+
+## Odluke i zamke
+
+Stvari koje se ne vide iz koda, a koštale su vremena:
+
+- **Pokvaren potpis nije uvek greška u proveri.** Kad se potpisan PDF ponovo sačuva (Chrome, Edge,
+  sečenje, smanjivanje), sadržaj se pomeri i `ByteRange` više ne pokazuje na potpis. `resaved` u
+  `verify.go` to prepoznaje i objašnjava. Nezavisna provera: `pdfsig fajl.pdf`.
+- **Sertifikat za ePoreze mora da bude base64 sa dopunom** (`StdEncoding` u `internal/xmlsign`). Bez nje
+  prijava ne radi samo kod nekih dužina sertifikata.
+- **PIN se nikad ne ponavlja sam.** Posle 3 pogrešna pokušaja kartica se blokira. Testovi rade samo na
+  softverskoj ili simuliranoj kartici.
+- **Windows, WebView2:** kad se napravi u skrivenom prozoru ostaje prazan dok se ne pozove
+  `web.Show()`, tj. `PutIsVisible(true)` (`fakture_windows.go`).
+- **Windows, kodna strana:** bez UTF-8 manifesta modul se ne učitava iz foldera sa našim slovima.
+- **macOS, Firefox:** prvi put može da čeka da korisnik klikne „Open“, pa izgleda kao da se zaglavio.
+- **macOS, Safari i Chrome** ne koriste PKCS#11, nego samo CryptoTokenKit. Sertifikat nude tek kad je
+  sertifikat izdavaoca u Keychain-u.
+- **macOS, Safari** blokira `ws://127.0.0.1` sa https strane, pa ePorezi tu ne mogu da rade.
+- **macOS 26** testu bez čitača daje prazan `TKSmartCard`, pa test mora da podmetne svoj.
+- **Tuđi kod:** program eKarta je služio samo kao dokaz da dodatak za macOS može da radi. Kod nije preuzet.
+
+## Objavljivanje
+
+1. Broj u `VERSION`, linkovi u `README.md` i spisak izmena u `docs/izmene.md`.
+2. Grane `mac` i `windows` na isti commit, pa sačekati `mac-rezultati` i `windows-rezultati`.
+3. `main` na isti commit i oznaka `vX.Y.Z`. `objava.yml` sam pravi fajlove i probno izdanje; ručno
+   napravljeno izdanje sa istom oznakom ruši objavu.
+4. Fajlovi se pojavljuju jedan po jedan, pa ih proveravati sa `SHA256SUMS.txt` tek kad su svi tu.
+5. Posle probe sa pravom karticom isključiti „Set as a pre-release“.
+
+## Mapa projekta
+
+`graphify-out/` (nije na GitHub-u) sadrži mrežu veza: `graph.html` za pregled, `GRAPH_REPORT.md` za
+sažetak. Posle izmena koda se osvežava sa `graphify update .`, a pitanja se postavljaju sa
+`graphify query "..."`.

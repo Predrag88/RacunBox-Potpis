@@ -1,0 +1,7 @@
+# Tuđi i pomoćni fajlovi koji ne govore ništa o aplikaciji
+frontend/pdfjs/
+licenses/
+assets/
+packaging/mac/icon.png
+frontend/sajti-logo.svg
+docs/*.png
