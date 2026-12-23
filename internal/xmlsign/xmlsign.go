@@ -93,7 +93,7 @@ func PopulateSignature(root *etree.Element, cert *x509.Certificate) error {
 	x509Data := keyInfo.CreateElement("X509Data")
 
 	x509Cert := x509Data.CreateElement("X509Certificate")
-	x509Cert.SetText(base64.RawStdEncoding.EncodeToString(cert.Raw))
+	x509Cert.SetText(base64.StdEncoding.EncodeToString(cert.Raw))
 
 	x509IssuerSerial := x509Data.CreateElement("X509IssuerSerial")
 
