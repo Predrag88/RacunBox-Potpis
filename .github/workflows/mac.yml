@@ -91,7 +91,7 @@ jobs:
           hdiutil attach dist/*.dmg -nobrowse | tail -1; ls -la /Volumes/*/ | tee rezultat/dmg.txt
           # ime, x, y i čekanje u sekundama; prozor je na 20,40 i širok 1000
           export KLIKOVI="3-ucitavanje 833 456 1
-          4-racunbox 600 740 7
+          4-racunbox 760 54 7
           5-pocetni 170 90 2
           6-tamna 986 95 2
           7-racunbox-tamni 833 456 6
