@@ -8,14 +8,15 @@ jobs:
   proba:
     strategy: { fail-fast: false, matrix: { os: [macos-15-intel, macos-26-intel] } }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v6
       - run: |
           mkdir r; sw_vers > r/z.txt; csrutil status >> r/z.txt; spctl --status >> r/z.txt 2>&1
-          { echo "#### obicno"; proba-ctk/proba.sh; echo "#### preuzeto"; proba-ctk/proba.sh preuzeto; } >> r/z.txt 2>&1 || true
-          system_profiler SPUSBDataType SPSmartCardsDataType > r/usb.txt 2>&1 || true; cat r/z.txt
+          echo "#### obicno" >> r/z.txt; proba-ctk/proba.sh >> r/z.txt 2>&1 || true
+          echo "#### preuzeto" >> r/z.txt; proba-ctk/proba.sh preuzeto >> r/z.txt 2>&1 || true
       - uses: actions/upload-artifact@v6
+        if: always()
         with: { name: "${{ matrix.os }}", path: r }
   rezultati:
     needs: proba
