@@ -1,0 +1,15 @@
+Using slot 0 with a present token (0x3448e815)
+Using slot 0 with a present token (0x3448e815)
+Using slot 0 with a present token (0x3448e815)
+Using slot 0 with a present token (0x3448e815)
+# racunbox.rs/karta.test
+=== RUN   TestSignPDFWithToken
+--- PASS: TestSignPDFWithToken (0.35s)
+=== RUN   TestEporeziWithToken
+2026/12/23 10:06:25.745945 INFO Smartbox server listening on ws://127.0.0.1:17165
+2026/12/23 10:06:25.746923 ERROR failed to accept WebSocket connection: request Origin "zlonamerni.example" is not authorized for Host "127.0.0.1:17165"
+2026/12/23 10:06:25.746968 http: superfluous response.WriteHeader call from racunbox.rs/karta/internal/smartbox.(*SmartBoxServer).ServeHTTP (server.go:58)
+--- PASS: TestEporeziWithToken (0.01s)
+2026/12/23 10:06:25.758952 ERROR reading message in session test: failed to get reader: failed to read frame header: EOF
+PASS
+ok  	racunbox.rs/karta	0.385s

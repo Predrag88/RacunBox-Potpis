@@ -1,0 +1,25 @@
+*** You are running in headless mode.
+1798020394513	Marionette	INFO	Listening on port 2828
+[GFX1-]: RenderCompositorSWGL failed mapping default framebuffer, no dt
+Exiting due to channel error.
+Exiting due to channel error.
+Exiting due to channel error.
+Exiting due to channel error.
+Exiting due to channel error.
+{
+ "modules": [
+  "NSS Internal PKCS #11 Module | null",
+  "srb-id-pkcs11 | /Users/runner/work/_temp/dom/Library/Application Support/racunbox-karta/libsrb-id-pkcs11.dylib",
+  "Builtin Roots Module | null"
+ ],
+ "certs": [
+  "MUP Gradjani CA 4",
+  "MUP Root CA 4"
+ ]
+}
+# racunbox.rs/karta.test
+=== RUN   TestRealFirefox
+    portal_firefox_test.go:121: <nil>
+--- PASS: TestRealFirefox (11.30s)
+PASS
+ok  	racunbox.rs/karta	11.337s

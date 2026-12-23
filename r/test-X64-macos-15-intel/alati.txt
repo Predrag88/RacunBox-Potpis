@@ -1,0 +1,125 @@
+-- The C compiler identification is AppleClang 17.0.0.17000013
+-- The CXX compiler identification is AppleClang 17.0.0.17000013
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Building with no support for object store backend database
+-- Building with no migration tool
+-- Build Configuration: RelWithDebInfo
+-- Found PkgConfig: /usr/local/bin/pkg-config (found version "3.0.6")
+-- non-paged-memory disabled
+-- Looking for dlopen in dl
+-- Looking for dlopen in dl - found
+-- Looking for LoadLibrary
+-- Looking for LoadLibrary - not found
+-- Looking for include file dlfcn.h
+-- Looking for include file dlfcn.h - found
+-- Looking for include file sys/types.h
+-- Looking for include file sys/types.h - found
+-- Looking for include file sys/stat.h
+-- Looking for include file sys/stat.h - found
+-- Looking for include file stdlib.h
+-- Looking for include file stdlib.h - found
+-- Looking for include file stddef.h
+-- Looking for include file stddef.h - found
+-- Looking for include file string.h
+-- Looking for include file string.h - found
+-- Looking for include file strings.h
+-- Looking for include file strings.h - found
+-- Looking for include file inttypes.h
+-- Looking for include file inttypes.h - found
+-- Looking for include file stdint.h
+-- Looking for include file stdint.h - found
+-- Looking for include file unistd.h
+-- Looking for include file unistd.h - found
+-- Looking for include file memory.h
+-- Looking for include file memory.h - found
+-- Looking for include file pthread.h
+-- Looking for include file pthread.h - found
+-- Looking for getpwuid_r
+-- Looking for getpwuid_r - found
+-- Found OpenSSL: /usr/local/opt/openssl@3/lib/libcrypto.dylib (found version "3.6.3")
+-- OpenSSL: Found version 3.6.3
+-- OpenSSL: Includes: /usr/local/opt/openssl@3/include
+-- OpenSSL: Libs: /usr/local/opt/openssl@3/lib/libssl.dylib;/usr/local/opt/openssl@3/lib/libcrypto.dylib
+-- Looking for include file openssl/ssl.h
+-- Looking for include file openssl/ssl.h - found
+-- Looking for BN_new in crypto
+-- Looking for BN_new in crypto - found
+-- OpenSSL: Found P-256, P-384, and P-521
+-- OpenSSL: Found ED25519
+-- OpenSSL: Found ED448
+-- OpenSSL: Support for GOST is disabled
+-- OpenSSL: Support for FIPS 140-2 mode is disabled
+-- OpenSSL: RFC 3394 is supported
+-- OpenSSL: RFC 5649 is supported
+-- Not including SQLite3 in build
+-- P11-kit: No integration
+-- Not building tests
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
+-- Configuring done (34.5s)
+-- Generating done (0.9s)
+-- Build files have been written to: /Users/runner/work/_temp/hsm/b
+      |                                               ^
+/Users/runner/work/_temp/hsm/src/bin/util/softhsm2-util-ossl.cpp:839:20: warning: 'EC_KEY_get0_private_key' is deprecated [-Wdeprecated-declarations]
+  839 |         const BIGNUM *d = EC_KEY_get0_private_key(ec_key);
+      |                           ^
+/usr/local/opt/openssl@3/include/openssl/ec.h:1059:1: note: 'EC_KEY_get0_private_key' has been explicitly marked deprecated here
+ 1059 | OSSL_DEPRECATEDIN_3_0 const BIGNUM *EC_KEY_get0_private_key(const EC_KEY *key);
+      | ^
+/usr/local/opt/openssl@3/include/openssl/macros.h:229:31: note: expanded from macro 'OSSL_DEPRECATEDIN_3_0'
+  229 | #define OSSL_DEPRECATEDIN_3_0 OSSL_DEPRECATED(3.0)
+      |                               ^
+/usr/local/opt/openssl@3/include/openssl/macros.h:61:47: note: expanded from macro 'OSSL_DEPRECATED'
+   61 | #define OSSL_DEPRECATED(since) __attribute__((deprecated))
+      |                                               ^
+/Users/runner/work/_temp/hsm/src/bin/util/softhsm2-util-ossl.cpp:840:26: warning: 'EC_KEY_get0_group' is deprecated [-Wdeprecated-declarations]
+  840 |         const EC_GROUP *group = EC_KEY_get0_group(ec_key);
+      |                                 ^
+/usr/local/opt/openssl@3/include/openssl/ec.h:1045:1: note: 'EC_KEY_get0_group' has been explicitly marked deprecated here
+ 1045 | OSSL_DEPRECATEDIN_3_0 const EC_GROUP *EC_KEY_get0_group(const EC_KEY *key);
+      | ^
+/usr/local/opt/openssl@3/include/openssl/macros.h:229:31: note: expanded from macro 'OSSL_DEPRECATEDIN_3_0'
+  229 | #define OSSL_DEPRECATEDIN_3_0 OSSL_DEPRECATED(3.0)
+      |                               ^
+/usr/local/opt/openssl@3/include/openssl/macros.h:61:47: note: expanded from macro 'OSSL_DEPRECATED'
+   61 | #define OSSL_DEPRECATED(since) __attribute__((deprecated))
+      |                                               ^
+/Users/runner/work/_temp/hsm/src/bin/util/softhsm2-util-ossl.cpp:841:26: warning: 'EC_KEY_get0_public_key' is deprecated [-Wdeprecated-declarations]
+  841 |         const EC_POINT *point = EC_KEY_get0_public_key(ec_key);
+      |                                 ^
+/usr/local/opt/openssl@3/include/openssl/ec.h:1073:1: note: 'EC_KEY_get0_public_key' has been explicitly marked deprecated here
+ 1073 | OSSL_DEPRECATEDIN_3_0 const EC_POINT *EC_KEY_get0_public_key(const EC_KEY *key);
+      | ^
+/usr/local/opt/openssl@3/include/openssl/macros.h:229:31: note: expanded from macro 'OSSL_DEPRECATEDIN_3_0'
+  229 | #define OSSL_DEPRECATEDIN_3_0 OSSL_DEPRECATED(3.0)
+      |                               ^
+/usr/local/opt/openssl@3/include/openssl/macros.h:61:47: note: expanded from macro 'OSSL_DEPRECATED'
+   61 | #define OSSL_DEPRECATED(since) __attribute__((deprecated))
+      |                                               ^
+14 warnings generated.
+[100%] Linking CXX executable softhsm2-util
+[100%] Built target softhsm2-util
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: /Users/runner/work/_temp/hsm-inst/lib/softhsm/libsofthsm2-static.a(OSSLComp.cpp.o) has no symbols
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: /Users/runner/work/_temp/hsm-inst/lib/softhsm/libsofthsm2-static.a(OSSLGOST.cpp.o) has no symbols
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: /Users/runner/work/_temp/hsm-inst/lib/softhsm/libsofthsm2-static.a(OSSLGOSTKeyPair.cpp.o) has no symbols
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: /Users/runner/work/_temp/hsm-inst/lib/softhsm/libsofthsm2-static.a(OSSLGOSTPrivateKey.cpp.o) has no symbols
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: /Users/runner/work/_temp/hsm-inst/lib/softhsm/libsofthsm2-static.a(OSSLGOSTPublicKey.cpp.o) has no symbols
+/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib: file: /Users/runner/work/_temp/hsm-inst/lib/softhsm/libsofthsm2-static.a(OSSLGOSTR3411.cpp.o) has no symbols
+-- Installing: /Users/runner/work/_temp/hsm-inst/share/man/man1/softhsm2-dump-file.1
+-- Installing: /Users/runner/work/_temp/hsm-inst/bin/softhsm2-keyconv
+-- Installing: /Users/runner/work/_temp/hsm-inst/share/man/man1/softhsm2-keyconv.1
+-- Installing: /Users/runner/work/_temp/hsm-inst/bin/softhsm2-util
+-- Installing: /Users/runner/work/_temp/hsm-inst/share/man/man1/softhsm2-util.1

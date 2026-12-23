@@ -1,0 +1,10 @@
+== sa-oznakom: 60 s
+com.apple.application-instance
+com.apple.quarantine
+== bez-oznake: 2 s
+.parentlock
+.startup-incomplete
+compatibility.ini
+crashes
+minidumps
+com.apple.application-instance

@@ -1,0 +1,33 @@
+# racunbox.rs/karta
+# racunbox.rs/karta
+Gotovo: /Users/runner/work/RacunBox-Potpis/RacunBox-Potpis/dist/RacunBox-Potpis-1.0.3.dmg
+total 39728
+-rw-r--r--@ 1 runner  staff  20337750 Dec 23 10:01 RacunBox-Potpis-1.0.3.dmg
+83996a9103938e0138e6664df9d7b4ac59c6d1456a7fc85be7149f135453ed55  dist/RacunBox-Potpis-1.0.3.dmg
+x86_64 arm64
+bin/RačunBox Potpis.app/Contents/MacOS/racunbox-potpis:
+	/System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa (compatibility version 1.0.0, current version 24.0.0)
+	/System/Library/Frameworks/WebKit.framework/Versions/A/WebKit (compatibility version 1.0.0, current version 621.2.5)
+	/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore (compatibility version 1.2.0, current version 1.11.0)
+	/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 3502.1.255)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61439.120.27)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/System/Library/Frameworks/ServiceManagement.framework/Versions/A/ServiceManagement (compatibility version 1.0.0, current version 2894.121.3, weak)
+	/System/Library/Frameworks/UniformTypeIdentifiers.framework/Versions/A/UniformTypeIdentifiers (compatibility version 1.0.0, current version 709.0.0, weak)
+	/System/Library/Frameworks/Carbon.framework/Versions/A/Carbon (compatibility version 2.0.0, current version 170.0.0)
+	/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit (compatibility version 45.0.0, current version 2575.60.5)
+	/System/Library/Frameworks/PCSC.framework/Versions/A/PCSC (compatibility version 0.0.0, current version 738.100.34)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 3502.1.255)
+	/usr/lib/libresolv.9.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics (compatibility version 64.0.0, current version 1889.5.3)
+	/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices (compatibility version 1.0.0, current version 1226.0.0)
+Executable=/Users/runner/work/RacunBox-Potpis/RacunBox-Potpis/bin/RačunBox Potpis.app/Contents/MacOS/racunbox-potpis
+Identifier=rs.racunbox.karta
+Format=app bundle with Mach-O universal (x86_64 arm64)
+CodeDirectory v=20400 size=180714 flags=0x2(adhoc) hashes=5641+3 location=embedded
+Signature=adhoc
+Info.plist entries=14
+TeamIdentifier=not set
+Sealed Resources version=2 rules=13 files=14
+Internal requirements count=0 size=12

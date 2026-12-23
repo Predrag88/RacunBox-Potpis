@@ -1,0 +1,9 @@
+kartica: sve provere prolaze
+Signature Verified Successfully
+2026-12-23 10:06:22.942 mac[12056:35691] token: <RBToken (null):5d38096780d0ac44c42fe93f84ebb1ee 0x600002c78370> (null)
+2026-12-23 10:06:22.943 mac[12056:35691] stavke: (
+    "<TKTokenKeychainCertificate: cert-6005 'Proba Auth'>",
+    "<TKTokenKeychainKey: {length = 2, bytes = 0x6005} 'Proba Auth'>"
+)
+2026-12-23 10:06:22.969 mac[12056:35691] dodatak: sve provere prolaze
+Signature Verified Successfully

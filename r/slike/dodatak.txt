@@ -1,0 +1,24 @@
+     com.apple.CryptoTokenKit.pivtoken(1.0)	74592F81-94F8-5410-98DE-C37D3898EF4A	2026-12-14 08:57:01 +0000	/System/Library/Frameworks/CryptoTokenKit.framework/PlugIns/pivtoken.appex
+     com.apple.CryptoTokenKit.ctkcard.ctkcardtoken(1)	FCEC49E1-6F0F-5F72-AD8C-BF34C170ED52	2026-12-14 08:57:05 +0000	/System/Library/Frameworks/CryptoTokenKit.framework/PlugIns/ctkcardtoken.appex
+     com.apple.PlatformSSOToken(1.0)	34DFC84C-B46F-51D6-A19C-F45C8C4FB4C2	2026-12-14 08:57:04 +0000	/System/Library/ExtensionKit/Extensions/PlatformSSOToken.appex
+     rs.racunbox.karta.token(1.0.3)	44DCEACC-FEF3-4A33-9721-C28F16F0CB4F	2026-12-23 10:01:50 +0000	/Users/runner/work/RacunBox-Potpis/RacunBox-Potpis/bin/RačunBox Potpis.app/Contents/PlugIns/kartica.appex
+ (4 plug-ins)
+/Users/runner/work/RacunBox-Potpis/RacunBox-Potpis/bin/RačunBox Potpis.app/Contents/PlugIns/kartica.appex/Contents/_CodeSignature/CodeResources
+/Users/runner/work/RacunBox-Potpis/RacunBox-Potpis/bin/RačunBox Potpis.app/Contents/PlugIns/kartica.appex/Contents/MacOS/kartica
+/Users/runner/work/RacunBox-Potpis/RacunBox-Potpis/bin/RačunBox Potpis.app/Contents/PlugIns/kartica.appex/Contents/Info.plist
+Executable=/Users/runner/work/RacunBox-Potpis/RacunBox-Potpis/bin/RačunBox Potpis.app/Contents/PlugIns/kartica.appex/Contents/MacOS/kartica
+Identifier=rs.racunbox.karta.token
+Format=bundle with Mach-O universal (x86_64 arm64)
+CodeDirectory v=20400 size=624 flags=0x2(adhoc) hashes=9+7 location=embedded
+Signature=adhoc
+Info.plist entries=11
+TeamIdentifier=not set
+Sealed Resources version=2 rules=13 files=0
+Internal requirements count=0 size=12
+[Dict]
+	[Key] com.apple.security.app-sandbox
+	[Value]
+		[Bool] true
+	[Key] com.apple.security.smartcard
+	[Value]
+		[Bool] true
