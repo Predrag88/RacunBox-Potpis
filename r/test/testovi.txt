@@ -1,0 +1,25 @@
+=== RUN   TestBrowserSetup
+--- PASS: TestBrowserSetup (0.09s)
+=== RUN   TestProfileInUseChrome
+--- PASS: TestProfileInUseChrome (0.00s)
+=== RUN   TestModuleLoads
+    portal_firefox_test.go:40: modul:  C:\Users\RUNNER~1\AppData\Local\Temp\modul1820620360\Đorđe Šćepanović Ž\AppData\Local\racunbox-karta\srb-id-pkcs11.dll
+    portal_firefox_test.go:44: na ovom računaru nema servisa za kartice:  scard: error(8010001d): The Smart Card Resource Manager is not running.
+--- SKIP: TestModuleLoads (0.02s)
+=== RUN   TestWriteFirefoxProfile
+--- PASS: TestWriteFirefoxProfile (0.04s)
+=== RUN   TestRealFirefox
+    portal_firefox_test.go:89: PRAVI_FIREFOX nije zadat
+--- SKIP: TestRealFirefox (0.00s)
+=== RUN   TestModulePaths
+    portal_windows_test.go:20: servis za kartice:  scard: error(8010001d): The Smart Card Resource Manager is not running.
+    portal_windows_test.go:33: obican :  0 initializing module `C:\Users\RUNNER~1\AppData\Local\Temp\modul2263033490\obican\modul.dll`: pkcs11: 0x6: CKR_FUNCTION_FAILED
+    portal_windows_test.go:33: Đorđe Šćepanović Ž :  0 initializing module `C:\Users\RUNNER~1\AppData\Local\Temp\modul2851163685\Đorđe Šćepanović Ž\modul.dll`: pkcs11: 0x6: CKR_FUNCTION_FAILED
+--- PASS: TestModulePaths (0.23s)
+PASS
+ok  	racunbox.rs/karta	0.520s
+ok  	racunbox.rs/karta	2.984s
+?   	racunbox.rs/karta/internal/logger	[no test files]
+ok  	racunbox.rs/karta/internal/pkcs11	0.203s
+ok  	racunbox.rs/karta/internal/smartbox	(cached)
+?   	racunbox.rs/karta/internal/xmlsign	[no test files]

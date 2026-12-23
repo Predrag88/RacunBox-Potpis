@@ -1,0 +1,23 @@
+Chocolatey v2.8.0
+Installing the following packages:
+firefox
+By installing, you accept licenses for the packages.
+Downloading package from source 'https://community.chocolatey.org/api/v2/'
+
+Firefox v162.0.2 [Approved]
+Firefox package files install completed. Performing other installation steps.
+Using locale 'en-US'...
+Downloading Firefox 
+  from 'https://download.mozilla.org/?product=firefox-162.0.2-ssl&os=win64&lang=en-US'
+
+Download of Firefox Setup 162.0.2.exe (92.93 MB) completed.
+Hashes match.
+Installing Firefox...
+Firefox has been installed.
+WARNING: No registry key found based on  'Mozilla Firefox'
+  Firefox may be able to be automatically uninstalled.
+ The install of Firefox was successful.
+  Deployed to 'C:\Program Files\Mozilla Firefox'
+
+Chocolatey installed 1/1 packages. 
+ See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).

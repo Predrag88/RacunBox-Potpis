@@ -1,0 +1,15 @@
+2026/12/23 09:42:29.017095 [WebView2] Environment created successfully
+2026/12/23 09:42:41.167019 [WebView2] Environment created successfully
+2026/12/23 09:42:41.503913 sajt: sakriveno <nil>
+2026/12/23 09:42:44.095405 sajt: poruka keep da 
+2026/12/23 09:42:44.096195 sajt: poruka page login 
+2026/12/23 09:42:44.099877 sajt: prikaz <nil>
+2026/12/23 09:42:44.320607 sajt: strana je stigla
+2026/12/23 09:42:50.109975 sajt: poruka home  
+2026/12/23 09:42:50.112053 sajt: sakriveno <nil>
+2026/12/23 09:42:55.630425 sajt: sakriveno <nil>
+2026/12/23 09:42:55.813069 sajt: poruka keep da 
+2026/12/23 09:42:55.813069 sajt: poruka page login 
+2026/12/23 09:42:55.816628 sajt: prikaz <nil>
+2026/12/23 09:42:55.841896 sajt: strana je stigla
+2026/12/23 09:43:01.905130 sajt: sakriveno <nil>

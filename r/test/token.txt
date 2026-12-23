@@ -1,0 +1,57 @@
++ command -v softhsm2-util pkcs11-tool openssl
+/d/a/_temp/SoftHSM2/bin/softhsm2-util
+/c/Program Files/OpenSC Project/OpenSC/tools/pkcs11-tool
+/ucrt64/bin/openssl
++ bash -x test/token.sh
++ set -euo pipefail
++ export SOFTHSM_MODULE=D:/a/_temp/SoftHSM2/lib/softhsm2-x64.dll
++ SOFTHSM_MODULE=D:/a/_temp/SoftHSM2/lib/softhsm2-x64.dll
+++ mktemp -d
++ work=/tmp/tmp.G1P7PhS3l0
++ command -v cygpath
+++ cygpath -m /tmp/tmp.G1P7PhS3l0
++ work=C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0
++ export OUT=C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0
++ OUT=C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0
++ export SOFTHSM2_CONF=C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/conf
++ SOFTHSM2_CONF=C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/conf
++ mkdir C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/tokens
++ echo 'directories.tokendir = C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/tokens'
++ softhsm2-util --init-token --free --label test --pin 1234 --so-pin 12345678
++ make_cert 01 AUTH digitalSignature
++ printf '%s\n' '[req]' distinguished_name=dn x509_extensions=ext prompt=no string_mask=utf8only '[dn]' C=RS $'GN=\304\220or\304\221e' $'SN=\304\214oli\304\207' $'CN=\304\220or\304\221e \304\214oli\304\207 0101990710020-AUTH' '[ext]' keyUsage=critical,digitalSignature
++ openssl req -x509 -utf8 -newkey rsa:2048 -nodes -keyout C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/01.key -out C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/01.crt -days 30 -config C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/01.cnf
++ openssl pkey -in C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/01.key -outform der -out C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/01.kder
++ openssl x509 -in C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/01.crt -outform der -out C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/01.cder
++ p11 --write-object C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/01.kder --type privkey --id 01 --label AUTH
++ pkcs11-tool --module D:/a/_temp/SoftHSM2/lib/softhsm2-x64.dll --login --pin 1234 --write-object C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/01.kder --type privkey --id 01 --label AUTH
+Using slot 0 with a present token (0x2b2e1f15)
++ p11 --write-object C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/01.cder --type cert --id 01 --label AUTH
++ pkcs11-tool --module D:/a/_temp/SoftHSM2/lib/softhsm2-x64.dll --login --pin 1234 --write-object C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/01.cder --type cert --id 01 --label AUTH
+Using slot 0 with a present token (0x2b2e1f15)
++ make_cert 02 SIGN nonRepudiation
++ printf '%s\n' '[req]' distinguished_name=dn x509_extensions=ext prompt=no string_mask=utf8only '[dn]' C=RS $'GN=\304\220or\304\221e' $'SN=\304\214oli\304\207' $'CN=\304\220or\304\221e \304\214oli\304\207 0101990710020-SIGN' '[ext]' keyUsage=critical,nonRepudiation
++ openssl req -x509 -utf8 -newkey rsa:2048 -nodes -keyout C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/02.key -out C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/02.crt -days 30 -config C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/02.cnf
++ openssl pkey -in C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/02.key -outform der -out C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/02.kder
++ openssl x509 -in C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/02.crt -outform der -out C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/02.cder
++ p11 --write-object C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/02.kder --type privkey --id 02 --label SIGN
++ pkcs11-tool --module D:/a/_temp/SoftHSM2/lib/softhsm2-x64.dll --login --pin 1234 --write-object C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/02.kder --type privkey --id 02 --label SIGN
+Using slot 0 with a present token (0x2b2e1f15)
++ p11 --write-object C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/02.cder --type cert --id 02 --label SIGN
++ pkcs11-tool --module D:/a/_temp/SoftHSM2/lib/softhsm2-x64.dll --login --pin 1234 --write-object C:/Users/RUNNER~1/AppData/Local/Temp/tmp.G1P7PhS3l0/02.cder --type cert --id 02 --label SIGN
+Using slot 0 with a present token (0x2b2e1f15)
++ go test -count=1 -v -run WithToken .
+=== RUN   TestSignPDFWithToken
+--- PASS: TestSignPDFWithToken (0.25s)
+=== RUN   TestEporeziWithToken
+2026/12/23 09:42:15.985082 INFO Smartbox server listening on ws://127.0.0.1:17165
+2026/12/23 09:42:15.986220 ERROR failed to accept WebSocket connection: request Origin "zlonamerni.example" is not authorized for Host "127.0.0.1:17165"
+2026/12/23 09:42:15.986220 http: superfluous response.WriteHeader call from racunbox.rs/karta/internal/smartbox.(*SmartBoxServer).ServeHTTP (server.go:58)
+2026/12/23 09:42:15.992119 ERROR reading message in session test: failed to get reader: failed to read frame header: EOF
+--- PASS: TestEporeziWithToken (0.01s)
+PASS
+ok  	racunbox.rs/karta	0.458s
++ command -v pdfsig
++ command -v xmlsec1
++ exit 0
++ sleep 1

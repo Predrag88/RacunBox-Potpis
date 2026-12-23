@@ -1,0 +1,18 @@
+instalacija: kod 0, 7.8135925 s
+
+ProductName     : RačunBox Potpis
+FileVersion     : 1.0.3
+FileDescription : RačunBox Potpis
+
+
+
+    Directory: C:\Users\runneradmin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---          12/23/2026  9:42 AM           1377 RačunBox Potpis.lnk
+
+
+prozor: RačunBox Potpis (327786), ekran: {X=0,Y=0,Width=1024,Height=768}
+aplikacija radi do kraja
+uklonjeno: True

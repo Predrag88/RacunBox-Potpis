@@ -1,0 +1,16 @@
+{
+ "modules": [
+  "NSS Internal PKCS #11 Module | null",
+  "Builtin Roots Module | null",
+  "srb-id-pkcs11 | D:\\a\\_temp\\Đorđe\\AppData\\Local\\racunbox-karta\\srb-id-pkcs11.dll"
+ ],
+ "certs": [
+  "MUP Gradjani CA 4",
+  "MUP Root CA 4"
+ ]
+}
+=== RUN   TestRealFirefox
+    portal_firefox_test.go:121: <nil>
+--- PASS: TestRealFirefox (6.17s)
+PASS
+ok  	racunbox.rs/karta	6.265s

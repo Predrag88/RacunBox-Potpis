@@ -1,0 +1,8 @@
+
+
+Name      : SCardSvr
+Status    : Running
+StartType : Manual
+
+
+
