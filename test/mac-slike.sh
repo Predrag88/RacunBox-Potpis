@@ -5,7 +5,7 @@ shot() { screencapture -x "$out/$1.png"; }
 place() { osascript -e 'tell application "System Events" to tell process "racunbox-potpis"
   set frontmost to true
   set position of window 1 to {20, 40}
-  set size of window 1 to {1180, 780}
+  set size of window 1 to {1000, 780}
   get {position, size, name} of window 1
 end tell'; }
 "$app" & pid=$!; sleep 7; place; sleep 1; shot 1-bez-citaca; kill $pid; sleep 1

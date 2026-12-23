@@ -30,7 +30,7 @@ jobs:
           [ -d /Applications/Firefox.app ] || cp -R "$RUNNER_TEMP/ff/Firefox.app" /Applications/
           if [ "$(uname -m)" = arm64 ]; then
             brew install --quiet softhsm opensc poppler libxmlsec1 openssl@3
-            echo "SOFTHSM_MODULE=$(brew --prefix softhsm)/lib/softhsm/libsofthsm2.so" >> "$GITHUB_ENV"
+            echo "HSM=$(brew --prefix softhsm)/lib/softhsm/libsofthsm2.so" >> "$GITHUB_ENV"
           else # Homebrew više nema gotove pakete za Intel
             curl -fsSL -o "$RUNNER_TEMP/opensc.dmg" https://github.com/OpenSC/OpenSC/releases/download/0.27.1/OpenSC-0.27.1.dmg
             hdiutil attach -quiet -nobrowse -mountpoint "$RUNNER_TEMP/osc" "$RUNNER_TEMP/opensc.dmg"
@@ -38,10 +38,10 @@ jobs:
             echo /Library/OpenSC/bin >> "$GITHUB_PATH"
             git clone -q --depth 1 -b 2.7.0 https://github.com/softhsm/SoftHSMv2 "$RUNNER_TEMP/hsm"
             cd "$RUNNER_TEMP/hsm"
-            cmake -B b -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/hsm-inst" -DWITH_CRYPTO_BACKEND=openssl -DOPENSSL_ROOT_DIR="$(brew --prefix openssl@3)" -DBUILD_TESTS=OFF -DDISABLE_NON_PAGED_MEMORY=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 >/dev/null
+            cmake -B b -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/hsm-inst" -DWITH_CRYPTO_BACKEND=openssl -DOPENSSL_ROOT_DIR="$(brew --prefix openssl@3)" -DENABLE_P11_KIT=OFF -DDISABLE_NON_PAGED_MEMORY=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5
             cmake --build b -j4 >/dev/null; cmake --install b >/dev/null
             echo "$RUNNER_TEMP/hsm-inst/bin" >> "$GITHUB_PATH"
-            echo "SOFTHSM_MODULE=$(find "$RUNNER_TEMP/hsm-inst" -name 'libsofthsm2.*' | head -1)" >> "$GITHUB_ENV"
+            echo "HSM=$(find "$RUNNER_TEMP/hsm-inst" -name 'libsofthsm2.*' | head -1)" >> "$GITHUB_ENV"
           fi
       - name: Testovi
         if: always()
@@ -55,7 +55,7 @@ jobs:
         run: |
           set -o pipefail
           export PATH="$(brew --prefix openssl@3)/bin:$PATH"
-          test/token.sh 2>&1 | grep -v '^ld: warning' | tee rezultat/token.txt
+          SOFTHSM_MODULE="$HSM" test/token.sh 2>&1 | grep -v '^ld: warning' | tee rezultat/token.txt
       - name: Firefox
         if: always()
         run: |
@@ -63,6 +63,7 @@ jobs:
           export FIREFOX_HOME="$RUNNER_TEMP/dom" FIREFOX_PROFILE="$RUNNER_TEMP/profil"; mkdir -p "$FIREFOX_HOME" "$FIREFOX_PROFILE"
           go test -count=1 -run TestWriteFirefoxProfile . 2>/dev/null
           python3 test/firefox.py /Applications/Firefox.app/Contents/MacOS/firefox "$FIREFOX_PROFILE" 2>&1 | tee rezultat/firefox.txt
+          PRAVI_FIREFOX=1 go test -count=1 -v -run TestRealFirefox . 2>&1 | grep -v "^ld: warning" | tee -a rezultat/firefox.txt
       - uses: actions/upload-artifact@v6
         if: always()
         with: { name: "test-${{ matrix.os }}", path: rezultat }
@@ -88,6 +89,14 @@ jobs:
           app="$PWD/bin/RačunBox Potpis.app"
           brew install --quiet cliclick || true
           hdiutil attach dist/*.dmg -nobrowse | tail -1; ls -la /Volumes/*/ | tee rezultat/dmg.txt
+          # ime, x, y i čekanje u sekundama; prozor je na 20,40 i širok 1000
+          export KLIKOVI="3-ucitavanje 833 456 1
+          4-racunbox 600 740 7
+          5-pocetni 170 90 2
+          6-tamna 986 95 2
+          7-racunbox-tamni 833 456 6
+          8-pocetni 170 90 2
+          9-kartica 420 456 3"
           test/mac-slike.sh "$app" rezultat 2>&1 | tee rezultat/slike.txt
           sudo safaridriver --enable; python3 test/safari.py 2>&1 | tee rezultat/safari.txt || true
       - uses: actions/upload-artifact@v6

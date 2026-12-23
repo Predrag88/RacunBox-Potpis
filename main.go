@@ -74,12 +74,8 @@ func main() {
 	service.app = app
 	prefs.app = app
 	setWindowBackground(background)
-	if runtime.GOOS == "darwin" { // bez menija „Edit“ na Mac-u ne rade Cmd+C i Cmd+V
-		menu := app.NewMenu()
-		menu.AddRole(application.AppMenu)
-		menu.AddRole(application.EditMenu)
-		menu.AddRole(application.WindowMenu)
-		app.Menu.Set(menu)
+	if runtime.GOOS == "darwin" {
+		app.Menu.Set(macMenu(app))
 	}
 
 	window = app.Window.NewWithOptions(application.WebviewWindowOptions{

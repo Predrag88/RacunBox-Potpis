@@ -38,7 +38,7 @@ try:
       const modules = Cc["@mozilla.org/security/pkcs11moduledb;1"].getService(Ci.nsIPKCS11ModuleDB).listModules();
       const certs = Cc["@mozilla.org/security/x509certdb;1"].getService(Ci.nsIX509CertDB).getCerts();
       return {modules: Array.from(modules, m => m.name + " | " + m.libName + " | slotova: " + Array.from(m.listSlots()).length),
-              certs: certs.map(c => c.commonName).filter(n => /MUP/.test(n))};"""})["value"]
+              certs: Array.from(certs, c => c.commonName).filter(n => /MUP/.test(n))};"""})["value"]
     print(json.dumps(result, ensure_ascii=False, indent=1))
     if not any(m.startswith("srb-id-pkcs11 ") for m in result["modules"]) or len(result["certs"]) < 2:
         sys.exit("modul ili sertifikati nisu učitani")
