@@ -56,8 +56,9 @@ func removeOldProfiles(root string) {
 	}
 }
 
-// justCreated važi za profil čiji browser se tek pokreće.
+// justCreated važi za profil čiji browser se tek pokreće. macOS pri prvom
+// otvaranju proverava ceo Firefox, a to može da traje nekoliko minuta.
 func justCreated(dir string) bool {
 	info, err := os.Stat(dir)
-	return err == nil && time.Since(info.ModTime()) < time.Minute
+	return err == nil && time.Since(info.ModTime()) < 10*time.Minute
 }
