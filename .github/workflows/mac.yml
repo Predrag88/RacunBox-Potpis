@@ -16,10 +16,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-15-intel, macos-26-intel] # za macos-15 na Apple Silicon-u često nema slobodnih računara
+        os: [macos-15-intel, macos-26-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
-    steps:
+    steps: &provere
       - uses: actions/checkout@v6
       - uses: actions/setup-go@v6
         with: { go-version-file: go.mod }
@@ -64,16 +64,27 @@ jobs:
           export FIREFOX_HOME="$RUNNER_TEMP/dom" FIREFOX_PROFILE="$RUNNER_TEMP/profil"; mkdir -p "$FIREFOX_HOME" "$FIREFOX_PROFILE"
           go test -count=1 -run TestWriteFirefoxProfile . 2>/dev/null
           python3 test/firefox.py /Applications/Firefox.app/Contents/MacOS/firefox "$FIREFOX_PROFILE" 2>&1 | tee rezultat/firefox.txt
-          # isto kao dugme za eUpravu; slika i procesi pokazuju zašto se Firefox ne otvara
-          P="$RUNNER_TEMP/proba"; mkdir "$P"
-          open -n -W -a /Applications/Firefox.app --args -no-remote -profile "$P" about:blank > rezultat/open.txt 2>&1 &
-          for i in $(seq 100); do [ -e "$P/.parentlock" ] && break; sleep 3; done; echo "čekanje: $((i*3)) s" >> rezultat/open.txt; sleep 5 # macOS prvi put proverava ceo Firefox
-          { ps -axo pid,etime,command | grep -i "[f]irefox"; ls -la "$P"; ls -t ~/Library/Logs/DiagnosticReports | head; } >> rezultat/open.txt 2>&1 || true
-          screencapture -x rezultat/firefox.png || true; pkill -x firefox || true; sleep 3
+          # Isto kao dugme za eUpravu. Firefox koji niko nije otvorio ima oznaku
+          # „preuzeto sa interneta“, pa macOS čeka da korisnik klikne „Open“.
+          proba() { # naziv, sekundi
+            P="$RUNNER_TEMP/$1"; mkdir "$P"; open -n -W -a /Applications/Firefox.app --args -no-remote -profile "$P" about:blank &
+            for i in $(seq $2); do [ -e "$P/.parentlock" ] && break; sleep 1; done
+            { echo "== $1: $i s"; ls -A "$P" | head -5; xattr /Applications/Firefox.app; } >> rezultat/open.txt 2>&1 || true
+            screencapture -x "rezultat/$1.png" || true; pkill -x firefox || true; sleep 3
+          }
+          proba sa-oznakom 60
+          sudo xattr -dr com.apple.quarantine /Applications/Firefox.app || true
+          proba bez-oznake 60
           PRAVI_FIREFOX=1 go test -count=1 -v -run TestRealFirefox . 2>&1 | grep -v "^ld: warning" | tee -a rezultat/firefox.txt
       - uses: actions/upload-artifact@v6
         if: always()
-        with: { name: "test-${{ matrix.os }}", path: rezultat }
+        with: { name: "test-${{ runner.arch }}-${{ matrix.os || 'macos-26' }}", path: rezultat }
+
+  # Odvojeno, jer se na slobodan Apple Silicon računar često dugo čeka.
+  test-arm:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps: *provere
 
   aplikacija:
     runs-on: macos-15-intel
