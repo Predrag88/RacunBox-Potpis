@@ -11,5 +11,6 @@
 
 **Izmene**
 - Nove verzije za Windows i macOS.
+- Na macOS-u se na eUpravu prijavljujete u Safari-ju, Chrome-u ili Firefox-u, a na Windows-u u Firefox-u.
 - Ispravljen potpis za ePoreze, koji kod nekih sertifikata nije bio ispravno zapisan.
 - Posle ponovnog priključivanja čitača program ne mora da se zatvara.

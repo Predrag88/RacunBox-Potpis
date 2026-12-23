@@ -33,8 +33,9 @@ Iz programa se otvaraju i [racunbox.rs](https://racunbox.rs), za izdavanje raču
 - Windows 10 ili 11 (64-bitni), macOS 13 ili noviji, Ubuntu 24.04 ili Fedora 44
 - čitač kontaktnih kartica (CCID) i lična karta sa čipom
 - za potpis, ePoreze i eUpravu: **sertifikat upisan na ličnu kartu** i PIN iz koverte
-- za eUpravu na Windows-u i macOS-u: [Firefox](https://www.mozilla.org/firefox/), jer drugi browseri
-  tamo ne vide karticu
+- za eUpravu na macOS-u: Safari, Chrome, Edge ili Firefox
+- za eUpravu na Windows-u: [Firefox](https://www.mozilla.org/firefox/), jer drugi browseri tamo ne
+  vide karticu
 - za eUpravu na Linuxu: Chrome ili srodan browser, ili Firefox; Snap i Flatpak verzije nisu podržane
 
 Za samo čitanje podataka sertifikat nije potreban. Sertifikati Pošte, Halcoma, Privredne komore i
@@ -74,6 +75,9 @@ podešavanjima Windows-a.
 2. Otvorite program iz foldera Applications. macOS će prvi put odbiti da ga otvori. Kliknite **Done**.
 3. Otvorite **System Settings → Privacy & Security**, siđite do poruke o programu RačunBox Potpis i
    kliknite **Open Anyway**. Potvrdite lozinkom ili otiskom prsta. Ovo se radi samo jednom.
+
+Program mora da ostane u folderu Applications, jer macOS samo odatle pouzdano učitava dodatak preko koga
+Safari i Chrome vide ličnu kartu. Ako je kartica već bila u čitaču, izvadite je i ubacite ponovo.
 
 Na macOS-u 13 i 14 je dovoljno da na program kliknete desnim tasterom i izaberete **Open**.
 
@@ -118,11 +122,14 @@ Program je zatim u meniju pod imenom **RačunBox Potpis**.
 
 ## Poznata ograničenja
 
+- Na macOS-u se pri prvoj prijavi na eUpravu u Keychain dodaju dva javna sertifikata MUP-a, da bi
+  browser prepoznao karticu. Dodaju se bez ikakvog posebnog poverenja.
 - Podrazumevani vremenski žig (DigiCert) nije kvalifikovan po srpskom zakonu. Može da se unese i
   drugi pružalac.
 - Na macOS-u ePorezi ne rade u Safari-ju, pa ih program otvara u Chrome-u, Firefox-u, Edge-u ili
   Brave-u. Jedan od njih treba da bude instaliran.
-- Kad se Firefox na macOS-u otvara prvi put, sistem ga proverava i to može da potraje.
+- Ako macOS ne prihvati dodatak za karticu, program za eUpravu otvara Firefox. Kad se Firefox otvara
+  prvi put, sistem može da pita da li to želite. Kliknite **Open**.
 - Provera potpisa prepoznaje sertifikate MUP-a sa novijih ličnih karata i ne proverava opoziv.
 
 ## Pomoć

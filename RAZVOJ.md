@@ -66,7 +66,13 @@ i upisuje ga u `pkcs11.txt` browsera (Chrome: `~/.pki/nssdb`, Firefox: profil).
 Pored fajla ostaje kopija `pkcs11.txt.racunbox-backup`. „Ukloni podešavanje“ briše
 samo taj upis. Radi na Linuxu (amd64); Flatpak browseri nisu podržani.
 
-Na Macu i Windowsu Chrome, Edge i Safari ne koriste PKCS#11 module, pa se otvara Firefox sa
+Na Macu dodatak `kartica.appex` (`packaging/mac/kartica`, CryptoTokenKit) predaje sertifikat „Auth“
+sistemu, pa ga vide Safari, Chrome i drugi. PIN unosi sistemski prozor, a kartici se šalje samo iz
+`RBAuth`, jednom po unosu. Sertifikate MUP-a u Keychain dodaje `kartica_darwin.go`, jer browser inače
+ne nudi sertifikat. `test/kartica.sh` proverava dodatak na simuliranoj kartici. Potpis je lokalni
+(ad-hoc); sa uključenim SIP-om i pravom karticom još nije probano.
+
+Na Windowsu, i na Macu kad dodatak ne radi, otvara se Firefox sa
 privremenim profilom (`portal_firefox.go`): modul se upisuje samo u njega, a korisnikov
 profil se ne dira. Safari ne dozvoljava vezu sa zamenom za SmartBox, pa se ePorezi na Macu
 otvaraju u drugom browseru.

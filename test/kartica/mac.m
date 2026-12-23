@@ -40,7 +40,7 @@ int main(int argc, char **argv) {
 		TREBA(items.count == 2);
 		RBTokenSession *session = (RBTokenSession *)[token token:token createSessionWithError:&error];
 		TREBA(session);
-		if (!session.smartCard) { // bez pravog čitača sistem ne vezuje karticu za sesiju
+		if (session.smartCard != card) { // bez pravog čitača sesija nema karticu (macOS 26 daje prazan objekat)
 			class_addMethod(RBTokenSession.class, @selector(smartCard), imp_implementationWithBlock(^(id me) { return card; }), "@@:");
 		}
 		NSData *block = [NSData dataWithContentsOfFile:@(argv[3])], *key = [NSData dataWithBytes:"\x60\x05" length:2];
