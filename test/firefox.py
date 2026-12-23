@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Pokreće pravi Firefox sa profilom iz TestWriteFirefoxProfile i proverava da
 li je učitao modul za karticu i sertifikate MUP-a. Upotreba: firefox.py FIREFOX PROFIL"""
-import json, socket, subprocess, sys, time
+import json, os, socket, subprocess, sys, time
 
 firefox, profile = sys.argv[1:]
-proc = subprocess.Popen([firefox, "--headless", "-marionette", "-remote-allow-system-access", "-no-remote", "-profile", profile, "about:blank"])
+env = {**os.environ, "MOZ_REMOTE_ALLOW_SYSTEM_ACCESS": "1"}
+proc = subprocess.Popen([firefox, "--headless", "-marionette", "-remote-allow-system-access", "-no-remote", "-profile", profile, "about:blank"], env=env)
 try:
     for _ in range(60):
         try:

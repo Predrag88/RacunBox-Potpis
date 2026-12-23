@@ -16,37 +16,54 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-14, macos-15, macos-15-intel, macos-26]
+        os: [macos-15, macos-26, macos-15-intel, macos-26-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
         with: { go-version-file: go.mod }
       - name: Alati
         run: |
-          brew install --quiet softhsm opensc poppler libxmlsec1 openssl@3
-          brew install --quiet --cask firefox
+          curl -fsSL -o "$RUNNER_TEMP/firefox.dmg" "https://download.mozilla.org/?product=firefox-latest-ssl&os=osx&lang=en-US"
+          hdiutil attach -quiet -nobrowse -mountpoint "$RUNNER_TEMP/ff" "$RUNNER_TEMP/firefox.dmg"
+          [ -d /Applications/Firefox.app ] || cp -R "$RUNNER_TEMP/ff/Firefox.app" /Applications/
+          if [ "$(uname -m)" = arm64 ]; then
+            brew install --quiet softhsm opensc poppler libxmlsec1 openssl@3
+            echo "SOFTHSM_MODULE=$(brew --prefix softhsm)/lib/softhsm/libsofthsm2.so" >> "$GITHUB_ENV"
+          else # Homebrew više nema gotove pakete za Intel
+            curl -fsSL -o "$RUNNER_TEMP/opensc.dmg" https://github.com/OpenSC/OpenSC/releases/download/0.27.1/OpenSC-0.27.1.dmg
+            hdiutil attach -quiet -nobrowse -mountpoint "$RUNNER_TEMP/osc" "$RUNNER_TEMP/opensc.dmg"
+            sudo installer -pkg "$RUNNER_TEMP"/osc/*.pkg -target / >/dev/null
+            echo /Library/OpenSC/bin >> "$GITHUB_PATH"
+            git clone -q --depth 1 -b 2.7.0 https://github.com/softhsm/SoftHSMv2 "$RUNNER_TEMP/hsm"
+            cd "$RUNNER_TEMP/hsm"
+            cmake -B b -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/hsm-inst" -DWITH_CRYPTO_BACKEND=openssl -DOPENSSL_ROOT_DIR="$(brew --prefix openssl@3)" -DBUILD_TESTS=OFF -DDISABLE_NON_PAGED_MEMORY=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 >/dev/null
+            cmake --build b -j4 >/dev/null; cmake --install b >/dev/null
+            echo "$RUNNER_TEMP/hsm-inst/bin" >> "$GITHUB_PATH"
+            echo "SOFTHSM_MODULE=$(find "$RUNNER_TEMP/hsm-inst" -name 'libsofthsm2.*' | head -1)" >> "$GITHUB_ENV"
+          fi
       - name: Testovi
+        if: always()
         run: |
           set -o pipefail; mkdir -p rezultat; sw_vers | tee rezultat/testovi.txt
           go vet . 2>&1 | tee -a rezultat/testovi.txt
           go test -v -run 'Module|Firefox|Profile|Browser' . 2>&1 | tee -a rezultat/testovi.txt
-          go test ./... 2>&1 | tee -a rezultat/testovi.txt
+          go test ./... 2>&1 | grep -v '^ld: warning' | tee -a rezultat/testovi.txt
       - name: Potpis i ePorezi na softverskoj kartici
         if: always()
         run: |
           set -o pipefail
-          export PATH="$(brew --prefix openssl@3)/bin:$PATH" SOFTHSM_MODULE="$(brew --prefix softhsm)/lib/softhsm/libsofthsm2.so"
-          test/token.sh 2>&1 | tee rezultat/token.txt
+          export PATH="$(brew --prefix openssl@3)/bin:$PATH"
+          test/token.sh 2>&1 | grep -v '^ld: warning' | tee rezultat/token.txt
       - name: Firefox
         if: always()
         run: |
           set -o pipefail
           export FIREFOX_HOME="$RUNNER_TEMP/dom" FIREFOX_PROFILE="$RUNNER_TEMP/profil"; mkdir -p "$FIREFOX_HOME" "$FIREFOX_PROFILE"
-          go test -count=1 -run TestWriteFirefoxProfile .
+          go test -count=1 -run TestWriteFirefoxProfile . 2>/dev/null
           python3 test/firefox.py /Applications/Firefox.app/Contents/MacOS/firefox "$FIREFOX_PROFILE" 2>&1 | tee rezultat/firefox.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with: { name: "test-${{ matrix.os }}", path: rezultat }
 
@@ -54,30 +71,26 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
         with: { go-version-file: go.mod }
       - name: Gradnja
         run: |
           set -o pipefail; mkdir -p rezultat
-          ./build-mac.sh 2>&1 | tee rezultat/gradnja.txt
+          ./build-mac.sh 2>&1 | grep -v '^ld: warning' | tee rezultat/gradnja.txt
           app="bin/RačunBox Potpis.app"
           { ls -l dist; shasum -a 256 dist/*; lipo -archs "$app/Contents/MacOS/racunbox-potpis"
             otool -L "$app/Contents/MacOS/racunbox-potpis"; codesign -dv "$app"; } 2>&1 | tee -a rezultat/gradnja.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with: { name: RacunBox-Potpis-mac, path: dist/*.dmg }
       - name: Pokretanje
         run: |
           app="$PWD/bin/RačunBox Potpis.app"
           brew install --quiet cliclick || true
           hdiutil attach dist/*.dmg -nobrowse | tail -1; ls -la /Volumes/*/ | tee rezultat/dmg.txt
-          "$app/Contents/MacOS/racunbox-potpis" > rezultat/bez-citaca.txt 2>&1 & pid=$!
-          sleep 8; screencapture -x rezultat/1-bez-citaca.png; kill $pid; sleep 1
-          "$app/Contents/MacOS/racunbox-potpis" --demo > rezultat/demo.txt 2>&1 & pid=$!
-          sleep 8; screencapture -x rezultat/2-demo.png
-          kill -0 $pid && echo "radi" >> rezultat/demo.txt
-          kill $pid
-      - uses: actions/upload-artifact@v4
+          test/mac-slike.sh "$app" rezultat 2>&1 | tee rezultat/slike.txt
+          sudo safaridriver --enable; python3 test/safari.py 2>&1 | tee rezultat/safari.txt || true
+      - uses: actions/upload-artifact@v6
         if: always()
         with: { name: slike, path: rezultat }
 
@@ -88,8 +101,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
         with: { path: r }
       - name: Slike i zapisi u granu mac-rezultati
         run: |

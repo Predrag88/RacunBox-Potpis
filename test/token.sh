@@ -19,5 +19,6 @@ make_cert() { # id, oznaka, keyUsage
 make_cert 01 AUTH digitalSignature
 make_cert 02 SIGN nonRepudiation
 go test -count=1 -v -run 'WithToken' .
-for f in right left none; do echo "== $f"; pdfsig -nocert "$OUT/signed-$f.pdf" | grep -E 'Common Name|Validation|Type|Total|digest'; done
+if command -v pdfsig >/dev/null; then for f in right left none; do echo "== $f"; pdfsig -nocert "$OUT/signed-$f.pdf" | grep -E 'Common Name|Validation|Type|Total|digest'; done; fi
+command -v xmlsec1 >/dev/null || exit 0
 xmlsec1 --verify --trusted-pem "$work/02.crt" "$OUT/eporezi.xml" 2>&1 | head -3

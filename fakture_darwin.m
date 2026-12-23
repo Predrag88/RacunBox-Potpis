@@ -15,6 +15,40 @@ extern void faktureHome(void);
 #define LOADER_MAX 2.5
 static NSString *const LOGIN = @"https://racunbox.rs/login.php?izvor=aplikacija";
 
+// Dugme kao na Linuxu: ravno, u boji --mist iz tokens.css.
+@interface FlatButton : NSButton
+@end
+
+@implementation FlatButton {
+	BOOL hover;
+}
++ (instancetype)title:(NSString *)title target:(id)target action:(SEL)action {
+	FlatButton *b = [FlatButton buttonWithTitle:title target:target action:action];
+	b.bordered = NO;
+	b.font = [NSFont systemFontOfSize:13];
+	b.focusRingType = NSFocusRingTypeDefault;
+	[b addTrackingArea:[[NSTrackingArea alloc] initWithRect:NSZeroRect
+		options:NSTrackingMouseEnteredAndExited | NSTrackingActiveInKeyWindow | NSTrackingInVisibleRect owner:b userInfo:nil]];
+	return b;
+}
+- (NSSize)intrinsicContentSize {
+	NSSize size = super.intrinsicContentSize;
+	return NSMakeSize(ceil(size.width) + 20, 28);
+}
+- (void)mouseEntered:(NSEvent *)e { hover = YES; self.needsDisplay = YES; }
+- (void)mouseExited:(NSEvent *)e { hover = NO; self.needsDisplay = YES; }
+- (void)drawRect:(NSRect)dirty {
+	BOOL dark = [self.effectiveAppearance bestMatchFromAppearancesWithNames:@[ NSAppearanceNameAqua, NSAppearanceNameDarkAqua ]] == NSAppearanceNameDarkAqua;
+	BOOL strong = hover || self.highlighted;
+	double c = (dark ? (strong ? 0x2f : 0x26) : (strong ? 0xe0 : 0xe9)) / 255., t = (dark ? 0xe8 : 0x25) / 255.;
+	[[NSColor colorWithSRGBRed:c green:c blue:c alpha:1] setFill];
+	[[NSBezierPath bezierPathWithRoundedRect:self.bounds xRadius:6 yRadius:6] fill];
+	NSDictionary *style = @{NSFontAttributeName: self.font, NSForegroundColorAttributeName: [NSColor colorWithSRGBRed:t green:t blue:t alpha:1]};
+	NSSize size = [self.title sizeWithAttributes:style];
+	[self.title drawAtPoint:NSMakePoint((self.bounds.size.width - size.width) / 2, (self.bounds.size.height - size.height) / 2) withAttributes:style];
+}
+@end
+
 @interface FaktureView : NSObject <WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate, NSWindowDelegate>
 @property(strong) WKWebView *web;
 @property(strong) NSView *panel;
@@ -80,8 +114,8 @@ static NSTextField *newLabel(NSString *text) {
 
 static NSStackView *newRow(NSArray<NSView *> *views) {
 	NSStackView *row = [NSStackView stackViewWithViews:views];
-	row.spacing = 8;
-	row.edgeInsets = NSEdgeInsetsMake(8, 12, 8, 12);
+	row.spacing = 6;
+	row.edgeInsets = NSEdgeInsetsMake(7, 10, 8, 10);
 	return row;
 }
 
@@ -120,14 +154,14 @@ static void applyTheme(FaktureView *v) {
 	[self.web addObserver:self forKeyPath:@"URL" options:0 context:NULL];
 
 	self.place = newLabel(@"racunbox.rs");
-	NSButton *back = [NSButton buttonWithTitle:@"←  Nazad" target:self action:@selector(back:)];
-	NSButton *home = [NSButton buttonWithTitle:@"Početni ekran" target:self action:@selector(home:)];
-	NSButton *reload = [NSButton buttonWithTitle:@"Osveži" target:self action:@selector(reload:)];
+	NSButton *back = [FlatButton title:@"←  Nazad" target:self action:@selector(back:)];
+	NSButton *home = [FlatButton title:@"Početni ekran" target:self action:@selector(home:)];
+	NSButton *reload = [FlatButton title:@"Osveži" target:self action:@selector(reload:)];
 	NSStackView *bar = newRow(popup ? @[ back, reload, self.place ] : @[ back, home, reload, self.place ]);
 
 	self.noticeText = newLabel(@"");
-	self.noticeOpen = [NSButton buttonWithTitle:@"Otvori" target:self action:@selector(openSaved:)];
-	self.notice = newRow(@[ self.noticeText, self.noticeOpen, [NSButton buttonWithTitle:@"Zatvori" target:self action:@selector(closeNotice:)] ]);
+	self.noticeOpen = [FlatButton title:@"Otvori" target:self action:@selector(openSaved:)];
+	self.notice = newRow(@[ self.noticeText, self.noticeOpen, [FlatButton title:@"Zatvori" target:self action:@selector(closeNotice:)] ]);
 	self.notice.hidden = YES;
 
 	NSStackView *stack = [NSStackView stackViewWithViews:@[ bar, self.web, self.notice ]];
