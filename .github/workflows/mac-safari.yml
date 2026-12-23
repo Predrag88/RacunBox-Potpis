@@ -1,0 +1,33 @@
+name: Safari i Chrome proba
+on:
+  push:
+    branches: [mac-safari]
+permissions:
+  contents: read
+jobs:
+  proba:
+    strategy: { fail-fast: false, matrix: { os: [macos-15-intel, macos-26-intel] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          mkdir r; sw_vers > r/z.txt; csrutil status >> r/z.txt; spctl --status >> r/z.txt 2>&1
+          { echo "#### obicno"; proba-ctk/proba.sh; echo "#### preuzeto"; proba-ctk/proba.sh preuzeto; } >> r/z.txt 2>&1 || true
+          system_profiler SPUSBDataType SPSmartCardsDataType > r/usb.txt 2>&1 || true; cat r/z.txt
+      - uses: actions/upload-artifact@v6
+        with: { name: "${{ matrix.os }}", path: r }
+  rezultati:
+    needs: proba
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with: { path: r }
+      - run: |
+          git checkout --orphan p; git rm -rfq --cached .; git add -f r
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Rezultati ${{ github.sha }}"
+          git push -f origin HEAD:mac-safari-rezultati
