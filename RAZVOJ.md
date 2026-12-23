@@ -8,6 +8,10 @@ kartice, podešava browsere za eUpravu i zamenjuje SmartBox za ePoreze.
 
 - `./build.sh` pokreće testove i pravi `bin/racunbox-potpis` (treba samo Podman)
 - `./build.sh paketi` pravi `.rpm` i `.deb` u `dist/` (verzija je u fajlu `VERSION`)
+- `./build.sh windows` pravi instalaciju za Windows (mingw i NSIS u kontejneru)
+- `./build-mac.sh` na Mac-u pravi `.dmg` za Apple Silicon i Intel
+- grane `mac` i `windows` pokreću provere na GitHub-u; rezultati i slike idu u `mac-rezultati` i `windows-rezultati`
+- oznaka `vX.Y.Z` pravi sve fajlove i objavljuje ih kao probnu verziju (`objava.yml`)
 - `./install.sh` dodaje aplikaciju u meni trenutnog korisnika, `./install.sh --ukloni` je briše
 - `test/token.sh` proverava potpis i ePoreze na softverskoj kartici (SoftHSM)
 - `bin/racunbox-potpis --demo` prikazuje izmišljene podatke, bez čitača
@@ -29,8 +33,9 @@ bez `wails` adresa i veze ka Go kodu, pa nema pristup kartici, PIN-u ni funkcija
 aplikacije. Prijava se čuva u `~/.config/racunbox-karta/racunbox.rs/`, a posle nje
 se sledeći put otvara nalog. Kolačić `PHPSESSID` dobija rok od 30 dana, osim ako
 korisnik isključi „Zapamti me“; koliko sesija stvarno traje određuje i server. Linkovi ka drugim sajtovima idu u browser.
-Adresa nosi oznaku `izvor=aplikacija`, bez podataka o korisniku. Na Windowsu i
-macOS-u se za sada otvara browser. Dok se sajt učitava, preko njega je
+Adresa nosi oznaku `izvor=aplikacija`, bez podataka o korisniku. Na Macu
+to radi `fakture_darwin.m` (WKWebView), a na Windowsu `fakture_windows.go` (WebView2 u
+posebnom prozoru ispod trake; traku i animaciju crta interfejs). Dok se sajt učitava, preko njega je
 animacija logotipa (`loader_linux.c`).
 
 ## Brzina sajta i OpenSC
@@ -60,6 +65,14 @@ zatvori. Bez takvog browsera otvara se podrazumevani.
 i upisuje ga u `pkcs11.txt` browsera (Chrome: `~/.pki/nssdb`, Firefox: profil).
 Pored fajla ostaje kopija `pkcs11.txt.racunbox-backup`. „Ukloni podešavanje“ briše
 samo taj upis. Radi na Linuxu (amd64); Flatpak browseri nisu podržani.
+
+Na Macu i Windowsu Chrome, Edge i Safari ne koriste PKCS#11 module, pa se otvara Firefox sa
+privremenim profilom (`portal_firefox.go`): modul se upisuje samo u njega, a korisnikov
+profil se ne dira. Safari ne dozvoljava vezu sa zamenom za SmartBox, pa se ePorezi na Macu
+otvaraju u drugom browseru.
+
+Na Windowsu manifest uključuje UTF-8, jer se inače modul ne učitava kad ime korisnika ima
+naša slova. Windows gasi servis za kartice kad nema čitača, pa se modul po potrebi učitava ponovo.
 
 ## Potpis i ePorezi
 

@@ -1,6 +1,6 @@
 # RačunBox Potpis
 
-**Lična karta, ePorezi, eUprava i potpis PDF-a na Linuxu.**
+**Lična karta, ePorezi, eUprava i potpis PDF-a na Windows-u, macOS-u i Linuxu.**
 
 Besplatan program za računar koji čita srpsku ličnu kartu, potpisuje PDF dokumente i omogućava
 prijavu na ePoreze i eUpravu elektronskim sertifikatom sa lične karte. Napravljen je za ljude kojima
@@ -30,13 +30,15 @@ Iz programa se otvaraju i [racunbox.rs](https://racunbox.rs), za izdavanje raču
 
 ## Šta je potrebno
 
-- 64-bitni Linux: Ubuntu 24.04 ili Fedora 44
+- Windows 10 ili 11 (64-bitni), macOS 13 ili noviji, Ubuntu 24.04 ili Fedora 44
 - čitač kontaktnih kartica (CCID) i lična karta sa čipom
 - za potpis, ePoreze i eUpravu: **sertifikat upisan na ličnu kartu** i PIN iz koverte
-- za eUpravu: Chrome ili srodan browser, ili Firefox; Snap i Flatpak verzije nisu podržane
+- za eUpravu na Windows-u i macOS-u: [Firefox](https://www.mozilla.org/firefox/), jer drugi browseri
+  tamo ne vide karticu
+- za eUpravu na Linuxu: Chrome ili srodan browser, ili Firefox; Snap i Flatpak verzije nisu podržane
 
 Za samo čitanje podataka sertifikat nije potreban. Sertifikati Pošte, Halcoma, Privredne komore i
-drugih izdavalaca nisu podržani. Program za sada postoji samo za Linux.
+drugih izdavalaca nisu podržani. 32-bitni Windows i Windows 7 i 8 nisu podržani.
 
 **Kako se dobija sertifikat:** MUP ga upisuje besplatno, u policijskoj stanici koja izdaje
 sertifikate. Zahtev se podnosi lično, a termin može da se zakaže preko eUprave.
@@ -44,19 +46,44 @@ Više na [sajtu MUP-a](http://ca.mup.gov.rs/ca/ca_cyr/start/faq/).
 
 ## Instalacija
 
-Preuzmite fajl sa strane [Releases](https://github.com/Predrag88/RacunBox-Potpis/releases), otvorite
-terminal u folderu u kome je, pa pokrenite:
+| Sistem | Fajl |
+|---|---|
+| **Windows** 10 ili 11, 64-bitni | [RacunBox-Potpis-Setup-1.0.1.exe](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.1/RacunBox-Potpis-Setup-1.0.1.exe) |
+| **macOS** 13 ili noviji, Apple Silicon i Intel | [RacunBox-Potpis-1.0.1.dmg](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.1/RacunBox-Potpis-1.0.1.dmg) |
+| **Ubuntu** 24.04 | [RacunBox-Potpis-1.0.1.deb](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.1/RacunBox-Potpis-1.0.1.deb) |
+| **Fedora** 44 | [RacunBox-Potpis-1.0.1.rpm](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.1/RacunBox-Potpis-1.0.1.rpm) |
 
-**Ubuntu**
+Sve verzije su na strani [Releases](https://github.com/Predrag88/RacunBox-Potpis/releases).
+
+Program je besplatan i nema plaćeni sertifikat za programere, pa Windows i macOS pri prvom
+otvaranju prikazuju upozorenje. Preuzimajte ga samo sa ove strane.
+
+### Windows
+
+1. Pokrenite preuzeti fajl. Ako se pojavi plavi prozor „Windows protected your PC“, kliknite
+   **More info**, pa **Run anyway**.
+2. Instalacija ne postavlja pitanja i ne traži administratora. Na kraju se program sam otvori.
+
+Čelik, TrustEdgeID, Java, Visual C++ i 7-Zip nisu potrebni. Ako na računaru nema Microsoft WebView2,
+instalacija ga sama dodaje, za šta je potreban internet. Program se uklanja kao i svaki drugi, u
+podešavanjima Windows-a.
+
+### macOS
+
+1. Otvorite preuzeti `.dmg` i prevucite **RačunBox Potpis** u folder **Applications**.
+2. Otvorite program iz foldera Applications. macOS će prvi put odbiti da ga otvori. Kliknite **Done**.
+3. Otvorite **System Settings → Privacy & Security**, siđite do poruke o programu RačunBox Potpis i
+   kliknite **Open Anyway**. Potvrdite lozinkom ili otiskom prsta. Ovo se radi samo jednom.
+
+Na macOS-u 13 i 14 je dovoljno da na program kliknete desnim tasterom i izaberete **Open**.
+
+### Linux
+
+Otvorite terminal u folderu u kome je preuzeti fajl, pa pokrenite:
 
 ```
-sudo apt install ./RacunBox-Potpis-1.0.0.deb
-```
-
-**Fedora**
-
-```
-sudo dnf install ./RacunBox-Potpis-1.0.0.rpm
+sudo apt install ./RacunBox-Potpis-1.0.1.deb   # Ubuntu
+sudo dnf install ./RacunBox-Potpis-1.0.1.rpm   # Fedora
 ```
 
 Program je zatim u meniju pod imenom **RačunBox Potpis**.
@@ -93,6 +120,9 @@ Program je zatim u meniju pod imenom **RačunBox Potpis**.
 
 - Podrazumevani vremenski žig (DigiCert) nije kvalifikovan po srpskom zakonu. Može da se unese i
   drugi pružalac.
+- Na macOS-u ePorezi ne rade u Safari-ju, pa ih program otvara u Chrome-u, Firefox-u, Edge-u ili
+  Brave-u. Jedan od njih treba da bude instaliran.
+- Kad se Firefox na macOS-u otvara prvi put, sistem ga proverava i to može da potraje.
 - Provera potpisa prepoznaje sertifikate MUP-a sa novijih ličnih karata i ne proverava opoziv.
 
 ## Pomoć
@@ -104,11 +134,14 @@ podrska@racunbox.rs ili otvorite [prijavu na GitHub-u](https://github.com/Predra
 
 ## Za programere
 
-Program je napisan u jeziku Go, sa Wails-om i GTK-om. Za pravljenje je potreban samo Podman:
+Program je napisan u jeziku Go, sa Wails-om. Verzije za Linux i Windows se prave na Linuxu i
+potreban je samo Podman, a verzija za macOS se pravi na Mac-u:
 
 ```
 ./build.sh          # testovi i program u bin/
 ./build.sh paketi   # .deb i .rpm u dist/
+./build.sh windows  # instalacija za Windows u dist/
+./build-mac.sh      # .dmg u dist/ (samo na Mac-u)
 bin/racunbox-potpis --demo   # izmišljeni podaci, bez čitača
 ```
 

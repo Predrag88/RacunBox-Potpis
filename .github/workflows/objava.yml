@@ -1,0 +1,50 @@
+# Oznaka vX.Y.Z pravi fajlove za sva tri sistema i stavlja ih na stranu
+# Releases kao probnu verziju. Posle probe sa pravom karticom se na GitHub-u
+# ručno isključi „Set as a pre-release“.
+name: Objava
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+
+jobs:
+  linux-windows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - name: Oznaka i VERSION moraju da budu isti
+        run: test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
+      - run: ./build.sh paketi
+      - run: ./build.sh windows
+      - uses: actions/upload-artifact@v6
+        with: { name: linux-windows, path: dist/RacunBox-Potpis-*, if-no-files-found: error }
+
+  mac:
+    runs-on: macos-15-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with: { go-version-file: go.mod }
+      - run: go test ./...
+      - run: ./build-mac.sh
+      - uses: actions/upload-artifact@v6
+        with: { name: mac, path: dist/*.dmg, if-no-files-found: error }
+
+  objava:
+    needs: [linux-windows, mac]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with: { path: fajlovi, merge-multiple: true }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          cd fajlovi; test "$(ls RacunBox-Potpis-* | wc -l)" = 4
+          sha256sum RacunBox-Potpis-* > SHA256SUMS.txt; cat SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
+            --title "RačunBox Potpis ${GITHUB_REF_NAME#v}" --notes-file ../docs/izmene.md ./*
