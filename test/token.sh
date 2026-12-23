@@ -10,7 +10,7 @@ softhsm2-util --init-token --free --label test --pin 1234 --so-pin 12345678 >/de
 p11() { pkcs11-tool --module "$SOFTHSM_MODULE" --login --pin 1234 "$@" >/dev/null; }
 make_cert() { # id, oznaka, keyUsage
   openssl req -x509 -utf8 -newkey rsa:2048 -nodes -keyout "$work/$1.key" -out "$work/$1.crt" -days 30 \
-    -subj "/C=RS/GN=Đorđe/SN=Čolić/CN=Đorđe Čolić 0101990710020-$2" -addext "keyUsage=critical,$3" 2>/dev/null
+    -subj "/C=RS/GN=Đorđe/SN=Čolić/CN=Đorđe Čolić 0101990710020-$2" -addext "keyUsage=critical,$3" 2>"$work/openssl.txt" || { cat "$work/openssl.txt"; exit 1; }
   openssl pkey -in "$work/$1.key" -outform der -out "$work/$1.kder"
   openssl x509 -in "$work/$1.crt" -outform der -out "$work/$1.cder"
   p11 --write-object "$work/$1.kder" --type privkey --id "$1" --label "$2"

@@ -5,10 +5,12 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
 
+	"github.com/ebfe/scard"
 	"racunbox.rs/karta/internal/pkcs11"
 )
 
@@ -19,15 +21,31 @@ func setHome(t *testing.T, dir string) {
 	t.Setenv("LocalAppData", filepath.Join(dir, "AppData", "Local"))
 }
 
+// moduleDir: Windows ne dozvoljava brisanje učitanog modula, pa se folder ne briše.
+func moduleDir(t *testing.T) string {
+	dir, err := os.MkdirTemp("", "modul")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return dir
+}
+
 // Ugrađeni modul mora da se učita na ovoj verziji sistema i procesoru.
 func TestModuleLoads(t *testing.T) {
-	setHome(t, filepath.Join(t.TempDir(), "Đorđe Šćepanović Ž"))
+	setHome(t, filepath.Join(moduleDir(t), "Đorđe Šćepanović Ž"))
 	path, err := installModule()
 	if err != nil {
 		t.Fatal(err)
 	}
 	t.Log("modul: ", path)
 	if loaded, err := pkcs11.LoadModules([]pkcs11.ModulePath{{Vendor: pkcs11.CardVendorMup, Path: path}}); len(loaded) != 1 {
+		if runtime.GOOS == "windows" && strings.Contains(err.Error(), "CKR_FUNCTION_FAILED") {
+			if ctx, scErr := scard.EstablishContext(); scErr != nil {
+				t.Skip("na ovom računaru nema servisa za kartice: ", scErr)
+			} else {
+				ctx.Release()
+			}
+		}
 		t.Fatal(err)
 	}
 	defer pkcs11.Deinit()

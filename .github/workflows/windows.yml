@@ -89,7 +89,7 @@ jobs:
           cd "$RUNNER_TEMP" && 7z x -y hsm.zip >/dev/null; powershell -c "Start-Process msiexec -ArgumentList '/i opensc.msi /qn' -Wait"; cd - >/dev/null
           hsm="$(cygpath -u "$RUNNER_TEMP")/SoftHSM2"
           export PATH="$hsm/bin:$hsm/lib:/c/Program Files/OpenSC Project/OpenSC/tools:$PATH" SOFTHSM_MODULE="$(cygpath -m "$hsm/lib/softhsm2-x64.dll")" MSYS2_ARG_CONV_EXCL='/C=RS'
-          test/token.sh
+          set -x; command -v softhsm2-util pkcs11-tool openssl; bash -x test/token.sh; sleep 1
       - uses: actions/upload-artifact@v6
         if: always()
         with: { name: test, path: rezultat }

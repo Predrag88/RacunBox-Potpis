@@ -99,20 +99,31 @@ func (s *cardSigner) Sign(_ io.Reader, digest []byte, opts crypto.SignerOpts) ([
 	return sig, nil
 }
 
+func cardSlots(module string) (*pkcs11.PkcsModuleSession, []uint, error) {
+	if loaded, err := pkcs11.LoadModules([]pkcs11.ModulePath{{Vendor: pkcs11.CardVendorMup, Path: module}}); len(loaded) == 0 {
+		return nil, nil, fmt.Errorf("modul za karticu nije učitan: %w", err)
+	}
+	session, err := pkcs11.GetPkcsSession(pkcs11.CardVendorMup)
+	if err != nil {
+		return nil, nil, err
+	}
+	slots, _, err := session.ListSlots()
+	return session, slots, err
+}
+
 // withCardSigner se prijavljuje PIN-om jednom i daje potpisnika sa sertifikatom
 // za potpisivanje. Pogrešan PIN se nikad ne šalje dva puta.
 func withCardSigner(module, pin string, use func(crypto.Signer, *x509.Certificate) error) error {
 	if !card.ValidatePin(pin) {
 		return errors.New("PIN mora da ima od 4 do 8 cifara. Kartici ništa nije poslato.")
 	}
-	if loaded, err := pkcs11.LoadModules([]pkcs11.ModulePath{{Vendor: pkcs11.CardVendorMup, Path: module}}); len(loaded) == 0 {
-		return fmt.Errorf("modul za karticu nije učitan: %w", err)
+	session, slots, err := cardSlots(module)
+	if err != nil || len(slots) == 0 {
+		// Windows gasi servis za kartice kad se čitač isključi, a ranije učitan
+		// modul tada ne vidi nov čitač. PIN još nije poslat.
+		pkcs11.Deinit()
+		session, slots, err = cardSlots(module)
 	}
-	session, err := pkcs11.GetPkcsSession(pkcs11.CardVendorMup)
-	if err != nil {
-		return err
-	}
-	slots, _, err := session.ListSlots()
 	if err != nil {
 		return err
 	}

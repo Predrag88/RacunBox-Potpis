@@ -24,7 +24,7 @@ func TestModulePaths(t *testing.T) {
 		ctx.Release()
 	}
 	for _, name := range []string{"obican", "Đorđe Šćepanović Ž"} {
-		path := filepath.Join(t.TempDir(), name, "modul.dll")
+		path := filepath.Join(moduleDir(t), name, "modul.dll")
 		os.MkdirAll(filepath.Dir(path), 0o700)
 		if err := os.WriteFile(path, pkcs11Module, 0o600); err != nil {
 			t.Fatal(err)
