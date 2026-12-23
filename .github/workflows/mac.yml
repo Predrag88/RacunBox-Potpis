@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-26, macos-15-intel, macos-26-intel]
+        os: [macos-26, macos-15-intel, macos-26-intel] # za macos-15 na Apple Silicon-u često nema slobodnih računara
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -40,7 +40,7 @@ jobs:
             git clone -q --depth 1 -b 2.7.0 https://github.com/softhsm/SoftHSMv2 "$RUNNER_TEMP/hsm"
             cd "$RUNNER_TEMP/hsm"
             cmake -B b -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/hsm-inst" -DWITH_CRYPTO_BACKEND=openssl -DOPENSSL_ROOT_DIR="$(brew --prefix openssl@3)" -DENABLE_P11_KIT=OFF -DENABLE_STRICT=OFF -DDISABLE_NON_PAGED_MEMORY=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5
-            cmake --build b -j4 2>&1 | tail -40; cmake --install b | tail -5
+            cmake --build b -j4 2>&1 | tail -40; sudo cmake --install b | tail -5
             echo "$RUNNER_TEMP/hsm-inst/bin" >> "$GITHUB_PATH"
             echo "HSM=$(find "$RUNNER_TEMP/hsm-inst" -name 'libsofthsm2.*' | head -1)" >> "$GITHUB_ENV"
           fi
@@ -64,13 +64,18 @@ jobs:
           export FIREFOX_HOME="$RUNNER_TEMP/dom" FIREFOX_PROFILE="$RUNNER_TEMP/profil"; mkdir -p "$FIREFOX_HOME" "$FIREFOX_PROFILE"
           go test -count=1 -run TestWriteFirefoxProfile . 2>/dev/null
           python3 test/firefox.py /Applications/Firefox.app/Contents/MacOS/firefox "$FIREFOX_PROFILE" 2>&1 | tee rezultat/firefox.txt
+          # isto kao dugme za eUpravu; slika i procesi pokazuju zašto se Firefox ne otvara
+          P="$RUNNER_TEMP/proba"; mkdir "$P"
+          open -n -W -a /Applications/Firefox.app --args -no-remote -profile "$P" about:blank > rezultat/open.txt 2>&1 &
+          sleep 20; { ps -axo pid,etime,command | grep -i "[f]irefox"; ls -la "$P"; ls -t ~/Library/Logs/DiagnosticReports | head; } >> rezultat/open.txt 2>&1 || true
+          screencapture -x rezultat/firefox.png || true; pkill -x firefox || true; sleep 3
           PRAVI_FIREFOX=1 go test -count=1 -v -run TestRealFirefox . 2>&1 | grep -v "^ld: warning" | tee -a rezultat/firefox.txt
       - uses: actions/upload-artifact@v6
         if: always()
         with: { name: "test-${{ matrix.os }}", path: rezultat }
 
   aplikacija:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
