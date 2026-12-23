@@ -39,7 +39,7 @@ try:
       (async () => { // noviji Firefox vraća Promise
       const modules = await Cc["@mozilla.org/security/pkcs11moduledb;1"].getService(Ci.nsIPKCS11ModuleDB).listModules();
       const certs = await Cc["@mozilla.org/security/x509certdb;1"].getService(Ci.nsIX509CertDB).getCerts();
-      return {modules: Array.from(modules, m => m.name + " | " + m.libName + " | slotova: " + Array.from(m.listSlots()).length),
+      return {modules: Array.from(modules, m => m.name + " | " + m.libName),
               certs: Array.from(certs, c => c.commonName).filter(n => /MUP/.test(n))};
       })().then(done, e => done({modules: [String(e)], certs: []}));"""})["value"]
     print(json.dumps(result, ensure_ascii=False, indent=1))

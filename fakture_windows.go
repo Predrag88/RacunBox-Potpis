@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"errors"
+	"log"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -145,7 +146,10 @@ func newSiteView(window *application.WebviewWindow) (*siteView, error) {
 		s.message(message)
 	}
 	s.web.MessageWithAdditionalObjectsCallback = s.web.MessageCallback
-	s.web.NavigationCompletedCallback = func(*edge.ICoreWebView2, *edge.ICoreWebView2NavigationCompletedEventArgs) { s.arrived() }
+	s.web.NavigationCompletedCallback = func(*edge.ICoreWebView2, *edge.ICoreWebView2NavigationCompletedEventArgs) {
+		s.debug("strana je stigla")
+		s.arrived()
+	}
 	if !s.web.Embed(s.host) {
 		return nil, errors.New("prozor nije spreman")
 	}
@@ -170,6 +174,13 @@ func (s *siteView) navigate(address string) {
 	s.web.Navigate(address)
 }
 
+// debug piše tok učitavanja samo kad je zadat RACUNBOX_LOG (za testove).
+func (s *siteView) debug(args ...any) {
+	if os.Getenv("RACUNBOX_LOG") != "" {
+		log.Println(append([]any{"sajt:"}, args...)...)
+	}
+}
+
 func (s *siteView) arrived() {
 	if !s.ready && !s.account {
 		s.ready = true
@@ -188,8 +199,12 @@ func (s *siteView) update() {
 		command = 5 // SW_SHOW
 	}
 	showWindow.Call(s.host, command)
+	// WebView2 napravljen u sakrivenom prozoru se ne iscrtava dok mu se to ne kaže.
 	if command != 0 {
+		s.debug("prikaz", s.web.Show())
 		s.web.Focus()
+	} else {
+		s.debug("sakriveno", s.web.Hide())
 	}
 }
 
@@ -239,6 +254,7 @@ func (s *siteView) message(text string) {
 	if json.Unmarshal([]byte(text), &m) != nil {
 		return
 	}
+	s.debug("poruka", m.Kind, m.Value, m.Host)
 	switch m.Kind {
 	case "home":
 		s.goHome()
