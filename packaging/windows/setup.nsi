@@ -1,4 +1,5 @@
-; Instalacija za Windows 10 i 11: jedan dupli klik, bez pitanja i bez administratora.
+; Instalacija za Windows 10 i 11: jedan dupli klik. Program ne traži administratora,
+; a drajver za karticu (drajver.nsi) traži jednu dozvolu.
 Unicode true
 ManifestSupportedOS all
 ManifestDPIAware true
@@ -11,6 +12,8 @@ SetCompressor /SOLID lzma
 
 !define APP "RačunBox Potpis"
 !define EXE "RacunBox-Potpis.exe"
+; Windows u pitanju za dozvolu prikazuje ime fajla. Isto ime je i u kartica_windows.go.
+!define DRAJVER "Drajver za ličnu kartu.exe"
 !define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\RacunBox-Potpis"
 !define WV2 "Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
 
@@ -66,6 +69,8 @@ Section
   Call CloseApp
   SetOutPath "$INSTDIR"
   File "..\..\bin\${EXE}"
+  Delete "$INSTDIR\Drajver.exe" ; ime iz probne verzije 1.0.3
+  File "/oname=${DRAJVER}" "..\..\bin\Drajver.exe"
   File "/oname=LICENSE.txt" "..\..\LICENSE"
   File /r "..\..\licenses"
 
@@ -102,6 +107,11 @@ Section
   WriteRegDWORD HKCU "${UNKEY}" "EstimatedSize" 26000
   WriteRegDWORD HKCU "${UNKEY}" "NoModify" 1
   WriteRegDWORD HKCU "${UNKEY}" "NoRepair" 1
+
+  ; Bez dozvole program i dalje radi, a drajver nudi ponovo kad se otvori eUprava.
+  DetailPrint "Instaliram drajver za ličnu kartu..."
+  ExecShellWait "runas" "$INSTDIR\${DRAJVER}"
+  ClearErrors
 SectionEnd
 
 Function .onInstSuccess
@@ -112,6 +122,11 @@ FunctionEnd
 
 Section Uninstall
   Call un.CloseApp
+  ${If} ${FileExists} "$WINDIR\Sysnative\racunbox-kartica.dll"
+    ExecShellWait "runas" "$INSTDIR\${DRAJVER}" "/ukloni"
+    ClearErrors
+  ${EndIf}
+  Delete "$INSTDIR\${DRAJVER}"
   Delete "$SMPROGRAMS\${APP}.lnk"
   Delete "$DESKTOP\${APP}.lnk"
   Delete "$INSTDIR\${EXE}"

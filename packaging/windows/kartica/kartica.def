@@ -1,0 +1,5 @@
+LIBRARY racunbox-kartica.dll
+EXPORTS
+	CardAcquireContext
+	DllRegisterServer PRIVATE
+	DllUnregisterServer PRIVATE

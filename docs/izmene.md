@@ -9,6 +9,10 @@
 
 **Kako se instalira** i šta da kliknete kad Windows ili macOS prikaže upozorenje piše u [uputstvu](https://github.com/Predrag88/RacunBox-Potpis#instalacija).
 
+**Izmene u 1.0.3**
+- Na Windows-u se na eUpravu prijavljujete u Chrome-u ili Edge-u. Firefox više nije potreban.
+- Instalacija za Windows zato jednom traži dozvolu, za drajver za karticu.
+
 **Izmene u 1.0.2**
 - Vidljiva oznaka potpisa sada sadrži sve podatke iz sertifikata i tačno vreme potpisa, kao u Adobe Reader-u. JMBG može da se isključi.
 - Oznaka je providna, pa ne prekriva tekst ispod.

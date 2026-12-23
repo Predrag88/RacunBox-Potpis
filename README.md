@@ -34,8 +34,7 @@ Iz programa se otvaraju i [racunbox.rs](https://racunbox.rs), za izdavanje raču
 - čitač kontaktnih kartica (CCID) i lična karta sa čipom
 - za potpis, ePoreze i eUpravu: **sertifikat upisan na ličnu kartu** i PIN iz koverte
 - za eUpravu na macOS-u: Safari, Chrome, Edge ili Firefox
-- za eUpravu na Windows-u: [Firefox](https://www.mozilla.org/firefox/), jer drugi browseri tamo ne
-  vide karticu
+- za eUpravu na Windows-u: Chrome ili Edge; Firefox je samo rezerva
 - za eUpravu na Linuxu: Chrome ili srodan browser, ili Firefox; Snap i Flatpak verzije nisu podržane
 
 Za samo čitanje podataka sertifikat nije potreban. Sertifikati Pošte, Halcoma, Privredne komore i
@@ -63,7 +62,9 @@ otvaranju prikazuju upozorenje. Preuzimajte ga samo sa ove strane.
 
 1. Pokrenite preuzeti fajl. Ako se pojavi plavi prozor „Windows protected your PC“, kliknite
    **More info**, pa **Run anyway**.
-2. Instalacija ne postavlja pitanja i ne traži administratora. Na kraju se program sam otvori.
+2. Kad Windows pita da li dozvoljavate izmene („Drajver za ličnu kartu“), kliknite
+   **Yes**. Taj drajver omogućava prijavu na eUpravu u Chrome-u i Edge-u. Bez njega sve ostalo radi.
+3. Na kraju se program sam otvori.
 
 Čelik, TrustEdgeID, Java, Visual C++ i 7-Zip nisu potrebni. Ako na računaru nema Microsoft WebView2,
 instalacija ga sama dodaje, za šta je potreban internet. Program se uklanja kao i svaki drugi, u
@@ -126,6 +127,8 @@ Program je zatim u meniju pod imenom **RačunBox Potpis**.
   važi, čak i ako tekst nije menjan. Šaljite tačno onaj fajl koji je program sačuvao.
 - Na macOS-u se pri prvoj prijavi na eUpravu u Keychain dodaju dva javna sertifikata MUP-a, da bi
   browser prepoznao karticu. Dodaju se bez ikakvog posebnog poverenja.
+- Na Windows-u se pri prvoj prijavi na eUpravu ista dva sertifikata dodaju među posredne izdavaoce,
+  takođe bez posebnog poverenja. Ako karticu već opslužuje drugi drajver, naš ga ne menja.
 - Podrazumevani vremenski žig (DigiCert) nije kvalifikovan po srpskom zakonu. Može da se unese i
   drugi pružalac.
 - Na macOS-u ePorezi ne rade u Safari-ju, pa ih program otvara u Chrome-u, Firefox-u, Edge-u ili

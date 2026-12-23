@@ -18,15 +18,17 @@ run() {
 }
 
 if [[ "${1:-}" == windows ]]; then
-  image=racunbox-build:win
+  image=racunbox-build:win2
   podman image exists $image || podman build -t $image packaging/windows
   # Zvanični Microsoft-ov program koji po potrebi instalira WebView2.
   wv=.cache/MicrosoftEdgeWebview2Setup.exe
   [[ -s $wv ]] || curl -fL --retry 3 -o $wv "https://go.microsoft.com/fwlink/p/?LinkId=2124703"
   mkdir -p dist
   run packaging/windows/resursi.sh
+  run packaging/windows/kartica/napravi.sh
   run env CGO_ENABLED=1 GOOS=windows GOARCH=amd64 CC=x86_64-w64-mingw32-gcc \
     go build -trimpath -tags production -ldflags "-s -w -H windowsgui" -o bin/RacunBox-Potpis.exe .
+  run makensis -V2 -DVERSION="$(cat VERSION)" packaging/windows/drajver.nsi
   run makensis -V2 -DVERSION="$(cat VERSION)" packaging/windows/setup.nsi
   ls -l dist
   exit

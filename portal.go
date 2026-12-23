@@ -57,7 +57,7 @@ func (s *TokenService) OpenEuprava(register bool) (PortalResult, error) {
 		return res, nil
 	}
 	if runtime.GOOS != "linux" { // drugi browseri tamo ne vide karticu
-		return res, errors.New("Firefox nije mogao da se pokrene. Otvorite ga jednom sami, pa pokušajte ponovo.")
+		return res, errors.New("Browser nije mogao da se pokrene. Otvorite ga jednom sami, pa pokušajte ponovo.")
 	}
 	return res, s.cards.app.Browser.OpenURL(url)
 }

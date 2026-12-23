@@ -72,7 +72,16 @@ sistemu, pa ga vide Safari, Chrome i drugi. PIN unosi sistemski prozor, a kartic
 ne nudi sertifikat. `test/kartica.sh` proverava dodatak na simuliranoj kartici. Potpis je lokalni
 (ad-hoc); sa uključenim SIP-om i pravom karticom još nije probano.
 
-Na Windowsu, i na Macu kad dodatak ne radi, otvara se Firefox sa
+Na Windowsu drajver `racunbox-kartica.dll` (`packaging/windows/kartica`, minidriver verzije 6) predaje
+sertifikat „Auth“ sistemu, pa ga vide Chrome i Edge. Učitava ga Windows (Base Smart Card CSP/KSP), koji
+i prikazuje prozor za PIN, a servis CertPropSvc stavlja sertifikat u „Personal“. Deo za karticu je isti
+kao na Macu (`kartica.c`). `Drajver.exe` (`drajver.nsi`, instaliran kao „Drajver za ličnu kartu.exe“, jer Windows to ime prikazuje kad traži dozvolu) ga kao administrator stavlja u System32 i upisuje
+ATR-ove; ATR koji već ima drugi drajver preskače. Mora da bude u System32, jer ga učitavaju i sistemski
+procesi, pa ne sme da stoji u folderu koji korisnik može da menja. MUP sertifikate dodaje
+`kartica_windows.go`. `test/kartica-windows.sh` proverava drajver na simuliranoj kartici u Wine-u.
+Sa pravom karticom još nije probano. 32-bitni browseri nisu podržani.
+
+Na Windowsu i Macu, kad to ne radi, otvara se Firefox sa
 privremenim profilom (`portal_firefox.go`): modul se upisuje samo u njega, a korisnikov
 profil se ne dira. Safari ne dozvoljava vezu sa zamenom za SmartBox, pa se ePorezi na Macu
 otvaraju u drugom browseru.
@@ -131,6 +140,8 @@ Stvari koje se ne vide iz koda, a koštale su vremena:
 - **Windows, WebView2:** kad se napravi u skrivenom prozoru ostaje prazan dok se ne pozove
   `web.Show()`, tj. `PutIsVisible(true)` (`fakture_windows.go`).
 - **Windows, kodna strana:** bez UTF-8 manifesta modul se ne učitava iz foldera sa našim slovima.
+- **Windows, `cardmod.h` iz mingw-a** ima pogrešne `CARD_PADDING_*` i staje na verziji 5. Zato postoji
+  `minidrajver.h`, upoređen sa Microsoft-ovim zaglavljem.
 - **macOS, Firefox:** prvi put može da čeka da korisnik klikne „Open“, pa izgleda kao da se zaglavio.
 - **macOS, Safari i Chrome** ne koriste PKCS#11, nego samo CryptoTokenKit. Sertifikat nude tek kad je
   sertifikat izdavaoca u Keychain-u.

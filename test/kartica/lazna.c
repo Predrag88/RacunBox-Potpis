@@ -89,6 +89,11 @@ uint16_t lazna_send(void *ctx, const uint8_t *c, size_t n, uint8_t *out, size_t 
 	if (c[1] == 0x2A) {
 		if (!verified) return 0x6982;
 		if (!env || n != 261 || c[2] != 0x9E || c[4] != 0xFF) return 0x6A80;
+#ifdef _WIN32 // bez openssl-a: kao potpis vraća sam blok, a test ga proverava posle
+		uint8_t blok[256];
+		blok[0] = c[3], memcpy(blok + 1, c + 5, 255);
+		return reply(blok, 256, out, out_len);
+#else
 		char dir[] = "/tmp/laznaXXXXXX", cmd[4096];
 		snprintf(cmd, sizeof cmd, "%s/ulaz", mkdtemp(dir));
 		FILE *f = fopen(cmd, "wb");
@@ -101,6 +106,7 @@ uint16_t lazna_send(void *ctx, const uint8_t *c, size_t n, uint8_t *out, size_t 
 		size_t r = fread(sig, 1, 256, f);
 		fclose(f);
 		return r == 256 ? reply(sig, 256, out, out_len) : 0x6F01;
+#endif
 	}
 	return 0x6D00;
 }

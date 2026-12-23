@@ -228,7 +228,7 @@ function renderBrowsers(status) {
   $('browsers-toggle').hidden = !status.supported || !status.browsers.length;
   $('browsers-toggle').textContent = browsersOn ? 'Ukloni podešavanje' : 'Podesi browsere';
   $('portal-message').textContent = !status.supported ? 'Automatsko podešavanje na ovom sistemu još ne radi.'
-    : !status.browsers.length ? (root.dataset.os !== 'linux' ? 'Instalirajte Firefox i otvorite ga jednom, pa se vratite ovde.' : 'Nijedan browser nije pronađen. Otvorite ga jednom, pa se vratite ovde.') : '';
+    : !status.browsers.length ? root.dataset.os === 'windows' ? '' : (root.dataset.os !== 'linux' ? 'Instalirajte Firefox i otvorite ga jednom, pa se vratite ovde.' : 'Nijedan browser nije pronađen. Otvorite ga jednom, pa se vratite ovde.') : '';
 }
 
 async function loadBrowsers() {
