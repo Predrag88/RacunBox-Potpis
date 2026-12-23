@@ -48,10 +48,10 @@ Više na [sajtu MUP-a](http://ca.mup.gov.rs/ca/ca_cyr/start/faq/).
 
 | Sistem | Fajl |
 |---|---|
-| **Windows** 10 ili 11, 64-bitni | [RacunBox-Potpis-Setup-1.0.2.exe](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.2/RacunBox-Potpis-Setup-1.0.2.exe) |
-| **macOS** 13 ili noviji, Apple Silicon i Intel | [RacunBox-Potpis-1.0.2.dmg](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.2/RacunBox-Potpis-1.0.2.dmg) |
-| **Ubuntu** 24.04 | [RacunBox-Potpis-1.0.2.deb](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.2/RacunBox-Potpis-1.0.2.deb) |
-| **Fedora** 44 | [RacunBox-Potpis-1.0.2.rpm](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.2/RacunBox-Potpis-1.0.2.rpm) |
+| **Windows** 10 ili 11, 64-bitni | [RacunBox-Potpis-Setup-1.0.3.exe](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.3/RacunBox-Potpis-Setup-1.0.3.exe) |
+| **macOS** 13 ili noviji, Apple Silicon i Intel | [RacunBox-Potpis-1.0.3.dmg](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.3/RacunBox-Potpis-1.0.3.dmg) |
+| **Ubuntu** 24.04 | [RacunBox-Potpis-1.0.3.deb](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.3/RacunBox-Potpis-1.0.3.deb) |
+| **Fedora** 44 | [RacunBox-Potpis-1.0.3.rpm](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.3/RacunBox-Potpis-1.0.3.rpm) |
 
 Sve verzije su na strani [Releases](https://github.com/Predrag88/RacunBox-Potpis/releases).
 
@@ -87,8 +87,8 @@ Na macOS-u 13 i 14 je dovoljno da na program kliknete desnim tasterom i izaberet
 Otvorite terminal u folderu u kome je preuzeti fajl, pa pokrenite:
 
 ```
-sudo apt install ./RacunBox-Potpis-1.0.2.deb   # Ubuntu
-sudo dnf install ./RacunBox-Potpis-1.0.2.rpm   # Fedora
+sudo apt install ./RacunBox-Potpis-1.0.3.deb   # Ubuntu
+sudo dnf install ./RacunBox-Potpis-1.0.3.rpm   # Fedora
 ```
 
 Program je zatim u meniju pod imenom **RačunBox Potpis**.

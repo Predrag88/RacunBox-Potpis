@@ -2,10 +2,10 @@
 
 | Sistem | Fajl |
 |---|---|
-| Windows 10 ili 11, 64-bitni | `RacunBox-Potpis-Setup-1.0.2.exe` |
-| macOS 13 ili noviji, Apple Silicon i Intel | `RacunBox-Potpis-1.0.2.dmg` |
-| Ubuntu 24.04 | `RacunBox-Potpis-1.0.2.deb` |
-| Fedora 44 | `RacunBox-Potpis-1.0.2.rpm` |
+| Windows 10 ili 11, 64-bitni | `RacunBox-Potpis-Setup-1.0.3.exe` |
+| macOS 13 ili noviji, Apple Silicon i Intel | `RacunBox-Potpis-1.0.3.dmg` |
+| Ubuntu 24.04 | `RacunBox-Potpis-1.0.3.deb` |
+| Fedora 44 | `RacunBox-Potpis-1.0.3.rpm` |
 
 **Kako se instalira** i šta da kliknete kad Windows ili macOS prikaže upozorenje piše u [uputstvu](https://github.com/Predrag88/RacunBox-Potpis#instalacija).
 
