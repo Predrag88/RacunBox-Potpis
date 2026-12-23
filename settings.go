@@ -103,14 +103,8 @@ func (s *SettingsService) SetTheme(theme string) error {
 // LoggedIn vraća da li je korisnik prijavljen na racunbox.rs.
 func (s *SettingsService) LoggedIn() bool { return accountPath() != "" }
 
-// OpenSajti otvara sajti.rs u browseru.
-func (s *SettingsService) OpenSajti(page string) error {
-	url := "https://sajti.rs/"
-	if page == "registracija" {
-		url += "register.php"
-	}
-	return s.app.Browser.OpenURL(url)
-}
+// OpenSajti otvara početnu stranu sajti.rs u browseru, da se korisnik prvo upozna sa ponudom.
+func (s *SettingsService) OpenSajti() error { return s.app.Browser.OpenURL("https://sajti.rs/") }
 
 // SiteAction izvršava dugmad iz trake iznad sajta, kad traku crta interfejs.
 func (s *SettingsService) SiteAction(action string) { siteAction(action) }

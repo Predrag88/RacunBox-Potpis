@@ -168,11 +168,12 @@ dl + .help { margin-top: 10px; }
 .pager .icon-button { width: 28px; height: 28px; font-size: 16px; }
 #preview { position: relative; margin: 0 auto; background: #fff; box-shadow: var(--shadow-card); cursor: crosshair; touch-action: none; user-select: none; }
 #preview canvas { display: block; width: 100%; height: 100%; }
-#stamp { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: .2em; padding: 0 0 0 1em; border-left: .5em solid #70b1e0; background: #fff; color: #252525; font-size: 8px; line-height: 1.2; text-align: left; box-shadow: 0 0 0 1.5px #1f5fbf; cursor: move; overflow: hidden; }
+#stamp { position: absolute; display: grid; grid-template-columns: 38% 1fr; align-items: center; gap: 3%; padding: 0; background: #ffffffd9; color: #141414; font-size: 8px; line-height: 1.22; text-align: left; box-shadow: 0 0 0 1.5px #1f5fbf; cursor: move; overflow: hidden; }
 #stamp:active { transform: none; }
 #stamp:focus-visible { box-shadow: 0 0 0 1.5px #1f5fbf, 0 0 0 5px var(--accent-soft-strong); }
-#stamp i { font-style: normal; color: #5f666d; }
-#stamp b { font-size: 1.5em; font-weight: 600; }
+#stamp > span { font-size: .72em; overflow-wrap: anywhere; }
+#stamp b { padding-left: 2%; font-size: 1.55em; font-weight: 400; word-spacing: 100vw; }
+.choice[data-sajti] { cursor: pointer; }
 .file-drop-target-active { box-shadow: inset 0 0 0 2px var(--accent); }
 
 /* Prozor preko strane */

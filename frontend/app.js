@@ -270,7 +270,7 @@ $('open-euprava').onclick = () => openEuprava(false);
 $('register-eid').onclick = () => openEuprava(true);
 
 // --- Izabrani PDF, zajednički za potpis i proveru
-const STAMP = { width: 190, height: 54, margin: 28 }; // u tačkama, isto kao u sign.go
+const STAMP = { width: 210, height: 72, margin: 28 }; // u tačkama, isto kao u sign.go
 let files = [];       // izabrani dokumenti: ime i mesto oznake (strana i donji levi ugao u koordinatama PDF-a)
 let selected = 0;     // dokument u pregledu
 let file = 0;         // menja se sa svakim izborom dokumenata
@@ -408,7 +408,11 @@ function moveStamp(left, top) {
 const turnPage = step => showPage(previewed.place.page + step).catch(err => { $('preview-message').textContent = errorText(err); });
 $('page-prev').onclick = () => turnPage(-1);
 $('page-next').onclick = () => turnPage(1);
-$('stamp-visible').onchange = () => { $('stamp').hidden = !$('stamp-visible').checked; };
+$('stamp-visible').onchange = () => {
+  $('stamp').hidden = !$('stamp-visible').checked;
+  $('stamp-jmbg').disabled = !$('stamp-visible').checked;
+};
+$('stamp-jmbg').onchange = () => { document.querySelector('#stamp .jmbg').hidden = !$('stamp-jmbg').checked; };
 $('preview').onpointerdown = event => {
   if (!view || $('stamp').hidden) return;
   const area = $('preview').getBoundingClientRect(), box = $('stamp').getBoundingClientRect();
@@ -531,7 +535,7 @@ $('sign-form').onsubmit = async event => {
   $('sign-pin').value = '';
   const visible = $('stamp-visible').checked, total = files.length;
   try {
-    const stamps = files.map(({ place }) => ({ page: 0, x: 0, y: 0, ...place, visible }));
+    const stamps = files.map(({ place }) => ({ page: 0, x: 0, y: 0, ...place, visible, jmbg: $('stamp-jmbg').checked }));
     const { path, done, failed } = await token('SignPDF', pin, stamps, timestampServer());
     $('sign-message').textContent = failed.length ? `Potpisano ${done} od ${total}. Nije uspelo:\n` + failed.map(f => `${f.name}: ${f.error}`).join('\n')
       : done ? '' : 'Ništa nije sačuvano.';
@@ -596,7 +600,7 @@ $('toast').lastElementChild.onclick = () => call('OpenSaved').catch(err => toast
 // --- Početni ekran
 $('logo').onclick = () => openPage('start');
 $('start-card').onclick = () => openPage('card');
-for (const button of document.querySelectorAll('[data-sajti]')) button.onclick = () => settings('OpenSajti', button.dataset.sajti).catch(err => toast(errorText(err)));
+for (const button of document.querySelectorAll('[data-sajti]')) button.onclick = () => settings('OpenSajti').catch(err => toast(errorText(err)));
 for (const button of document.querySelectorAll('[data-fakture]')) button.onclick = async () => {
   try {
     await settings('OpenFakture', button.dataset.fakture, root.dataset.theme);

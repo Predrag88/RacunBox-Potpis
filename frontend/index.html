@@ -54,7 +54,7 @@
         <img class="sajti-logo" src="sajti-logo.svg" alt="sajti.rs">
         <h2>Napravite sajt za svoj posao</h2>
         <p>Gotov za 3 minuta, bez programera.</p>
-        <button class="btn" data-sajti="">Otvori Sajti</button>
+        <button class="btn" data-sajti>Otvori Sajti</button>
       </aside>
       <aside class="promo">
         <p class="eyebrow">racunbox.rs</p>
@@ -81,13 +81,13 @@
             <div class="buttons logged-out"><button class="btn link" data-fakture="pocetna">Mogućnosti i cene</button><button class="btn" data-fakture="registracija">Registruj se</button><button class="btn" data-fakture="prijava">Prijavi se</button></div>
             <div class="buttons logged-in" hidden><button class="btn" data-fakture="">Otvori moj RačunBox</button></div>
           </div>
-          <div class="panel choice wide">
+          <div class="panel choice wide" data-sajti>
             <img class="sajti-logo" src="sajti-logo.svg" alt="sajti.rs">
             <div>
               <h2>Napravite sajt za svoj posao</h2>
               <p>Odgovorite na par pitanja i sajt je gotov za 3 minuta, bez programera. Za majstore, salone, restorane, apartmane i prodavnice.</p>
             </div>
-            <div class="buttons"><button class="btn" data-sajti="registracija">Napravi sajt</button></div>
+            <div class="buttons"><button class="btn">Napravi sajt</button></div>
           </div>
         </div>
       </section>
@@ -156,14 +156,16 @@
             <div class="file"><button type="button" class="btn pick-pdf" data-icon="paperclip">Izaberi PDF</button> <span class="file-name">ili ga prevucite u prozor</span></div>
             <ul id="files" class="rows files" hidden></ul>
             <div id="stamp-options" hidden>
-              <label class="check"><input type="checkbox" id="stamp-visible" checked> Vidljiva oznaka sa imenom i datumom</label>
+              <label class="check"><input type="checkbox" id="stamp-visible" checked> Vidljiva oznaka sa podacima iz sertifikata</label>
+              <label class="check"><input type="checkbox" id="stamp-jmbg" checked> Prikaži i JMBG</label>
+              <p class="help">Isti podaci kao u Adobe Reader-u. Ako isključite JMBG, ne vidi se na strani, ali i dalje postoji u sertifikatu unutar potpisa.</p>
               <p class="help">Kliknite na stranu gde treba da stoji oznaka, ili je prevucite. Radi i strelicama na tastaturi.</p>
               <div class="pager">
                 <button type="button" id="page-prev" class="icon-button" aria-label="Prethodna strana">‹</button>
                 <span id="page-number"></span>
                 <button type="button" id="page-next" class="icon-button" aria-label="Sledeća strana">›</button>
               </div>
-              <div id="preview"><canvas></canvas><button type="button" id="stamp" aria-label="Oznaka potpisa, pomera se strelicama"><i>Elektronski potpisano</i><b>Ime i prezime</b><i>datum i vreme</i></button></div>
+              <div id="preview"><canvas></canvas><button type="button" id="stamp" aria-label="Oznaka potpisa, pomera se strelicama"><b>IME PREZIME 012345678 Sign</b><span>Digitalno potpisao/la: IME PREZIME 012345678 Sign<br>DN: c=RS, <span class="jmbg">serialNumber=PNORS-JMBG, </span>serialNumber=CA:RS-012345678, sn=PREZIME, givenName=IME, cn=IME PREZIME 012345678 Sign<br>Datum i vreme potpisa</span></button></div>
               <p id="preview-message" class="help" role="status"></p>
             </div>
           </div>

@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"crypto/x509"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"regexp"
@@ -11,6 +12,7 @@ import (
 
 	"github.com/digitorus/pdf"
 	"github.com/digitorus/pdfsign/verify"
+	"github.com/digitorus/pkcs7"
 )
 
 // SignatureView je rezultat provere jednog potpisa.
@@ -99,6 +101,8 @@ func signatureView(d pdf.Value, signer *verify.Signer, data []byte, last int64) 
 
 	covered, end, rangeErr := signedRange(d, data)
 	switch {
+	case !signer.ValidSignature && resaved(d, data):
+		bad("Fajl je ponovo sačuvan posle potpisivanja, na primer iz browsera ili programa za sečenje i smanjivanje PDF-a. Time je potpis prestao da važi, čak i ako tekst nije menjan. Proverite originalni fajl, onakav kakav je sačuvan pri potpisivanju.")
 	case !signer.ValidSignature:
 		bad("Dokument je menjan posle potpisivanja ili je potpis oštećen.")
 	case rangeErr != nil || !covered:
@@ -112,6 +116,11 @@ func signatureView(d pdf.Value, signer *verify.Signer, data []byte, last int64) 
 	if len(signer.Certificates) == 0 || signer.Certificates[0].Certificate == nil {
 		if signer.ValidSignature { // kod oštećenog potpisa sertifikat nije ni čitan
 			bad("U potpisu nema sertifikata potpisnika.")
+		} else if p7, err := pkcs7.Parse([]byte(d.Key("Contents").RawString())); err == nil {
+			if cert := p7.GetOnlySigner(); cert != nil {
+				v.Name = signerName(cert)
+				v.Notes = append(v.Notes, "Ime je pročitano iz potpisa, ali nije potvrđeno, jer potpis nije ispravan.")
+			}
 		}
 		return v
 	}
@@ -148,6 +157,17 @@ func checkIssuer(cert *x509.Certificate, at time.Time) error {
 	c.UnhandledCriticalExtensions = nil
 	_, err := c.Verify(x509.VerifyOptions{Roots: roots, Intermediates: between, CurrentTime: at, KeyUsages: []x509.ExtKeyUsage{x509.ExtKeyUsageAny}})
 	return err
+}
+
+// resaved: potpis više nije na mestu koje je zapisano pri potpisivanju, što se
+// dešava kad drugi program ponovo sačuva ceo fajl.
+func resaved(d pdf.Value, data []byte) bool {
+	contents := []byte(d.Key("Contents").RawString())
+	if _, _, err := signedRange(d, data); err != nil {
+		return true
+	}
+	gap := data[d.Key("ByteRange").Index(1).Int64():d.Key("ByteRange").Index(2).Int64()]
+	return !bytes.Contains(bytes.ToLower(gap), []byte(hex.EncodeToString(contents)))
 }
 
 var hexString = regexp.MustCompile(`^\s*<[0-9A-Fa-f\s]*>\s*$`)

@@ -10,8 +10,8 @@ import (
 	"fmt"
 	"image"
 	"image/color"
-	"image/draw"
 	"image/png"
+	"regexp"
 	"strings"
 	"time"
 
@@ -29,7 +29,7 @@ var mupRootCA []byte
 var mupCitizensCA []byte
 
 const (
-	stampWidth, stampHeight = 190.0, 54.0 // u tačkama
+	stampWidth, stampHeight = 210.0, 72.0 // u tačkama
 	stampMargin             = 28.0
 )
 
@@ -40,6 +40,7 @@ type Stamp struct {
 	Page    int     `json:"page"`
 	X       float64 `json:"x"`
 	Y       float64 `json:"y"`
+	JMBG    bool    `json:"jmbg"` // prikazuje se i matični broj iz sertifikata
 }
 
 // signPDF dodaje PAdES-B potpis. Original se ne menja, a raniji potpisi ostaju
@@ -94,7 +95,8 @@ func signPDF(data []byte, signer crypto.Signer, cert *x509.Certificate, stamp St
 		// Oznaka uvek ostaje cela na strani.
 		x := min(max(stamp.X, box[0]), box[2]-w)
 		y := min(max(stamp.Y, box[1]), box[3]-h)
-		img, err := stampImage(name, now, rotation)
+		left, right := stampText(cert, now, stamp.JMBG)
+		img, err := stampImage(left, right, rotation)
 		if err != nil {
 			return nil, err
 		}
@@ -111,7 +113,7 @@ func signPDF(data []byte, signer crypto.Signer, cert *x509.Certificate, stamp St
 }
 
 // signerName vraća samo ime i prezime. CN na MUP sertifikatima sadrži i JMBG,
-// koji ne treba da piše na vidljivom potpisu.
+// koji ne treba da piše u spisku potpisa.
 func signerName(cert *x509.Certificate) string {
 	var given, surname string
 	for _, n := range cert.Subject.Names {
@@ -176,43 +178,123 @@ func pageBox(p pdf.Page) (box [4]float64, rotation int, err error) {
 	return box, rotation, nil
 }
 
-// stampImage crta oznaku kao sliku, jer PDF fontovi biblioteke nemaju č, ć i đ.
-// Na rotiranoj strani okreće je suprotno, da bi se videla uspravno.
-func stampImage(name string, now time.Time, rotation int) ([]byte, error) {
-	const scale = 4
-	img := image.NewRGBA(image.Rect(0, 0, stampWidth*scale, stampHeight*scale))
-	draw.Draw(img, img.Bounds(), image.White, image.Point{}, draw.Src)
-	draw.Draw(img, image.Rect(0, 0, 4*scale, stampHeight*scale), image.NewUniform(color.RGBA{112, 177, 224, 255}), image.Point{}, draw.Src)
+var jmbgDigits = regexp.MustCompile(`\b\d{13}\b`)
 
-	line := func(ttf []byte, text string, size, y float64, c color.Color) error {
+// stampText vraća tekst oznake: levo naziv sertifikata, reč po reč, a desno sve
+// podatke o potpisniku i vreme potpisa, istim redom kao Adobe Reader. Bez jmbg
+// se izostavlja matični broj, koji MUP upisuje u sertifikat.
+func stampText(cert *x509.Certificate, now time.Time, jmbg bool) (left, right []string) {
+	short := map[string]string{
+		"2.5.4.3": "cn", "2.5.4.4": "sn", "2.5.4.5": "serialNumber", "2.5.4.6": "c", "2.5.4.7": "l", "2.5.4.8": "st",
+		"2.5.4.10": "o", "2.5.4.11": "ou", "2.5.4.12": "title", "2.5.4.42": "givenName", "2.5.4.97": "organizationIdentifier",
+	}
+	clean := func(v string) string {
+		if jmbg {
+			return v
+		}
+		return strings.Trim(strings.Join(strings.Fields(jmbgDigits.ReplaceAllString(v, "")), " "), "- ")
+	}
+	var dn []string
+	for _, n := range cert.Subject.Names {
+		value := fmt.Sprint(n.Value)
+		if !jmbg && strings.HasPrefix(value, "PNO") { // lični broj po standardu ETSI EN 319 412-1
+			continue
+		}
+		name := short[n.Type.String()]
+		if name == "" {
+			name = n.Type.String()
+		}
+		if value = clean(value); value != "" {
+			dn = append(dn, name+"="+value)
+		}
+	}
+	cn := clean(cert.Subject.CommonName)
+	return strings.Fields(cn), []string{
+		"Digitalno potpisao/la: " + cn,
+		"DN: " + strings.Join(dn, ", "),
+		"Datum: " + now.Format("2006.01.02 15:04:05 -07'00'"),
+	}
+}
+
+// stampImage crta oznaku kao sliku sa providnom pozadinom, jer PDF fontovi
+// biblioteke nemaju č, ć, đ i ćirilicu. Na rotiranoj strani okreće je suprotno,
+// da bi se videla uspravno.
+func stampImage(left, right []string, rotation int) ([]byte, error) {
+	const scale = 8 // sitan tekst mora da bude čitak i na štampi
+	img := image.NewRGBA(image.Rect(0, 0, stampWidth*scale, stampHeight*scale))
+
+	column := func(ttf []byte, paragraphs []string, x, width, size, least float64, c color.Color) error {
 		f, err := opentype.Parse(ttf)
 		if err != nil {
 			return err
 		}
-		for ; ; size -= 0.5 { // dugačko ime se smanji da stane
+		for ; ; size -= 0.25 { // smanjuje se dok sve ne stane
 			face, err := opentype.NewFace(f, &opentype.FaceOptions{Size: size * scale, DPI: 72, Hinting: font.HintingNone})
 			if err != nil {
 				return err
 			}
-			d := font.Drawer{Dst: img, Src: image.NewUniform(c), Face: face, Dot: fixed.P(12*scale, int(y*scale))}
-			if d.MeasureString(text).Ceil() <= int(stampWidth-18)*scale || size <= 5 {
-				d.DrawString(text)
-				return face.Close()
+			var lines []string
+			whole := true // nijedna reč nije prelomljena
+			for _, p := range paragraphs {
+				l, w := wrap(face, p, int(width*scale))
+				lines, whole = append(lines, l...), whole && w
 			}
-			face.Close()
+			height := size * 1.22 * float64(len(lines))
+			if size > least && (height > stampHeight-2 || !whole && x == 0) {
+				face.Close()
+				continue
+			}
+			y := (stampHeight-height)/2 + size*0.95
+			for _, l := range lines {
+				d := font.Drawer{Dst: img, Src: image.NewUniform(c), Face: face, Dot: fixed.P(int(x*scale), int(y*scale))}
+				d.DrawString(l)
+				y += size * 1.22
+			}
+			return face.Close()
 		}
 	}
-	gray, ink := color.RGBA{95, 102, 109, 255}, color.RGBA{37, 37, 37, 255}
+	ink := color.RGBA{20, 20, 20, 255}
 	if err := errors.Join(
-		line(fontRegular, "Elektronski potpisano", 8, 14, gray),
-		line(fontBold, name, 12, 31, ink),
-		line(fontRegular, now.Format("02.01.2006. 15:04"), 8, 46, gray),
+		column(fontRegular, left, 0, 80, 15, 5, ink),
+		column(fontRegular, right, 86, stampWidth-87, 6.5, 3, ink),
 	); err != nil {
 		return nil, err
 	}
 	var buf bytes.Buffer
 	err := png.Encode(&buf, turnLeft(img, rotation/90))
 	return buf.Bytes(), err
+}
+
+// wrap prelama tekst na zadatu širinu. Reč šira od reda se deli, a whole je tada false.
+func wrap(face font.Face, text string, width int) (lines []string, whole bool) {
+	fits := func(s string) bool { return font.MeasureString(face, s).Ceil() <= width }
+	whole = true
+	line := ""
+	for _, word := range strings.Fields(text) {
+		if line != "" && fits(line+" "+word) {
+			line += " " + word
+			continue
+		}
+		if line != "" {
+			lines = append(lines, line)
+		}
+		for !fits(word) {
+			r := []rune(word)
+			n := len(r) - 1
+			for n > 1 && !fits(string(r[:n])) {
+				n--
+			}
+			if n < 1 {
+				break
+			}
+			lines, word, whole = append(lines, string(r[:n])), string(r[n:]), false
+		}
+		line = word
+	}
+	if line != "" {
+		lines = append(lines, line)
+	}
+	return lines, whole
 }
 
 // turnLeft okreće sliku ulevo zadati broj puta po 90 stepeni.

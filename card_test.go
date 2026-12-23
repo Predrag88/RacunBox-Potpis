@@ -6,6 +6,7 @@ import (
 	"crypto/rsa"
 	"crypto/x509"
 	"crypto/x509/pkix"
+	"encoding/asn1"
 	"encoding/binary"
 	"errors"
 	"fmt"
@@ -315,7 +316,7 @@ func TestSignPDF(t *testing.T) {
 	}
 	// Oznaka zadata van strane mora da ostane na njoj.
 	out, err := signPDF(input, key, cert, Stamp{Visible: true, Page: 1, X: 9000, Y: -50}, TSA{}, time.Now())
-	if err != nil || !bytes.Contains(out, []byte("/Rect [405.000000 0.000000 595.000000 54.000000]")) {
+	if err != nil || !bytes.Contains(out, []byte("/Rect [385.000000 0.000000 595.000000 72.000000]")) {
 		t.Errorf("oznaka nije ostala na strani: %v", err)
 	}
 }
@@ -323,7 +324,7 @@ func TestSignPDF(t *testing.T) {
 // Rotirane strane: oznaka staje uspravno, pa su širina i visina zamenjene.
 func TestSignRotatedPDF(t *testing.T) {
 	key, cert := testSigner(t)
-	for rotation, size := range map[int]string{0: "190.000000 54", 90: "54.000000 190", 180: "190.000000 54", 270: "54.000000 190"} {
+	for rotation, size := range map[int]string{0: "210.000000 72", 90: "72.000000 210", 180: "210.000000 72", 270: "72.000000 210"} {
 		input := rotatedPDF(rotation)
 		out, err := signPDF(input, key, cert, Stamp{Visible: true, Page: 1, X: 100, Y: 200}, TSA{}, time.Now())
 		if err != nil {
@@ -335,6 +336,46 @@ func TestSignRotatedPDF(t *testing.T) {
 		if dir := os.Getenv("OUT"); dir != "" {
 			os.WriteFile(filepath.Join(dir, fmt.Sprintf("rot-%d.pdf", rotation)), out, 0o644)
 			os.WriteFile(filepath.Join(dir, fmt.Sprintf("ulaz-%d.pdf", rotation)), input, 0o644)
+		}
+	}
+}
+
+// Oznaka sadrži sve podatke iz sertifikata, kao u Adobe Reader-u.
+func TestStampText(t *testing.T) {
+	name := func(oid asn1.ObjectIdentifier, v string) pkix.AttributeTypeAndValue {
+		return pkix.AttributeTypeAndValue{Type: oid, Value: v}
+	}
+	cert := &x509.Certificate{Subject: pkix.Name{CommonName: "ПРИМЕР ПРИМЕРОВИЋ 012345678 Sign", Names: []pkix.AttributeTypeAndValue{
+		name(asn1.ObjectIdentifier{2, 5, 4, 6}, "RS"), name(asn1.ObjectIdentifier{2, 5, 4, 5}, "PNORS-0101000000000"),
+		name(asn1.ObjectIdentifier{2, 5, 4, 5}, "CA:RS-012345678"), name(asn1.ObjectIdentifier{2, 5, 4, 4}, "ПРИМЕРОВИЋ"),
+		name(asn1.ObjectIdentifier{2, 5, 4, 42}, "ПРИМЕР"), name(asn1.ObjectIdentifier{2, 5, 4, 3}, "ПРИМЕР ПРИМЕРОВИЋ 012345678 Sign"),
+	}}}
+	now := time.Date(2025, 9, 26, 12, 3, 23, 0, time.FixedZone("", 2*3600))
+	left, right := stampText(cert, now, true)
+	if !slices.Equal(left, []string{"ПРИМЕР", "ПРИМЕРОВИЋ", "012345678", "Sign"}) || !slices.Equal(right, []string{
+		"Digitalno potpisao/la: ПРИМЕР ПРИМЕРОВИЋ 012345678 Sign",
+		"DN: c=RS, serialNumber=PNORS-0101000000000, serialNumber=CA:RS-012345678, sn=ПРИМЕРОВИЋ, givenName=ПРИМЕР, cn=ПРИМЕР ПРИМЕРОВИЋ 012345678 Sign",
+		"Datum: 2025.09.26 12:03:23 +02'00'",
+	}) {
+		t.Errorf("oznaka: %q %q", left, right)
+	}
+	if _, right = stampText(cert, now, false); strings.Contains(strings.Join(right, " "), "0101000000000") || !strings.Contains(right[1], "CA:RS-012345678") {
+		t.Errorf("bez JMBG-a: %q", right)
+	}
+	cert.Subject.CommonName = "Ana Anić 0101000000000-Sign" // stariji zapis
+	if left, _ = stampText(cert, now, false); !slices.Equal(left, []string{"Ana", "Anić", "-Sign"}) {
+		t.Errorf("stariji naziv: %q", left)
+	}
+	if dir := os.Getenv("OUT"); dir != "" {
+		for _, jmbg := range []bool{true, false} {
+			key, signer := testSigner(t)
+			cert.Subject.CommonName = "ПРИМЕР ПРИМЕРОВИЋ 012345678 Sign"
+			signer.Subject = cert.Subject
+			out, err := signPDF(rotatedPDF(0), key, signer, Stamp{Visible: true, JMBG: jmbg}, TSA{}, now)
+			if err != nil {
+				t.Fatal(err)
+			}
+			os.WriteFile(filepath.Join(dir, fmt.Sprintf("oznaka-%v.pdf", jmbg)), out, 0o644)
 		}
 	}
 }
@@ -396,6 +437,17 @@ func TestCheckPDF(t *testing.T) {
 		}
 		return views
 	}
+	// Drugi program je ponovo sačuvao fajl, pa potpis nije na zapisanom mestu.
+	moved := bytes.Clone(one)
+	if m := regexp.MustCompile(`/ByteRange ?\[ ?0 (\d+) (\d+)`).FindSubmatchIndex(moved); m == nil {
+		t.Fatal("nema ByteRange")
+	} else {
+		copy(moved[m[2]:m[3]], fmt.Sprintf("%0*d", m[3]-m[2], 10))
+		copy(moved[m[4]:m[5]], fmt.Sprintf("%0*d", m[5]-m[4], 90))
+	}
+	if v := check("ponovo sačuvan", moved, "bad"); v[0].Name != "Đorđe Čolić" || !strings.Contains(v[0].Notes[0], "ponovo sačuvan") {
+		t.Errorf("ponovo sačuvan: %+v", v)
+	}
 	// Sertifikat je samopotpisan, pa identitet nikad nije potvrđen.
 	v := check("jedan potpis", one, "warn")
 	if v[0].Name != "Đorđe Čolić" || v[0].Time == "" || len(v[0].Notes) != 1 {
@@ -405,7 +457,7 @@ func TestCheckPDF(t *testing.T) {
 
 	changed := bytes.Clone(one)
 	changed[len(input)/2] ^= 1
-	if v = check("izmenjen sadržaj", changed, "bad"); len(v[0].Notes) != 1 {
+	if v = check("izmenjen sadržaj", changed, "bad"); len(v[0].Notes) != 2 || v[0].Name != "Đorđe Čolić" || strings.Contains(v[0].Notes[0], "ponovo sačuvan") {
 		t.Errorf("izmenjen sadržaj: %+v", v[0])
 	}
 

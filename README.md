@@ -16,7 +16,7 @@ zvanični programi ne rade na njihovom sistemu ili su im previše komplikovani z
 | | |
 |---|---|
 | **Čitanje kartice** | Prikazuje podatke sa lične karte, saobraćajne dozvole i zdravstvene knjižice. Mogu da se kopiraju, sačuvaju i odštampaju. |
-| **Potpis PDF-a** | Potpisuje jedan ili više dokumenata uz jedan unos PIN-a. Vidljivu oznaku postavljate gde želite na strani. |
+| **Potpis PDF-a** | Potpisuje jedan ili više dokumenata uz jedan unos PIN-a. Vidljivu oznaku postavljate gde želite na strani. Sadrži sve podatke iz sertifikata, kao u Adobe Reader-u. |
 | **Vremenski žig** | Po želji, nezavisan server potvrđuje kada je dokument potpisan. |
 | **Provera potpisa** | Pokazuje ko je potpisao PDF i da li je menjan posle toga. Kartica nije potrebna. |
 | **ePorezi** | Prijava sertifikatom bez instaliranja SmartBox-a. |
@@ -49,10 +49,10 @@ Više na [sajtu MUP-a](http://ca.mup.gov.rs/ca/ca_cyr/start/faq/).
 
 | Sistem | Fajl |
 |---|---|
-| **Windows** 10 ili 11, 64-bitni | [RacunBox-Potpis-Setup-1.0.1.exe](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.1/RacunBox-Potpis-Setup-1.0.1.exe) |
-| **macOS** 13 ili noviji, Apple Silicon i Intel | [RacunBox-Potpis-1.0.1.dmg](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.1/RacunBox-Potpis-1.0.1.dmg) |
-| **Ubuntu** 24.04 | [RacunBox-Potpis-1.0.1.deb](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.1/RacunBox-Potpis-1.0.1.deb) |
-| **Fedora** 44 | [RacunBox-Potpis-1.0.1.rpm](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.1/RacunBox-Potpis-1.0.1.rpm) |
+| **Windows** 10 ili 11, 64-bitni | [RacunBox-Potpis-Setup-1.0.2.exe](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.2/RacunBox-Potpis-Setup-1.0.2.exe) |
+| **macOS** 13 ili noviji, Apple Silicon i Intel | [RacunBox-Potpis-1.0.2.dmg](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.2/RacunBox-Potpis-1.0.2.dmg) |
+| **Ubuntu** 24.04 | [RacunBox-Potpis-1.0.2.deb](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.2/RacunBox-Potpis-1.0.2.deb) |
+| **Fedora** 44 | [RacunBox-Potpis-1.0.2.rpm](https://github.com/Predrag88/RacunBox-Potpis/releases/download/v1.0.2/RacunBox-Potpis-1.0.2.rpm) |
 
 Sve verzije su na strani [Releases](https://github.com/Predrag88/RacunBox-Potpis/releases).
 
@@ -86,8 +86,8 @@ Na macOS-u 13 i 14 je dovoljno da na program kliknete desnim tasterom i izaberet
 Otvorite terminal u folderu u kome je preuzeti fajl, pa pokrenite:
 
 ```
-sudo apt install ./RacunBox-Potpis-1.0.1.deb   # Ubuntu
-sudo dnf install ./RacunBox-Potpis-1.0.1.rpm   # Fedora
+sudo apt install ./RacunBox-Potpis-1.0.2.deb   # Ubuntu
+sudo dnf install ./RacunBox-Potpis-1.0.2.rpm   # Fedora
 ```
 
 Program je zatim u meniju pod imenom **RačunBox Potpis**.
@@ -96,7 +96,7 @@ Program je zatim u meniju pod imenom **RačunBox Potpis**.
 
 **Potpis PDF-a**
 1. Ubacite ličnu kartu i otvorite „Potpis PDF-a“.
-2. Izaberite jedan ili više dokumenata i postavite oznaku.
+2. Izaberite jedan ili više dokumenata i postavite oznaku. Ako ne želite da se na strani vidi JMBG, isključite „Prikaži i JMBG“.
 3. Unesite PIN. Originali ostaju isti, a potpisane kopije se čuvaju posebno.
 
 **ePorezi**
@@ -122,6 +122,8 @@ Program je zatim u meniju pod imenom **RačunBox Potpis**.
 
 ## Poznata ograničenja
 
+- Potpisan PDF ne treba ponovo čuvati, seći ni smanjivati u drugom programu. Time potpis prestaje da
+  važi, čak i ako tekst nije menjan. Šaljite tačno onaj fajl koji je program sačuvao.
 - Na macOS-u se pri prvoj prijavi na eUpravu u Keychain dodaju dva javna sertifikata MUP-a, da bi
   browser prepoznao karticu. Dodaju se bez ikakvog posebnog poverenja.
 - Podrazumevani vremenski žig (DigiCert) nije kvalifikovan po srpskom zakonu. Može da se unese i
