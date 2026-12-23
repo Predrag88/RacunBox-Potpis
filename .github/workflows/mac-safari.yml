@@ -1,4 +1,4 @@
-name: Safari i Chrome proba
+name: Dodatak za Safari i Chrome
 on:
   push:
     branches: [mac-safari]
@@ -11,12 +11,8 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v6
-      - run: |
-          mkdir r; sw_vers > r/z.txt; csrutil status >> r/z.txt; spctl --status >> r/z.txt 2>&1
-          echo "#### obicno" >> r/z.txt; proba-ctk/proba.sh >> r/z.txt 2>&1 || true
-          echo "#### preuzeto" >> r/z.txt; proba-ctk/proba.sh preuzeto >> r/z.txt 2>&1 || true
+      - run: mkdir r; PATH="$(brew --prefix openssl@3)/bin:$PATH" test/kartica.sh > r/z.txt 2>&1 || true
       - uses: actions/upload-artifact@v6
-        if: always()
         with: { name: "${{ matrix.os }}", path: r }
   rezultati:
     needs: proba

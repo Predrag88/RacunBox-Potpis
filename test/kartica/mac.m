@@ -40,6 +40,7 @@ int main(int argc, char **argv) {
 		TREBA(items.count == 2);
 		RBTokenSession *session = (RBTokenSession *)[token token:token createSessionWithError:&error];
 		TREBA(session);
+		NSLog(@"kartica: %p, u sesiji: %p pa %p (%@), u tokenu: %p", card, session.smartCard, session.smartCard, [session.smartCard class], [(id)token respondsToSelector:@selector(smartCard)] ? [(id)token performSelector:@selector(smartCard)] : nil);
 		if (!session.smartCard) { // bez pravog čitača sistem ne vezuje karticu za sesiju
 			class_addMethod(RBTokenSession.class, @selector(smartCard), imp_implementationWithBlock(^(id me) { return card; }), "@@:");
 		}
@@ -56,6 +57,7 @@ int main(int argc, char **argv) {
 		auth.PIN = @"1234";
 		TREBA([auth finishWithError:&error] && lazna_provere == 2 && !auth.PIN);
 		NSData *signature = [session signBlock:block key:key error:&error];
+		NSLog(@"potpis: %lu, greska: %@, stanje: %@ / %@", signature.length, error, card.context, session.smartCard.context);
 		TREBA(signature.length == 256);
 		TREBA([signature writeToFile:@(argv[4]) atomically:YES]);
 		NSLog(@"dodatak: sve provere prolaze");
