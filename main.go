@@ -6,6 +6,8 @@ import (
 	"flag"
 	"io/fs"
 	"log"
+	"os"
+	"path/filepath"
 	"runtime"
 
 	"github.com/ubavic/bas-celik/v2/document"
@@ -29,6 +31,15 @@ var fontBold []byte
 var rfzoLogo []byte
 
 const appTitle = "RačunBox Potpis"
+
+// windowsDataPath je folder u kome WebView2 drži svoje podatke na Windows-u.
+func windowsDataPath() string {
+	dir, err := os.UserCacheDir()
+	if err != nil {
+		return ""
+	}
+	return filepath.Join(dir, "racunbox-karta", "prozor")
+}
 
 func main() {
 	demo := flag.Bool("demo", false, "prikaži izmišljene podatke, bez čitača")
@@ -68,8 +79,9 @@ func main() {
 				}
 			},
 		},
-		Linux: application.LinuxOptions{ApplicationID: "rs.racunbox.karta"},
-		Mac:   application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
+		Linux:   application.LinuxOptions{ApplicationID: "rs.racunbox.karta"},
+		Windows: application.WindowsOptions{WebviewUserDataPath: windowsDataPath()},
+		Mac:     application.MacOptions{ApplicationShouldTerminateAfterLastWindowClosed: true},
 	})
 	service.app = app
 	prefs.app = app

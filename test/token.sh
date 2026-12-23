@@ -3,7 +3,7 @@
 # Traži: softhsm2, opensc, openssl, poppler-utils, xmlsec1.
 set -euo pipefail
 export SOFTHSM_MODULE=${SOFTHSM_MODULE:-/usr/lib/softhsm/libsofthsm2.so}
-work=$(mktemp -d); export OUT=${OUT:-$work}
+work=$(mktemp -d); command -v cygpath >/dev/null && work=$(cygpath -m "$work"); export OUT=${OUT:-$work}
 export SOFTHSM2_CONF=$work/conf; mkdir "$work/tokens"
 echo "directories.tokendir = $work/tokens" > "$SOFTHSM2_CONF"
 softhsm2-util --init-token --free --label test --pin 1234 --so-pin 12345678 >/dev/null

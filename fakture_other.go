@@ -1,4 +1,4 @@
-//go:build !((linux || darwin) && cgo)
+//go:build !((linux || darwin) && cgo) && !windows
 
 package main
 
@@ -13,3 +13,5 @@ func accountPath() string { return "" }
 func showFakture(*application.WebviewWindow, string, bool, bool, func()) error {
 	return errors.ErrUnsupported
 }
+
+func siteAction(string) {} // traka je ovde deo prozora

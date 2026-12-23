@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Gradi bin/racunbox-potpis u kontejneru, bez instaliranja paketa na sistem.
 # Upotreba: ./build.sh          testovi i build
-#           ./build.sh windows  bin/RacunBox-Potpis.exe (Windows 10/11, 64-bit)
+#           ./build.sh windows  dist/RacunBox-Potpis-Setup-*.exe (Windows 10/11, 64-bit)
 #           ./build.sh paketi   dist/*.rpm i dist/*.deb
 #           ./build.sh KOMANDA  proizvoljna komanda u istom okruženju
 set -euo pipefail
@@ -9,17 +9,26 @@ cd "$(dirname "$(readlink -f "$0")")"
 
 podman image exists racunbox-build:u24 || podman build -t racunbox-build:u24 -f Containerfile .
 mkdir -p .cache/{mod,build} bin
+image=racunbox-build:u24
 
 run() {
   podman run --rm --security-opt label=disable -v "$PWD":/src -w /src \
     -e GOFLAGS=-modcacherw -e GOMODCACHE=/src/.cache/mod -e GOCACHE=/src/.cache/build \
-    racunbox-build:u24 "$@"
+    "$image" "$@"
 }
 
 if [[ "${1:-}" == windows ]]; then
-  run env CGO_ENABLED=0 GOOS=windows GOARCH=amd64 \
+  image=racunbox-build:win
+  podman image exists $image || podman build -t $image packaging/windows
+  # Zvanični Microsoft-ov program koji po potrebi instalira WebView2.
+  wv=.cache/MicrosoftEdgeWebview2Setup.exe
+  [[ -s $wv ]] || curl -fL --retry 3 -o $wv "https://go.microsoft.com/fwlink/p/?LinkId=2124703"
+  mkdir -p dist
+  run packaging/windows/resursi.sh
+  run env CGO_ENABLED=1 GOOS=windows GOARCH=amd64 CC=x86_64-w64-mingw32-gcc \
     go build -trimpath -tags production -ldflags "-s -w -H windowsgui" -o bin/RacunBox-Potpis.exe .
-  echo "Gotovo: $PWD/bin/RacunBox-Potpis.exe"
+  run makensis -V2 -DVERSION="$(cat VERSION)" packaging/windows/setup.nsi
+  ls -l dist
   exit
 fi
 if (($#)) && [[ $1 != paketi ]]; then run "$@"; exit; fi

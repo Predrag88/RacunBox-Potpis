@@ -83,3 +83,5 @@ func showFakture(window *application.WebviewWindow, url string, load, dark bool,
 	}
 	return nil
 }
+
+func siteAction(string) {} // traka je ovde deo prozora

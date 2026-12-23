@@ -5,7 +5,7 @@
 @font-face { font-family: "DM Mono"; src: url(fonts/dm-mono-latin-ext-500-normal.woff2) format("woff2"); font-weight: 500; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 
 * { box-sizing: border-box; }
-[hidden], html:not([data-mac]) .mac, html[data-mac] .not-mac { display: none !important; }
+[hidden], html:not([data-os="darwin"]) .mac, html[data-os="linux"] .not-linux, html:not([data-os="linux"]) .linux { display: none !important; }
 html { color-scheme: light; }
 html[data-theme="dark"] { color-scheme: dark; }
 body { margin: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--text); font: 400 13px/1.5 var(--font); letter-spacing: -.003em; }
@@ -234,6 +234,21 @@ dialog .buttons { justify-content: flex-end; margin-top: 16px; }
 @keyframes draw { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: none; } }
 @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
 
+/* racunbox.rs na Windows-u: visina trake je ista kao siteBar u fakture_windows.go */
+#site { position: fixed; inset: 0; z-index: 9; display: flex; flex-direction: column; background: var(--bg); }
+.site-bar { flex: none; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 10px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.site-bar .btn { min-height: 28px; height: 28px; padding: 0 10px; }
+.site-bar span { margin-left: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#site-loader { flex: 1; display: grid; place-content: center; justify-items: center; gap: 14px; font-size: 13px; }
+#site-loader svg { width: 100px; overflow: visible; }
+#site-loader path { transform-box: fill-box; animation: arrive .42s var(--ease) both; }
+#site-loader .a-left { --x: -36px; --y: 18px; }
+#site-loader .a-right { --x: 36px; --y: 18px; }
+#site-loader .a-flap { --y: 70px; animation-delay: .32s; }
+#site-loader .a-line { transform-origin: left center; animation: draw .3s var(--ease) .85s both, redraw 1.5s var(--ease) 1.3s infinite; }
+#site-loader .a-line2 { animation-delay: .72s, 1.17s; }
+@keyframes redraw { 0% { opacity: 1; transform: none; } 20% { opacity: 0; transform: none; } 21% { opacity: 0; transform: scaleX(0); } 49%, 100% { opacity: 1; transform: none; } }
+
 @media (max-height: 740px) {
   .promo { padding: 10px 12px; }
   .promo p:not(.eyebrow) { display: none; }
@@ -247,6 +262,7 @@ dialog .buttons { justify-content: flex-end; margin-top: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #splash { display: none; }
+  #site-loader path { animation: none !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media print {

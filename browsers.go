@@ -40,20 +40,29 @@ func newBrowserSetup() (*browserSetup, error) {
 		return nil, err
 	}
 	data := os.Getenv("XDG_DATA_HOME")
-	if runtime.GOOS == "darwin" {
+	switch runtime.GOOS {
+	case "darwin":
 		data = filepath.Join(home, "Library", "Application Support")
-	} else if !filepath.IsAbs(data) {
+	case "windows":
+		if data, err = os.UserCacheDir(); err != nil { // AppData\Local
+			return nil, err
+		}
+	}
+	if !filepath.IsAbs(data) {
 		data = filepath.Join(home, ".local", "share")
 	}
 	return &browserSetup{home: home, dataHome: data, module: pkcs11Module}, nil
 }
 
 func (b *browserSetup) modulePath() string {
-	ext := ".so"
-	if runtime.GOOS == "darwin" {
-		ext = ".dylib"
+	name := "libsrb-id-pkcs11.so"
+	switch runtime.GOOS {
+	case "darwin":
+		name = "libsrb-id-pkcs11.dylib"
+	case "windows":
+		name = "srb-id-pkcs11.dll"
 	}
-	return filepath.Join(b.dataHome, "racunbox-karta", "libsrb-id-pkcs11"+ext)
+	return filepath.Join(b.dataHome, "racunbox-karta", name)
 }
 
 func (b *browserSetup) status() (BrowserStatus, error) {
@@ -67,6 +76,7 @@ func (b *browserSetup) status() (BrowserStatus, error) {
 		{"Firefox", filepath.Join(b.home, ".mozilla", "firefox", "*")},
 		{"Firefox", filepath.Join(b.home, ".config", "mozilla", "firefox", "*")},
 		{"Firefox", filepath.Join(b.home, "Library", "Application Support", "Firefox", "Profiles", "*")}, // macOS
+		{"Firefox", filepath.Join(b.home, "AppData", "Roaming", "Mozilla", "Firefox", "Profiles", "*")},  // Windows
 	} {
 		files, err := filepath.Glob(filepath.Join(c.pattern, "pkcs11.txt"))
 		if err != nil {

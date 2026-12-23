@@ -1,0 +1,109 @@
+# Gradi instalaciju za Windows i proverava je na Windows računarima. Slike
+# ekrana i zapisi idu u granu windows-rezultati.
+name: Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [windows]
+permissions:
+  contents: read
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gradnja:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - run: ./build.sh windows
+      - uses: actions/upload-artifact@v6
+        with: { name: RacunBox-Potpis-windows, path: "dist/*Setup*.exe" }
+
+  instalacija:
+    needs: gradnja
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with: { name: RacunBox-Potpis-windows, path: setup }
+      - name: Instalacija, pokretanje i uklanjanje
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory rezultat | Out-Null
+          $out = "$PWD\rezultat"; $log = "$out\instalacija.txt"
+          $setup = (Get-ChildItem setup\*.exe).FullName
+          $t = Get-Date; $p = Start-Process $setup -ArgumentList '/S' -Wait -PassThru
+          "instalacija: kod $($p.ExitCode), $(((Get-Date) - $t).TotalSeconds) s" | Tee-Object $log -Append
+          $app = "$env:LOCALAPPDATA\Programs\RacunBox Potpis\RacunBox-Potpis.exe"
+          (Get-Item $app).VersionInfo | Format-List ProductName, FileVersion, FileDescription | Out-String | Tee-Object $log -Append
+          Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Ra*" | Out-String | Tee-Object $log -Append
+          $clicks = '2-ucitavanje 813 400 0.7', '3-racunbox 500 12 8', '4-nazad 45 55 3', '5-tamna 958 58 2', '6-tamni-sajt 813 400 6', '7-pocetni 150 55 2', '8-kartica 400 400 3'
+          & test\windows-slike.ps1 $app $out $clicks 2>&1 | Tee-Object $log -Append
+          Start-Sleep 4
+          $p = Start-Process "$env:LOCALAPPDATA\Programs\RacunBox Potpis\Ukloni.exe" -ArgumentList '/S' -Wait -PassThru; Start-Sleep 5
+          "uklonjeno: $(-not (Test-Path $app))" | Tee-Object $log -Append
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with: { name: "slike-${{ matrix.os }}", path: rezultat }
+
+  test:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults: { run: { shell: bash } }
+    env: { WINDRES: windres }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with: { go-version-file: go.mod }
+      - name: Testovi
+        run: |
+          set -o pipefail; mkdir -p rezultat; packaging/windows/resursi.sh
+          go vet . 2>&1 | tee rezultat/testovi.txt
+          go test -v -run 'Module|Firefox|Profile|Browser' . 2>&1 | tee -a rezultat/testovi.txt
+          go test ./... 2>&1 | tee -a rezultat/testovi.txt
+      - name: Firefox
+        if: always()
+        run: |
+          set -o pipefail
+          choco install -y --no-progress firefox > rezultat/choco.txt 2>&1 || tail -5 rezultat/choco.txt
+          export FIREFOX_HOME="$RUNNER_TEMP\\Đorđe" FIREFOX_PROFILE="$RUNNER_TEMP\\profil"; mkdir -p "$FIREFOX_HOME" "$FIREFOX_PROFILE"
+          go test -count=1 -run TestWriteFirefoxProfile .
+          PYTHONUTF8=1 python test/firefox.py "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "$FIREFOX_PROFILE" 2>&1 | tee rezultat/firefox.txt
+          PRAVI_FIREFOX=1 go test -count=1 -v -run TestRealFirefox . 2>&1 | tee -a rezultat/firefox.txt
+      - name: Potpis i ePorezi na softverskoj kartici
+        if: always()
+        run: |
+          set -o pipefail
+          curl -fsSL -o "$RUNNER_TEMP/hsm.zip" https://github.com/disig/SoftHSM2-for-Windows/releases/download/v2.5.0/SoftHSM2-2.5.0-portable.zip
+          curl -fsSL -o "$RUNNER_TEMP/opensc.msi" https://github.com/OpenSC/OpenSC/releases/download/0.27.1/OpenSC-0.27.1_x64.msi || true
+          cd "$RUNNER_TEMP" && 7z x -y hsm.zip >/dev/null; powershell -c "Start-Process msiexec -ArgumentList '/i opensc.msi /qn' -Wait"; cd - >/dev/null
+          hsm="$(cygpath -u "$RUNNER_TEMP")/SoftHSM2"
+          export PATH="$hsm/bin:$hsm/lib:/c/Program Files/OpenSC Project/OpenSC/tools:$PATH" SOFTHSM_MODULE="$(cygpath -m "$hsm/lib/softhsm2-x64.dll")" MSYS2_ARG_CONV_EXCL='/C=RS'
+          test/token.sh 2>&1 | tee rezultat/token.txt
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with: { name: test, path: rezultat }
+
+  rezultati:
+    needs: [gradnja, instalacija, test]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with: { path: r }
+      - name: Slike i zapisi u granu windows-rezultati
+        run: |
+          rm -rf r/RacunBox-Potpis-windows
+          git checkout --orphan rezultati-privremeno; git rm -rfq --cached .; git add -f r
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Rezultati ${{ github.sha }}"
+          git push -f origin HEAD:windows-rezultati

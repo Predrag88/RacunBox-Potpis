@@ -112,6 +112,9 @@ func (s *SettingsService) OpenSajti(page string) error {
 	return s.app.Browser.OpenURL(url)
 }
 
+// SiteAction izvršava dugmad iz trake iznad sajta, kad traku crta interfejs.
+func (s *SettingsService) SiteAction(action string) { siteAction(action) }
+
 // OpenFakture otvara stranu racunbox.rs u prozoru aplikacije, a gde to nije
 // podržano, u browseru. Prazna strana znači nalog prijavljenog korisnika.
 func (s *SettingsService) OpenFakture(page, theme string) error {

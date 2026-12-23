@@ -1,4 +1,4 @@
-//go:build linux || darwin
+//go:build linux || darwin || windows
 
 package main
 
@@ -7,7 +7,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"syscall"
 	"time"
 )
 
@@ -26,7 +25,7 @@ func startClean(root string, command func(profile string) (*exec.Cmd, error)) bo
 	}
 	cmd, err := command(profile)
 	if err == nil {
-		cmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true} // prozor ostaje i kad se aplikacija zatvori
+		detach(cmd)
 		err = cmd.Start()
 	}
 	if err != nil {

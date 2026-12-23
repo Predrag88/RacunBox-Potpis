@@ -76,7 +76,7 @@ $('menu-toggle').onclick = () => document.body.classList.toggle('menu-open');
 
 // --- Kartica
 const MESSAGES = {
-  'no-service': ['Servis za kartice ne radi', 'mac' in root.dataset ? 'Ponovo pokrenite računar, pa pokušajte ponovo.' : 'Pokrenite ga u terminalu komandom:\nsudo systemctl enable --now pcscd.socket'],
+  'no-service': ['Servis za kartice ne radi', root.dataset.os !== 'linux' ? 'Ponovo pokrenite računar, pa pokušajte ponovo.' : 'Pokrenite ga u terminalu komandom:\nsudo systemctl enable --now pcscd.socket'],
   'no-reader': ['Priključite čitač kartica', 'Aplikacija će ga sama prepoznati.'],
   'no-card': ['Ubacite karticu', 'Ličnu kartu, saobraćajnu dozvolu ili zdravstvenu knjižicu. Čip ulazi prvi u čitač.'],
   'reading': ['Čitam karticu…', 'Ne vadite karticu, ovo traje nekoliko sekundi.'],
@@ -228,7 +228,7 @@ function renderBrowsers(status) {
   $('browsers-toggle').hidden = !status.supported || !status.browsers.length;
   $('browsers-toggle').textContent = browsersOn ? 'Ukloni podešavanje' : 'Podesi browsere';
   $('portal-message').textContent = !status.supported ? 'Automatsko podešavanje na ovom sistemu još ne radi.'
-    : !status.browsers.length ? ('mac' in root.dataset ? 'Instalirajte Firefox i otvorite ga jednom, pa se vratite ovde.' : 'Nijedan browser nije pronađen. Otvorite ga jednom, pa se vratite ovde.') : '';
+    : !status.browsers.length ? (root.dataset.os !== 'linux' ? 'Instalirajte Firefox i otvorite ga jednom, pa se vratite ovde.' : 'Nijedan browser nije pronađen. Otvorite ga jednom, pa se vratite ovde.') : '';
 }
 
 async function loadBrowsers() {
@@ -604,7 +604,21 @@ for (const button of document.querySelectorAll('[data-fakture]')) button.onclick
     toast('RačunBox nije otvoren: ' + errorText(err));
   }
 };
-Events.On('home', () => openPage('start'));
+Events.On('home', () => { $('site').hidden = true; openPage('start'); });
+
+// Windows: aplikacija javlja šta da stoji u traci iznad racunbox.rs.
+Events.On('site', ({ data }) => {
+  const loader = $('site-loader');
+  if (data.loading && !loader.firstChild) {
+    const logo = document.querySelector('#logo svg').cloneNode(true);
+    logo.querySelectorAll('.a-letter').forEach(letter => letter.remove());
+    logo.setAttribute('viewBox', '0 0 270 270');
+    loader.append(logo, 'Učitavanje…');
+  } else if (!data.loading) loader.replaceChildren();
+  $('site-place').textContent = data.place;
+  $('site').hidden = false;
+});
+for (const button of document.querySelectorAll('[data-site]')) button.onclick = () => settings('SiteAction', button.dataset.site);
 
 openPage('start');
 Events.On('state', event => render(event.data));
