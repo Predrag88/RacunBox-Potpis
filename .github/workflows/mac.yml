@@ -51,6 +51,11 @@ jobs:
           go vet . 2>&1 | tee -a rezultat/testovi.txt
           go test -v -run 'Module|Firefox|Profile|Browser' . 2>&1 | tee -a rezultat/testovi.txt
           go test ./... 2>&1 | grep -v '^ld: warning' | tee -a rezultat/testovi.txt
+      - name: Dodatak za Safari i Chrome na simuliranoj kartici
+        if: always()
+        run: |
+          set -o pipefail; export PATH="$(brew --prefix openssl@3)/bin:$PATH"
+          test/kartica.sh 2>&1 | tee rezultat/kartica.txt
       - name: Potpis i ePorezi na softverskoj kartici
         if: always()
         run: |
@@ -116,6 +121,8 @@ jobs:
           8-pocetni 170 90 2
           9-kartica 420 456 3"
           test/mac-slike.sh "$app" rezultat 2>&1 | tee rezultat/slike.txt
+          pluginkit -m -v -p com.apple.ctk-tokens | tee rezultat/dodatak.txt
+          find "$app/Contents/PlugIns" -type f >> rezultat/dodatak.txt; codesign -dv --entitlements - "$app/Contents/PlugIns/kartica.appex" >> rezultat/dodatak.txt 2>&1
           sudo safaridriver --enable; python3 test/safari.py 2>&1 | tee rezultat/safari.txt || true
       - uses: actions/upload-artifact@v6
         if: always()

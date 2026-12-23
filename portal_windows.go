@@ -58,4 +58,8 @@ func profileInUse(dir string) bool {
 	return false
 }
 
+func preparePortal(b *browserSetup) (bool, error) { return prepareFirefox(b) }
+
+func openClean(url string) bool { return openFirefox(url) }
+
 func openForEporezi(string) bool { return false } // svi browseri rade sa ePorezima

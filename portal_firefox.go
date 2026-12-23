@@ -36,9 +36,8 @@ NSS=Flags=internal,critical trustOrder=75 cipherOrder=100 slotParams=(1={slotFla
 
 `
 
-// preparePortal: drugi browseri na Mac-u i Windows-u ne koriste PKCS#11 module,
-// pa je za eUpravu potreban Firefox. Podešava se samo privremeni profil.
-func preparePortal(*browserSetup) (bool, error) {
+// prepareFirefox: drugi browseri na Mac-u i Windows-u ne koriste PKCS#11 module. Podešava se samo privremeni profil.
+func prepareFirefox(*browserSetup) (bool, error) {
 	if findFirefox() == "" {
 		return false, errors.New("Za eUpravu je potreban Firefox, jer drugi browseri ne vide karticu. Instalirajte ga sa mozilla.org/firefox, pa pokušajte ponovo.")
 	}
@@ -46,7 +45,7 @@ func preparePortal(*browserSetup) (bool, error) {
 	return false, err
 }
 
-func openClean(url string) bool {
+func openFirefox(url string) bool {
 	cache, err := os.UserCacheDir()
 	if err != nil {
 		return false
