@@ -35,9 +35,9 @@ func startClean(root string, command func(profile string) (*exec.Cmd, error)) bo
 	}
 	go func() {
 		cmd.Wait()
-		// Sesija ne ostaje na disku. Pomoćni procesi browsera upisuju još malo
-		// posle gašenja, pa se brisanje ponavlja.
-		for range 4 {
+		// Sesija ne ostaje na disku. Pomoćni procesi browsera upisuju još neko
+		// vreme posle gašenja, na sporom računaru i duže, pa se brisanje ponavlja.
+		for range 40 {
 			os.RemoveAll(profile)
 			time.Sleep(500 * time.Millisecond)
 		}

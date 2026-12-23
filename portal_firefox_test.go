@@ -88,10 +88,10 @@ func TestRealFirefox(t *testing.T) {
 	if os.Getenv("PRAVI_FIREFOX") == "" {
 		t.Skip("PRAVI_FIREFOX nije zadat")
 	}
-	if _, err := preparePortal(nil); err != nil {
+	if _, err := prepareFirefox(nil); err != nil {
 		t.Fatal(err)
 	}
-	if !openClean("about:blank") {
+	if !openFirefox("about:blank") {
 		t.Fatal("nije otvoren")
 	}
 	cache, _ := os.UserCacheDir()

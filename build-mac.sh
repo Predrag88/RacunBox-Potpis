@@ -24,9 +24,18 @@ for s in 16 32 128 256 512; do
 done
 iconutil -c icns "$icons" -o "$app/Contents/Resources/icon.icns"
 
+# Dodatak preko koga Safari i Chrome vide sertifikat sa kartice.
+ext="$app/Contents/PlugIns/kartica.appex"
+mkdir -p "$ext/Contents/MacOS"
+sed "s/VERZIJA/$version/" packaging/mac/kartica/Info.plist > "$ext/Contents/Info.plist"
+clang -Os -Wall -Werror -fobjc-arc -fapplication-extension -e _NSExtensionMain -arch arm64 -arch x86_64 \
+  -framework Foundation -framework CryptoTokenKit -framework Security -lz \
+  packaging/mac/kartica/{kartica.c,token.m} -o "$ext/Contents/MacOS/kartica"
+codesign --force --sign - --entitlements packaging/mac/kartica/dozvole.plist "$ext"
+
 # Bez Apple Developer naloga potpis je samo lokalni ("-").
 codesign --force --sign - "$app"
-codesign --verify --strict "$app"
+codesign --verify --deep --strict "$app"
 
 ln -s /Applications "$work/dmg/Applications"
 hdiutil create -quiet -ov -volname "RačunBox Potpis" -srcfolder "$work/dmg" -format UDZO "dist/RacunBox-Potpis-$version.dmg"
